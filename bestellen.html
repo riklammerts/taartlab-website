@@ -163,6 +163,7 @@
       </div>
     </div>
 
+    <p id="via-cadeau" hidden style="background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:28px;"><strong>Je komt via een bekende.</strong> Is dit je eerste bestelling? Dan krijg je een stuk appeltaart cadeau, en diegene ook.</p>
     <form id="order-form" action="https://formspree.io/f/xppznqyk" method="POST">
       <input type="hidden" name="_subject" value="Nieuwe Taartlab bestelling">
 
@@ -259,6 +260,7 @@
 
       <label class="field-label" for="code">Persoonlijke code (optioneel)</label>
       <input type="text" id="code" name="code" placeholder="Van je kaartje, of van wie je tipte" autocomplete="off" autocapitalize="characters">
+      <p class="hint">Bestel je voor het eerst via iemand anders? Met diens code krijgen jullie allebei een stuk cadeau.</p>
       <input type="hidden" id="code-via" name="code_via" value="zelf ingevuld of geen">
 
       <button type="submit">Bestel nu</button>
@@ -382,6 +384,7 @@
   var code = (q.get('code') || '').toUpperCase();
   if (/^\d{3}-[A-Z2-9]{4}$/.test(code)) {
     document.getElementById('code').value = code;
+    if (!q.get('eigen')) document.getElementById('via-cadeau').hidden = false;
     document.getElementById('code-via').value = q.get('eigen') ? 'eigen code' : 'gedeelde link (aangebracht)';
   }
 

@@ -94,7 +94,6 @@ button:disabled{opacity:.6}
   <p class="k" id="panel2">Proefpanel</p>
   <h1 id="doneTitle">Dank je wel. <em>Genoteerd.</em></h1>
   <p id="doneText">Bij je volgende bestelling krijg je als panellid een stuk cadeau, welk cijfer je ook gaf.</p>
-  <p id="bevestig" hidden><strong>Kijk even in je mail.</strong> Klik op de link daarin, dan klopt je adres en kan ik je mailen. Niets gekregen? Kijk bij je spam.</p>
   <a class="btn" id="order" href="/bestellen.html">Bestel een taart</a>
   <section><h2>Ken je nog een proever?</h2>
   <p id="ref"></p><p class="k" id="mycode" hidden></p>
@@ -118,7 +117,7 @@ M.forEach(m=>$('maand').add(new Option(m,m)));
 const sync=()=>{ $('bday').hidden=!$('her').checked; $('mailbox').hidden=!($('her').checked||$('nws').checked); };
 $('her').onchange=$('nws').onchange=sync; sync();
 $('share').onclick=async()=>{
-  const t='Deze appeltaart moet je proeven. Bestellen kan via mijn link:';
+  const t='Deze appeltaart moet je proeven. Via mijn link krijg je bij je eerste bestelling een stuk cadeau:';
   if(navigator.share){ try{ await navigator.share({title:'Taartlab',text:t,url:deelLink}); }catch(_){} return; }
   try{ await navigator.clipboard.writeText(t+' '+deelLink); $('share').textContent='Link gekopieerd'; }catch(_){ $('mycode').textContent=deelLink; }
 };
@@ -126,14 +125,14 @@ function fail(t,el){ $('err').textContent=t; $('err').hidden=false; if(el) el.fo
 function finish(viaMail){
   form.hidden=true; $('done').hidden=false;
   if(viaMail){ $('doneTitle').innerHTML='Bijna klaar. <em>Verstuur nog even de mail.</em>'; $('doneText').textContent='Je mailapp opent met je antwoorden erin. Opent er niets? Mail je cijfer dan naar info@taartlab.nl.'; }
-  $('ref').textContent=code?'Deel je persoonlijke link. Bestelt iemand voor het eerst via jou, dan krijg jij daarna een stuk cadeau.':'Laat diegene bij de bestelling jouw naam noemen. Dan krijg jij een stuk cadeau.';
+  $('ref').textContent=code?'Deel je persoonlijke link. Bestelt iemand voor het eerst via jou, dan krijgen jullie allebei een stuk cadeau. Die ander meteen, jij bij je volgende bestelling.':'Laat diegene bij de eerste bestelling jouw naam noemen. Dan krijgen jullie allebei een stuk cadeau.';
   if(code){ $('mycode').textContent='Jouw code: '+code; $('share').hidden=$('mycode').hidden=false; }
   if(code) $('order').href='/bestellen.html?code='+code+'&eigen=1';
   if(!viaMail && nr && +nr.slice(1)>8) $('doneText').textContent='Bij je eerste bestelling krijg je een stuk cadeau, welk cijfer je ook gaf.';
   if(GOOGLE_REVIEW_URL){ $('reviewLink').href=GOOGLE_REVIEW_URL; $('review').hidden=false; }
   scrollTo(0,0); $('done').focus({preventScroll:true});
 }
-// Alleen wie om mail vraagt gaat naar Brevo. Brevo stuurt daarna zelf de bevestigingsmail.
+// Alleen wie om mail vraagt gaat naar Brevo.
 function naarBrevo(f,her,nws){
   if(!BREVO_AAN||!BREVO_URL||!(her||nws)) return Promise.resolve();
   const b=new FormData(), twee=n=>String(n).padStart(2,'0');
@@ -145,7 +144,7 @@ function naarBrevo(f,her,nws){
   b.append('JARIGE',her?(f.get('jarige')||'').trim():'');
   b.append('VERJAARDAG',her?`${twee(f.get('dag'))}-${twee(M.indexOf(f.get('maand'))+1)}-2000`:''); // jaar telt niet mee
   b.append('email_address_check',''); b.append('locale','en');
-  return fetch(BREVO_URL,{method:'POST',mode:'no-cors',body:b}).then(()=>{$('bevestig').hidden=false;}).catch(()=>{});
+  return fetch(BREVO_URL,{method:'POST',mode:'no-cors',body:b}).catch(()=>{});
 }
 form.addEventListener('submit',async e=>{
   e.preventDefault(); $('err').hidden=true;
