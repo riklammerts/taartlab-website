@@ -38,8 +38,9 @@ $regels = "{$n} x {$p[0]}: " . $euro($n * $p[1]) . "\n" . ($l[1] ? 'Bezorgen: ' 
   . "{$datum}, " . strtolower($moment) . "\n{$l[0]}" . ($l[1] ? "\n{$adres}" : '') . "\n";
 $tekst = "Hoi {$naam},\n\nDank je wel, ik heb je bestelling ontvangen.\n\n{$regels}\n"
   . "Je krijgt van mij een betaalverzoek op {$tel}. Na je betaling is je bestelling definitief.\n\n"
-  . "Je taart is bevroren. Leg hem thuis meteen in de vriezer, of ontdooi hem minimaal 12 uur in de koelkast. Daarna blijft hij gekoeld nog 3 dagen goed. Vries hem niet opnieuw in.\n"
-  . "Allergenen: tarwe (gluten), ei, melk en soja. Kan sporen bevatten van amandelen, walnoten en andere noten.\n\n"
+  . "Je taart is bevroren. Leg hem thuis meteen in de vriezer, of ontdooi hem minimaal 12 uur in de koelkast, met de doos open. Daarna blijft hij gekoeld nog 3 dagen goed. Vries hem niet opnieuw in.\n"
+  . "Haast? Zet hem bevroren ongeveer 15 minuten in de oven op 180 graden en laat hem daarna 30 minuten rusten.\n"
+  . "Allergenen: tarwe (gluten), ei, melk en soja. Niet geschikt bij een notenallergie: mijn leverancier noemt ook noten (amandelen, walnoten en andere).\n\n"
   . "Klopt er iets niet? Antwoord dan op deze mail.\n\nGroet,\nRik van Taartlab\n\n"
   . "Taartlab is onderdeel van De Loor Studio\nVrachelsedijk 81, 4904 TA Oosterhout, KvK 89193423\nBtw-nummer NL004706414B16\ninfo@taartlab.nl\n";
 function verstuur($aan, $onderwerp, $tekst, $antwoord) {
