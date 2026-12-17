@@ -318,14 +318,16 @@
       document.getElementById('error-msg').style.display = 'block';
       window.scrollTo(0,0);
     };
-    // Twee routes naast elkaar: Formspree en de bevestigingsmail van de eigen server. Eén die lukt is genoeg.
-    var viaFormspree = fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function(r){ return r.ok; }).catch(function(){ return false; });
-    var viaMail = fetch('bevestig.php', { method: 'POST', body: new FormData(form) })
-      .then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){ return d.ok === true; }).catch(function(){ return false; });
-    Promise.all([viaFormspree, viaMail]).then(function(gelukt){
-      if (!gelukt[0] && !gelukt[1]) return fout();
-      document.getElementById('thanks-mail').hidden = !gelukt[1];
+    // Eerst de eigen server. Formspree alleen als reserve, als dat niet lukt.
+    var klantmail = false;
+    fetch('bevestig.php', { method: 'POST', body: new FormData(form) })
+      .then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){ klantmail = d.klant === true; return d.ok === true; }).catch(function(){ return false; })
+      .then(function(ok){
+        return ok || fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+          .then(function(r){ return r.ok; }).catch(function(){ return false; });
+      }).then(function(ok){
+      if (!ok) return fout();
+      document.getElementById('thanks-mail').hidden = !klantmail;
       document.getElementById('form-view').style.display = 'none';
       document.getElementById('thanks').style.display = 'block';
       window.scrollTo(0,0);

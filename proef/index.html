@@ -181,8 +181,9 @@ form.addEventListener('submit',async e=>{
   }
   $('send').disabled=true; $('send').textContent='Versturen…';
   try{
-    const r=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
-    if(!r.ok) throw 0; await Promise.race([naarBrevo(f,her,nws),new Promise(k=>setTimeout(k,4000))]); finish(false);
+    const post=u=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(r=>r.ok).catch(()=>false);
+    // Eerst de eigen server. Formspree alleen als reserve, als dat niet lukt.
+    if(!await post('/proef/antwoord.php') && !await post('https://formspree.io/f/'+FORMSPREE_ID)) throw 0; await Promise.race([naarBrevo(f,her,nws),new Promise(k=>setTimeout(k,4000))]); finish(false);
   }catch(_){ fail('Versturen lukte niet. Probeer het nog eens, of mail je cijfer naar info@taartlab.nl.'); $('send').disabled=false; $('send').textContent='Verstuur mijn cijfer'; }
 });
 </script>

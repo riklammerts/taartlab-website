@@ -3,7 +3,7 @@
 // Prijzen worden hier opnieuw berekend, zodat niemand ze in de browser kan aanpassen.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
-function stop($code, $ok) { http_response_code($code); echo json_encode(['ok' => $ok]); exit; }
+function stop($code, $ok, $klant = false) { http_response_code($code); echo json_encode(['ok' => $ok, 'klant' => $klant]); exit; }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') stop(405, false);
 $host = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
 if (!in_array($host, ['taartlab.nl', 'www.taartlab.nl'], true)) stop(403, false);
@@ -43,10 +43,48 @@ $tekst = "Hoi {$naam},\n\nDank je wel, ik heb je bestelling ontvangen.\n\n{$rege
   . "Allergenen: bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten. Alle ingrediënten staan op taartlab.nl/bestellen.html\n\n"
   . "Klopt er iets niet? Antwoord dan op deze mail.\n\nGroet,\nRik van Taartlab\n\n"
   . "Taartlab is onderdeel van De Loor Studio\nVrachelsedijk 81, 4904 TA Oosterhout, KvK 89193423\nBtw-nummer NL004706414B16\ninfo@taartlab.nl\n";
-function verstuur($aan, $onderwerp, $tekst, $antwoord) {
-  $kop = ['From' => 'Taartlab <info@taartlab.nl>', 'Reply-To' => $antwoord, 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64'];
-  return mail($aan, '=?UTF-8?B?' . base64_encode($onderwerp) . '?=', chunk_split(base64_encode($tekst)), $kop, '-finfo@taartlab.nl');
+// Dezelfde mail in de huisstijl. Alles met tabellen en losse stijlen, omdat mailapps weinig anders begrijpen.
+$h = function ($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); };
+$rij = function ($a, $b, $vet = false) {
+  $s = 'padding:7px 0;font-size:15px;line-height:1.4;color:#2B1B14;' . ($vet ? 'font-weight:bold;border-top:1px solid #E2D6C2;' : '');
+  return "<tr><td style=\"{$s}\">{$a}</td><td align=\"right\" style=\"{$s}white-space:nowrap;padding-left:12px\">{$b}</td></tr>";
+};
+$al = 'margin:0 0 14px;font-size:15px;line-height:1.6;color:#2B1B14';
+$kopje = 'margin:26px 0 8px;font-family:Georgia,serif;font-size:19px;line-height:1.3;color:#7A2333';
+$html = '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Je bestelling bij Taartlab</title></head>'
+  . '<body style="margin:0;padding:0;background:#FBF2E2"><div style="display:none;max-height:0;overflow:hidden">' . $h("{$n} x {$p[0]}, {$datum}.") . '</div>'
+  . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF2E2"><tr><td align="center" style="padding:24px 12px">'
+  . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;font-family:Arial,Helvetica,sans-serif">'
+  . '<tr><td style="padding:22px 28px;font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#2B1B14"><span style="color:#7A2333">&bull;</span> Taartlab</td></tr>'
+  . '<tr><td><img src="https://taartlab.nl/assets/deelfoto.jpg" width="560" alt="Appeltaart van Taartlab" style="display:block;width:100%;height:auto;border:0"></td></tr>'
+  . '<tr><td style="padding:28px">'
+  . '<h1 style="margin:0 0 14px;font-family:Georgia,serif;font-size:27px;line-height:1.25;color:#2B1B14">Dank je wel, ' . $h($naam) . '</h1>'
+  . "<p style=\"{$al}\">Ik heb je bestelling ontvangen. Je krijgt van mij een betaalverzoek op " . $h($tel) . '. Na je betaling is je bestelling definitief.</p>'
+  . "<h2 style=\"{$kopje}\">Je bestelling</h2><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">"
+  . $rij($h("{$n} x {$p[0]}"), $euro($n * $p[1])) . ($l[1] ? $rij('Bezorgen', $euro($l[1])) : '') . $rij('Totaal, inclusief btw', $euro($n * $p[1] + $l[1]), true) . '</table>'
+  . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px"><tr><td style="background:#2B1B14;padding:18px 20px;font-size:15px;line-height:1.6;color:#FBF2E2">'
+  . '<strong style="color:#EBCB8C">' . ucfirst($datum) . '</strong><br>' . $h($moment) . '<br>' . $h($l[0]) . ($l[1] ? '<br>' . $h($adres) : '') . '</td></tr></table>'
+  . "<h2 style=\"{$kopje}\">Bewaren en ontdooien</h2>"
+  . "<p style=\"{$al}\">Je taart is bevroren. Leg hem thuis meteen in de vriezer, of ontdooi hem minimaal 12 uur in de koelkast, met de doos open. Daarna blijft hij gekoeld nog 3 dagen goed. Vries hem niet opnieuw in.</p>"
+  . "<p style=\"{$al}\"><strong>Haast?</strong> Zet hem bevroren ongeveer 15 minuten in de oven op 180 graden en laat hem daarna 30 minuten rusten.</p>"
+  . "<p style=\"{$al}\"><strong>Allergenen:</strong> bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten. <a href=\"https://taartlab.nl/bestellen.html\" style=\"color:#7A2333\">Bekijk alle ingrediënten</a></p>"
+  . "<p style=\"{$al}\">Klopt er iets niet? Antwoord dan op deze mail.</p><p style=\"margin:0;font-size:15px;line-height:1.6;color:#2B1B14\">Groet,<br>Rik van Taartlab</p></td></tr>"
+  . '<tr><td style="padding:18px 28px;background:#F6EAD4;font-size:12px;line-height:1.6;color:#5A483F">Taartlab is onderdeel van De Loor Studio<br>Vrachelsedijk 81, 4904 TA Oosterhout, KvK 89193423<br>Btw-nummer NL004706414B16<br>info@taartlab.nl</td></tr>'
+  . '</table></td></tr></table></body></html>';
+
+function verstuur($aan, $onderwerp, $tekst, $antwoord, $html = '') {
+  $deel = function ($soort, $s) { return "Content-Type: {$soort}; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($s)); };
+  $kop = ['From' => 'Taartlab <info@taartlab.nl>', 'Reply-To' => $antwoord, 'MIME-Version' => '1.0'];
+  if ($html) {
+    $g = 'tl_' . bin2hex(random_bytes(12));
+    $kop['Content-Type'] = "multipart/alternative; boundary=\"{$g}\"";
+    $body = "--{$g}\r\n" . $deel('text/plain', $tekst) . "--{$g}\r\n" . $deel('text/html', $html) . "--{$g}--\r\n";
+  } else {
+    $kop += ['Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64'];
+    $body = chunk_split(base64_encode($tekst));
+  }
+  return mail($aan, '=?UTF-8?B?' . base64_encode($onderwerp) . '?=', $body, $kop, '-finfo@taartlab.nl');
 }
 $kopie = verstuur('info@taartlab.nl', "Bestelling {$naam}: {$n} x {$p[0]}", "{$naam}\n{$tel}\n{$email}\n\n{$regels}\nCode: " . ($code ?: 'geen') . " ({$via})\n", $email);
-$klant = verstuur($email, 'Je bestelling bij Taartlab', $tekst, 'info@taartlab.nl');
-stop($kopie ? 200 : 500, $kopie);
+$klant = verstuur($email, 'Je bestelling bij Taartlab', $tekst, 'info@taartlab.nl', $html);
+stop($kopie ? 200 : 500, $kopie, $klant);
