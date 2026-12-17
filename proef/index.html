@@ -92,6 +92,7 @@ button:disabled{opacity:.6}
   <p class="k" id="panel2">Proefpanel</p>
   <h1 id="doneTitle">Dank je wel. <em>Genoteerd.</em></h1>
   <p id="doneText">Bij je volgende bestelling krijg je als panellid een stuk cadeau, welk cijfer je ook gaf.</p>
+  <a class="btn" id="order" href="/bestellen.html">Bestel een taart</a>
   <section><h2>Ken je nog een proever?</h2>
   <p id="ref"></p></section>
   <section id="review" hidden><h2>Wil je het ook op Google delen?</h2>
@@ -114,7 +115,9 @@ function fail(t,el){ $('err').textContent=t; $('err').hidden=false; if(el) el.fo
 function finish(viaMail){
   form.hidden=true; $('done').hidden=false;
   if(viaMail){ $('doneTitle').innerHTML='Bijna klaar. <em>Verstuur nog even de mail.</em>'; $('doneText').textContent='Je mailapp opent met je antwoorden erin. Opent er niets? Mail je cijfer dan naar info@taartlab.nl.'; }
-  $('ref').textContent=nr?`Laat diegene bij de bestelling “Proefpanel ${nr}” noemen. Dan krijg jij nog een stuk extra.`:'Laat diegene bij de bestelling jouw naam noemen. Dan krijg jij nog een stuk extra.';
+  $('ref').textContent=nr?`Laat diegene bij de bestelling jouw nummer ${nr} invullen. Dan krijg jij nog een stuk extra.`:'Laat diegene bij de bestelling jouw naam noemen. Dan krijg jij nog een stuk extra.';
+  if(nr) $('order').href='/bestellen.html?panel='+nr.slice(1);
+  if(!viaMail && nr && +nr.slice(1)>8) $('doneText').textContent='Bij je eerste bestelling krijg je een stuk cadeau, welk cijfer je ook gaf.';
   if(GOOGLE_REVIEW_URL){ $('reviewLink').href=GOOGLE_REVIEW_URL; $('review').hidden=false; }
   scrollTo(0,0); $('done').focus({preventScroll:true});
 }
