@@ -212,7 +212,7 @@
 
       <fieldset>
         <legend>Ophalen of bezorgen?</legend>
-        <div class="hint">Bezorgen kan in Oosterhout en tot 5 km van Eindhoven-centrum. Woon je ergens anders? Kies dan Afhalen.</div>
+        <div class="hint">Op zaterdag bezorgen we 's ochtends tot 5 km van Eindhoven-centrum, en 's middags en 's avonds in Oosterhout. Woon je ergens anders? Kies dan Afhalen.</div>
         <div class="options" id="delivery-options">
           <label class="option">
             <input type="radio" name="delivery" value="Afhalen bij Le Sorelline in Eindhoven (Vrijstraat 48)" required>
@@ -291,6 +291,16 @@
         var isBezorgen = input.value.indexOf('Bezorgen') === 0;
         addrWrap.style.display = isBezorgen ? 'block' : 'none';
         addrInput.required = isBezorgen;
+
+        // Bezorgroute op zaterdag: Eindhoven 's ochtends, Oosterhout 's middags of 's avonds
+        document.querySelectorAll('input[name="moment"]').forEach(function(m){
+          var ochtend = m.value.indexOf('Ochtend') === 0;
+          var kan = !isBezorgen || (input.value.indexOf('Oosterhout') > -1 ? !ochtend : ochtend);
+          var kaart = m.closest('.option');
+          m.disabled = !kan;
+          kaart.style.display = kan ? '' : 'none';
+          if (!kan && m.checked) { m.checked = false; kaart.classList.remove('selected'); }
+        });
       }
 
       if (input.name === 'vorm') {
