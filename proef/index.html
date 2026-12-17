@@ -8,6 +8,7 @@
 <script>
 /* ===== INSTELLINGEN: alleen dit stukje aanpassen ===== */
 const FORMSPREE_ID = "mjyroqer"; // bijv. "xabcdefg" uit https://formspree.io/f/xabcdefg. Leeg = antwoord gaat via de mailapp.
+const BREVO_URL = "https://9a3a3b1a.sibforms.com/serve/MUIFAO3O3vVZO1gPEJtlWi6al4IEbAUig5-gzUf6Zrm5Js6VM_1_EVs5lRZaSxrlh4y7MrwnAqYI_nHJhskM81j8fIqyfb_LdHrQGWhbtvtOxn-oqxXKCYcYtiNkAMl0-O9QRHr3iT_pcDK6htzB1CPeXzxyGYwUTV_GadcTLLqG0_N570PenTa-au0yJmzlHEE728xxSDmjX_xuqQ=="; // aanmeldformulier in Brevo; leeg = niets naar Brevo
 const GOOGLE_REVIEW_URL = ""; // later invullen; leeg = reviewknop blijft verborgen
 /* ===================================================== */
 </script>
@@ -92,6 +93,7 @@ button:disabled{opacity:.6}
   <p class="k" id="panel2">Proefpanel</p>
   <h1 id="doneTitle">Dank je wel. <em>Genoteerd.</em></h1>
   <p id="doneText">Bij je volgende bestelling krijg je als panellid een stuk cadeau, welk cijfer je ook gaf.</p>
+  <p id="bevestig" hidden><strong>Kijk even in je mail.</strong> Klik op de link daarin, dan klopt je adres en kan ik je mailen. Niets gekregen? Kijk bij je spam.</p>
   <a class="btn" id="order" href="/bestellen.html">Bestel een taart</a>
   <section><h2>Ken je nog een proever?</h2>
   <p id="ref"></p><p class="k" id="mycode" hidden></p>
@@ -130,6 +132,20 @@ function finish(viaMail){
   if(GOOGLE_REVIEW_URL){ $('reviewLink').href=GOOGLE_REVIEW_URL; $('review').hidden=false; }
   scrollTo(0,0); $('done').focus({preventScroll:true});
 }
+// Alleen wie om mail vraagt gaat naar Brevo. Brevo stuurt daarna zelf de bevestigingsmail.
+function naarBrevo(f,her,nws){
+  if(!BREVO_URL||!(her||nws)) return Promise.resolve();
+  const b=new FormData(), twee=n=>String(n).padStart(2,'0');
+  b.append('EMAIL',f.get('email').trim());
+  b.append('FIRSTNAME',(f.get('naam')||'').trim());
+  b.append('CODE',code||'');
+  b.append('NIEUWS',nws?'ja':'nee');
+  b.append('HERINNERING',her?'ja':'nee');
+  b.append('JARIGE',her?(f.get('jarige')||'').trim():'');
+  b.append('VERJAARDAG',her?`${twee(f.get('dag'))}-${twee(M.indexOf(f.get('maand'))+1)}-2000`:''); // jaar telt niet mee
+  b.append('email_address_check',''); b.append('locale','en');
+  return fetch(BREVO_URL,{method:'POST',mode:'no-cors',body:b}).then(()=>{$('bevestig').hidden=false;}).catch(()=>{});
+}
 form.addEventListener('submit',async e=>{
   e.preventDefault(); $('err').hidden=true;
   const f=new FormData(form), her=$('her').checked, nws=$('nws').checked;
@@ -153,7 +169,7 @@ form.addEventListener('submit',async e=>{
   $('send').disabled=true; $('send').textContent='Versturen…';
   try{
     const r=await fetch('https://formspree.io/f/'+FORMSPREE_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});
-    if(!r.ok) throw 0; finish(false);
+    if(!r.ok) throw 0; await Promise.race([naarBrevo(f,her,nws),new Promise(k=>setTimeout(k,4000))]); finish(false);
   }catch(_){ fail('Versturen lukte niet. Probeer het nog eens, of mail je cijfer naar info@taartlab.nl.'); $('send').disabled=false; $('send').textContent='Verstuur mijn cijfer'; }
 });
 </script>
