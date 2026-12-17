@@ -257,8 +257,9 @@
       <label class="field-label" for="allergieen">Allergieën of dieetwensen? (optioneel)</label>
       <input type="text" id="allergieen" name="allergieen">
 
-      <label class="field-label" for="panel">Proefpanelnummer (optioneel)</label>
-      <input type="text" id="panel" name="proefpanelnummer" placeholder="Bijv. #009, van jezelf of van wie je tipte">
+      <label class="field-label" for="code">Persoonlijke code (optioneel)</label>
+      <input type="text" id="code" name="code" placeholder="Van je kaartje, of van wie je tipte" autocomplete="off" autocapitalize="characters">
+      <input type="hidden" id="code-via" name="code_via" value="zelf ingevuld of geen">
 
       <button type="submit">Bestel nu</button>
       <small class="disclaimer">Vers ontdooid: bewaar in de koelkast, eet binnen 2 dagen op. Bevroren: minimaal 12 uur ontdooien in de koelkast vóór gebruik, daarna max. 3 dagen houdbaar. Niet opnieuw invriezen.</small>
@@ -376,9 +377,13 @@
     setInterval(tick, 30000);
   })();
 
-  // Proefpanelnummer overnemen uit de link (?panel=009)
-  var panel = new URLSearchParams(window.location.search).get('panel');
-  if (/^\d{1,3}$/.test(panel || '')) { document.getElementById('panel').value = '#' + panel.padStart(3, '0'); }
+  // Code overnemen uit de link. De controle of een code echt is, gebeurt niet op deze site.
+  var q = new URLSearchParams(window.location.search);
+  var code = (q.get('code') || '').toUpperCase();
+  if (/^\d{3}-[A-Z2-9]{4}$/.test(code)) {
+    document.getElementById('code').value = code;
+    document.getElementById('code-via').value = q.get('eigen') ? 'eigen code' : 'gedeelde link (aangebracht)';
+  }
 
   // Preselect a product if the link included ?product=stuk|halve|hele
   var params = new URLSearchParams(window.location.search);
