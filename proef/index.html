@@ -94,10 +94,12 @@ button:disabled{opacity:.6}
   <p class="k" id="panel2">Proefpanel</p>
   <h1 id="doneTitle">Dank je wel. <em>Genoteerd.</em></h1>
   <p id="doneText">Bij je volgende bestelling krijg je als panellid een stuk cadeau, welk cijfer je ook gaf.</p>
-  <a class="btn" id="order" href="/bestellen.html">Bestel een taart</a>
-  <section><h2>Ken je nog een proever?</h2>
-  <p id="ref"></p><p class="k" id="mycode" hidden></p>
-  <button type="button" id="share" hidden style="margin-top:0">Deel mijn link</button></section>
+  <section><h2>Word ambassadeur van Taartlab</h2>
+  <p id="ref"></p><p class="k" id="mycode" hidden style="overflow-wrap:anywhere"></p>
+  <a class="btn" id="wa" hidden target="_blank" rel="noopener">Stuur door via WhatsApp</a>
+  <button type="button" id="share" hidden style="margin-top:12px;background:none;color:var(--wine);border:1.5px solid var(--wine)">Deel op een andere manier</button></section>
+  <section><h2>Zelf een taart?</h2>
+  <a class="btn" id="order" href="/bestellen.html">Bestel een taart</a></section>
   <section id="review" hidden><h2>Wil je het ook op Google delen?</h2>
   <p>Dat helpt anderen om Taartlab te vinden. Het hoeft niet, en het maakt voor je extra stuk niet uit.</p>
   <a class="btn" id="reviewLink" rel="noopener">Schrijf een Google-review</a></section>
@@ -109,6 +111,7 @@ const raw=new URLSearchParams(location.search).get('p')||'';
 const code=/^\d{3}-[A-Z2-9]{4}$/.test(raw.toUpperCase())?raw.toUpperCase():''; // geheime code van het kaartje; controle doet Rik met zijn eigen lijst
 const nr=code?'#'+code.slice(0,3):/^\d{1,3}$/.test(raw)?'#'+raw.padStart(3,'0'):'';
 const deelLink='https://taartlab.nl/bestellen.html?code='+code;
+const deelTekst='Deze appeltaart moet je proeven. Bestel je via mijn link voor het eerst een hele taart, dan krijg je er een stuk bij cadeau:';
 if(nr) $('panel').textContent=$('panel2').textContent='Proefpanel '+nr;
 for(let i=1;i<=10;i++) $('grades').insertAdjacentHTML('beforeend',`<label><input type="radio" name="cijfer" value="${i}" aria-label="Cijfer ${i}"><span aria-hidden="true">${i}</span></label>`);
 for(let i=1;i<=31;i++) $('dag').add(new Option(i,i));
@@ -117,7 +120,7 @@ M.forEach(m=>$('maand').add(new Option(m,m)));
 const sync=()=>{ $('bday').hidden=!$('her').checked; $('mailbox').hidden=!($('her').checked||$('nws').checked); };
 $('her').onchange=$('nws').onchange=sync; sync();
 $('share').onclick=async()=>{
-  const t='Deze appeltaart moet je proeven. Via mijn link krijg je bij je eerste bestelling een stuk cadeau:';
+  const t=deelTekst;
   if(navigator.share){ try{ await navigator.share({title:'Taartlab',text:t,url:deelLink}); }catch(_){} return; }
   try{ await navigator.clipboard.writeText(t+' '+deelLink); $('share').textContent='Link gekopieerd'; }catch(_){ $('mycode').textContent=deelLink; }
 };
@@ -125,8 +128,8 @@ function fail(t,el){ $('err').textContent=t; $('err').hidden=false; if(el) el.fo
 function finish(viaMail){
   form.hidden=true; $('done').hidden=false;
   if(viaMail){ $('doneTitle').innerHTML='Bijna klaar. <em>Verstuur nog even de mail.</em>'; $('doneText').textContent='Je mailapp opent met je antwoorden erin. Opent er niets? Mail je cijfer dan naar info@taartlab.nl.'; }
-  $('ref').textContent=code?'Deel je persoonlijke link. Bestelt iemand voor het eerst via jou, dan krijgen jullie allebei een stuk cadeau. Die ander meteen, jij bij je volgende bestelling.':'Laat diegene bij de eerste bestelling jouw naam noemen. Dan krijgen jullie allebei een stuk cadeau.';
-  if(code){ $('mycode').textContent='Jouw code: '+code; $('share').hidden=$('mycode').hidden=false; }
+  $('ref').textContent=code?'Dit is jouw persoonlijke link. Stuur hem door. Voor iedereen die via jou voor het eerst een hele taart bestelt, krijg jij een stuk cadeau bij je volgende bestelling. Die ander krijgt er meteen ook een.':'Voor iedereen die via jou voor het eerst een hele taart bestelt, krijg jij een stuk cadeau bij je volgende bestelling. Die ander krijgt er meteen ook een. Laat diegene bij de bestelling jouw naam noemen.';
+  if(code){ $('mycode').textContent=deelLink.replace('https://',''); $('wa').href='https://wa.me/?text='+encodeURIComponent(deelTekst+' '+deelLink); $('wa').hidden=$('share').hidden=$('mycode').hidden=false; }
   if(code) $('order').href='/bestellen.html?code='+code+'&eigen=1';
   if(!viaMail && nr && +nr.slice(1)>8) $('doneText').textContent='Bij je eerste bestelling krijg je een stuk cadeau, welk cijfer je ook gaf.';
   if(GOOGLE_REVIEW_URL){ $('reviewLink').href=GOOGLE_REVIEW_URL; $('review').hidden=false; }
