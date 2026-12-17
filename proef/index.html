@@ -8,6 +8,7 @@
 <script>
 /* ===== INSTELLINGEN: alleen dit stukje aanpassen ===== */
 const FORMSPREE_ID = "mjyroqer"; // bijv. "xabcdefg" uit https://formspree.io/f/xabcdefg. Leeg = antwoord gaat via de mailapp.
+const BREVO_AAN = false; // op true zodra taartlab.nl in Brevo is bevestigd als afzender
 const BREVO_URL = "https://9a3a3b1a.sibforms.com/serve/MUIFAO3O3vVZO1gPEJtlWi6al4IEbAUig5-gzUf6Zrm5Js6VM_1_EVs5lRZaSxrlh4y7MrwnAqYI_nHJhskM81j8fIqyfb_LdHrQGWhbtvtOxn-oqxXKCYcYtiNkAMl0-O9QRHr3iT_pcDK6htzB1CPeXzxyGYwUTV_GadcTLLqG0_N570PenTa-au0yJmzlHEE728xxSDmjX_xuqQ=="; // aanmeldformulier in Brevo; leeg = niets naar Brevo
 const GOOGLE_REVIEW_URL = ""; // later invullen; leeg = reviewknop blijft verborgen
 /* ===================================================== */
@@ -134,7 +135,7 @@ function finish(viaMail){
 }
 // Alleen wie om mail vraagt gaat naar Brevo. Brevo stuurt daarna zelf de bevestigingsmail.
 function naarBrevo(f,her,nws){
-  if(!BREVO_URL||!(her||nws)) return Promise.resolve();
+  if(!BREVO_AAN||!BREVO_URL||!(her||nws)) return Promise.resolve();
   const b=new FormData(), twee=n=>String(n).padStart(2,'0');
   b.append('EMAIL',f.get('email').trim());
   b.append('FIRSTNAME',(f.get('naam')||'').trim());
