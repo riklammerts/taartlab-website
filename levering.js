@@ -1,6 +1,6 @@
 // Leverdag: elke tweede zaterdag van de maand. Bestellen kan tot de donderdag ervoor, 23:59.
 // Extra leverdag? Zet hem hieronder erbij. Een maand overslaan? Zet die datum bij overslaan.
-var LEVERING = { extra: ['2026-12-19'], overslaan: [] };
+var LEVERING = { extra: [], overslaan: [] };
 (function(){
   var M = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
   function iso(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
