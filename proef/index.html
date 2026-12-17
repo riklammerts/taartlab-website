@@ -109,7 +109,7 @@ button:disabled{opacity:.6}
   <a class="btn" id="wa" hidden target="_blank" rel="noopener">Stuur door via WhatsApp</a>
   <button type="button" id="share" hidden style="margin-top:12px;background:none;color:var(--wine);border:1.5px solid var(--wine)">Deel op een andere manier</button></section>
   <section><h2>Zelf een taart?</h2>
-  <a class="btn" id="order" href="/bestellen.html">Bestel een taart</a></section>
+  <a class="btn" id="order" href="/bestellen.html?v=2">Bestel een taart</a></section>
   <section id="review" hidden><h2>Wil je het ook op Google delen?</h2>
   <p>Dat helpt anderen om Taartlab te vinden. Het hoeft niet, en het maakt voor je extra stuk niet uit.</p>
   <a class="btn" id="reviewLink" rel="noopener">Schrijf een Google-review</a></section>
@@ -140,7 +140,7 @@ function finish(viaMail){
   if(viaMail){ $('doneTitle').innerHTML='Bijna klaar. <em>Verstuur nog even de mail.</em>'; $('doneText').textContent='Je mailapp opent met je antwoorden erin. Opent er niets? Mail je cijfer dan naar info@taartlab.nl.'; }
   $('ref').textContent=code?'Dit is jouw persoonlijke link. Stuur hem door. Voor iedereen die via jou voor het eerst een hele taart bestelt, krijg jij een stuk cadeau bij je volgende bestelling. Die ander krijgt er meteen ook een.':'Voor iedereen die via jou voor het eerst een hele taart bestelt, krijg jij een stuk cadeau bij je volgende bestelling. Die ander krijgt er meteen ook een. Laat diegene bij de bestelling jouw naam noemen.';
   if(code){ $('mycode').textContent=deelLink.replace('https://',''); $('wa').href='https://wa.me/?text='+encodeURIComponent(deelTekst+' '+deelLink); $('wa').hidden=$('share').hidden=$('mycode').hidden=false; }
-  if(code) $('order').href='/bestellen.html?code='+code+'&eigen=1';
+  if(code) $('order').href='/bestellen.html?v=2&code='+code+'&eigen=1';
   if(!viaMail && nr && +nr.slice(1)>8) $('doneText').textContent='Bij je eerste bestelling krijg je een stuk cadeau, welk cijfer je ook gaf.';
   if(GOOGLE_REVIEW_URL){ $('reviewLink').href=GOOGLE_REVIEW_URL; $('review').hidden=false; }
   scrollTo(0,0); $('done').focus({preventScroll:true});
