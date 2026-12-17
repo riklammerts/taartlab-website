@@ -77,6 +77,13 @@ button:disabled{opacity:.6}
     <label class="check"><input type="checkbox" name="quote"><span>Taartlab mag mijn reactie met voornaam op de website en social media plaatsen.</span></label>
   </fieldset>
 
+  <fieldset><legend>Verdien een stuk appeltaart</legend>
+    <p>Meld je aan voor mijn mail, dan krijg je meteen een persoonlijke link om door te sturen. Bestelt iemand via jou voor het eerst een hele taart? Dan krijgen jullie allebei een stuk cadeau.</p>
+    <label class="check"><input type="checkbox" name="nieuws" id="nws"><span>Ja, mail mij over bestelrondes en nieuwe smaken, en geef mij mijn link. Afmelden kan altijd.</span></label>
+    <div id="codebox" hidden><label class="f" for="kaartcode">De code op je kaartje</label>
+    <input type="text" id="kaartcode" autocomplete="off" autocapitalize="characters" placeholder="Bijvoorbeeld 012-ABCD"></div>
+  </fieldset>
+
   <fieldset><legend>Nooit meer een verjaardag zonder taart</legend>
     <p>Van jezelf, je moeder of die ene collega. Je krijgt op tijd een mail, zodat je een taart in huis kunt halen. Je beslist dan pas of je bestelt.</p>
     <label class="check"><input type="checkbox" name="herinnering" id="her"><span>Ja, herinner mij aan een verjaardag.</span></label>
@@ -88,23 +95,20 @@ button:disabled{opacity:.6}
     </div>
   </fieldset>
 
-  <fieldset><legend>Als eerste proeven?</legend>
-    <label class="check"><input type="checkbox" name="nieuws" id="nws"><span>Mail mij over nieuwe smaken en bestelrondes. Afmelden kan altijd.</span></label>
-    <div id="mailbox" hidden><label class="f" for="email">Je e-mailadres</label>
-    <input type="email" id="email" name="email" autocomplete="email" inputmode="email"></div>
-  </fieldset>
+  <div id="mailbox" hidden><label class="f" for="email">Je e-mailadres</label>
+  <input type="email" id="email" name="email" autocomplete="email" inputmode="email"></div>
 
   <div class="trap" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
   <p id="err" role="alert" hidden></p>
   <button type="submit" id="send">Verstuur mijn cijfer</button>
-  <p class="soft" style="margin-top:18px">Taartlab is onderdeel van De Loor Studio (KvK 89193423). Ik gebruik je antwoorden om Taartlab te verbeteren, en je e-mailadres alleen voor wat je hierboven aanvinkt. Het formulier wordt verwerkt door Formspree. Gegevens laten verwijderen? Mail <a href="mailto:info@taartlab.nl" style="color:var(--wine)">info@taartlab.nl</a>. Meer lees je in de <a href="/privacy.html" style="color:var(--wine)">privacyverklaring</a>.</p>
+  <p class="soft" style="margin-top:18px">Taartlab is onderdeel van De Loor Studio (KvK 89193423). Ik gebruik je antwoorden om Taartlab te verbeteren, en je e-mailadres alleen voor wat je hierboven aanvinkt. Gegevens laten verwijderen? Mail <a href="mailto:info@taartlab.nl" style="color:var(--wine)">info@taartlab.nl</a>. Meer lees je in de <a href="/privacy.html" style="color:var(--wine)">privacyverklaring</a>.</p>
 </form>
 
 <div id="done" hidden tabindex="-1">
   <p class="k" id="panel2">Proefpanel</p>
   <h1 id="doneTitle">Dank je wel. <em>Genoteerd.</em></h1>
   <p id="doneText">Bij je volgende bestelling krijg je als panellid een stuk cadeau, welk cijfer je ook gaf.</p>
-  <section><h2>Word ambassadeur van Taartlab</h2>
+  <section id="amb" hidden><h2>Je bent ambassadeur van Taartlab</h2>
   <p id="ref"></p><p class="k" id="mycode" hidden style="overflow-wrap:anywhere"></p>
   <a class="btn" id="wa" hidden target="_blank" rel="noopener">Stuur door via WhatsApp</a>
   <button type="button" id="share" hidden style="margin-top:12px;background:none;color:var(--wine);border:1.5px solid var(--wine)">Deel op een andere manier</button></section>
@@ -118,16 +122,17 @@ button:disabled{opacity:.6}
 <script>
 const $=i=>document.getElementById(i), form=$('form');
 const raw=new URLSearchParams(location.search).get('p')||'';
-const code=/^\d{3}-[A-Z2-9]{4}$/.test(raw.toUpperCase())?raw.toUpperCase():''; // geheime code van het kaartje; controle doet Rik met zijn eigen lijst
-const nr=code?'#'+code.slice(0,3):/^\d{1,3}$/.test(raw)?'#'+raw.padStart(3,'0'):'';
-const deelLink='https://taartlab.nl/bestellen.html?code='+code;
+let code=/^\d{3}-[A-Z2-9]{4}$/.test(raw.toUpperCase())?raw.toUpperCase():''; // geheime code van het kaartje; controle doet Rik met zijn eigen lijst
+let nr=code?'#'+code.slice(0,3):/^\d{1,3}$/.test(raw)?'#'+raw.padStart(3,'0'):'';
+let deelLink='https://taartlab.nl/bestellen.html?code='+code;
 const deelTekst='Deze appeltaart moet je proeven. Bestel je via mijn link voor het eerst een hele taart, dan krijg je er een stuk bij cadeau:';
 if(nr) $('panel').textContent=$('panel2').textContent='Proefpanel '+nr;
 for(let i=1;i<=10;i++) $('grades').insertAdjacentHTML('beforeend',`<label><input type="radio" name="cijfer" value="${i}" aria-label="Cijfer ${i}"><span aria-hidden="true">${i}</span></label>`);
 for(let i=1;i<=31;i++) $('dag').add(new Option(i,i));
 const M=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 M.forEach(m=>$('maand').add(new Option(m,m)));
-const sync=()=>{ $('bday').hidden=!$('her').checked; $('mailbox').hidden=!($('her').checked||$('nws').checked); };
+const linkCode=code;
+const sync=()=>{ $('bday').hidden=!$('her').checked; $('mailbox').hidden=!($('her').checked||$('nws').checked); $('codebox').hidden=!!linkCode||!$('nws').checked; };
 $('her').onchange=$('nws').onchange=sync; sync();
 $('share').onclick=async()=>{
   const t=deelTekst;
@@ -136,6 +141,7 @@ $('share').onclick=async()=>{
 };
 function fail(t,el){ $('err').textContent=t; $('err').hidden=false; if(el) el.focus(); }
 function finish(viaMail){
+  $('amb').hidden=!$('nws').checked;
   form.hidden=true; $('done').hidden=false;
   if(viaMail){ $('doneTitle').innerHTML='Bijna klaar. <em>Verstuur nog even de mail.</em>'; $('doneText').textContent='Je mailapp opent met je antwoorden erin. Opent er niets? Mail je cijfer dan naar info@taartlab.nl.'; }
   $('ref').textContent=code?'Dit is jouw persoonlijke link. Stuur hem door. Voor iedereen die via jou voor het eerst een hele taart bestelt, krijg jij een stuk cadeau bij je volgende bestelling. Die ander krijgt er meteen ook een.':'Voor iedereen die via jou voor het eerst een hele taart bestelt, krijg jij een stuk cadeau bij je volgende bestelling. Die ander krijgt er meteen ook een. Laat diegene bij de bestelling jouw naam noemen.';
@@ -169,6 +175,11 @@ form.addEventListener('submit',async e=>{
     if(+f.get('dag')>max) return fail('Deze datum bestaat niet. Kijk de dag en maand even na.',$('dag'));
   }
   if((her||nws)&&(!f.get('email').trim()||!$('email').checkValidity())) return fail('Vul een geldig e-mailadres in.',$('email'));
+  if(nws&&!linkCode&&$('kaartcode').value.trim()){
+    const k=$('kaartcode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(\d{3})/,'$1-');
+    if(!/^\d{3}-[A-Z2-9]{4}$/.test(k)) return fail('Deze code klopt niet. Kijk op je kaartje, of laat het veld leeg.',$('kaartcode'));
+    code=k; nr='#'+k.slice(0,3); deelLink='https://taartlab.nl/bestellen.html?code='+code;
+  }
   const d={_subject:`Proefpanel ${nr||'(zonder nummer)'}: een ${f.get('cijfer')}`,panelnummer:nr||'onbekend',code:code||'geen',cijfer:f.get('cijfer'),smaak:f.get('smaak'),naam:f.get('naam'),
     reactie_plaatsen:f.get('quote')?'ja':'nee',nieuws_mailen:nws?'ja':'nee',verjaardag_herinnering:her?'ja':'nee'};
   if(her) d.verjaardag=`${f.get('jarige')||'(geen naam)'}: ${f.get('dag')} ${f.get('maand')}`;
