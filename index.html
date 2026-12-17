@@ -3,8 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taartlab — appeltaart, getest op duizenden fietskilometers</title>
-<meta name="description" content="De appeltaart die er na jaren testen in fietscafés bovenuit stak. Bestel vóór donderdag 23:59, zaterdag ophalen of bezorgd in Eindhoven en Oosterhout.">
+<title>Taartlab: een goede appeltaart in je vriezer</title>
+<meta name="description" content="Roomboter appeltaart, bevroren en voorgesneden. Elke maand ophalen in Eindhoven of bezorgd in Eindhoven en Oosterhout.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taartlab">
+<meta property="og:title" content="Taartlab: een goede appeltaart in je vriezer">
+<meta property="og:description" content="Roomboter appeltaart, bevroren en voorgesneden. Elke maand ophalen of bezorgd in Eindhoven en Oosterhout.">
+<meta property="og:url" content="https://taartlab.nl/">
+<meta property="og:image" content="https://taartlab.nl/assets/deelfoto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Appeltaart van Taartlab met een losse punt ervoor">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -643,7 +653,7 @@
     <a href="#top" class="logo"><span class="dot"></span>Taartlab</a>
     <nav class="nav-links">
       <a href="#verhaal">Het verhaal</a>
-      <a href="#eerstebatch">Eerste batch</a>
+      <a href="#eerstebatch">Volgende levering</a>
       <a href="#assortiment">Assortiment</a>
       <a href="#werkt">Hoe het werkt</a>
       <a href="#faq">Vragen</a>
@@ -660,15 +670,15 @@
       <div>
         <span class="eyebrow mono">Getest op duizenden fietskilometers</span>
         <h1>Het appelgebak dat de <em>moeite van zoeken</em> waard was.</h1>
-        <p class="lede">Op zoek naar het beste appelgebak vonden we een taart met karakter: roomboter kruimeldeeg, rijk gevuld met 50% appel — en met 185 gram per stuk ook nog eens royaal. Bestel v&oacute;&oacute;r donderdag 23:59, vers ontdooid en elke zaterdag op tafel.</p>
+        <p class="lede">Ik bak niet, ik zoek. Dit is de appeltaart die bij mij bovenaan eindigde: roomboter kruimeldeeg en 50% appel. Je krijgt hem bevroren en voorgesneden, dus er ligt altijd een goede taart klaar.</p>
         <div class="hero-ctas">
-          <a href="#assortiment" class="btn-primary">Bekijk het assortiment →</a>
+          <a href="bestellen.html" class="btn-primary">Bestel een taart</a>
           <a href="#werkt" class="btn-secondary">Hoe het werkt</a>
         </div>
         <div class="trust-row">
-          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>185 gram, een royaal stuk</span>
-          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rustig ontdooid, nooit vooraf</span>
-          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Kleine batches, persoonlijk</span>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Royale punten, voorgesneden</span>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>12 maanden houdbaar in de vriezer</span>
+          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eén leverdag per maand</span>
           <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ophalen of bezorgen</span>
         </div>
       </div>
@@ -683,62 +693,32 @@
     </div>
   </section>
 
-  <!-- EERSTE BATCH -->
+  <!-- VOLGENDE LEVERING -->
   <section class="eerstebatch" id="eerstebatch">
     <div class="wrap">
       <div class="batch-banner">
         <div class="batch-badge">
-          <span class="n">180</span>
-          <span class="label">Stuks &middot; batch 1</span>
+          <span class="n" data-levering="dag">2e</span>
+          <span class="label" data-levering="maand">zaterdag</span>
         </div>
         <div class="batch-copy">
-          <span class="eyebrow mono">Introductieactie &middot; beperkt</span>
-          <h2>Wees erbij vanaf dag &eacute;&eacute;n</h2>
-          <p>We beginnen bewust klein: &eacute;&eacute;n eerste batch van 180 stuks, tegen introductieprijzen. Bestel v&oacute;&oacute;r donderdag 23:59 &mdash; ophalen of bezorgen kan dan die zaterdag.</p>
-          <span class="countdown-label">Bestelronde sluit over</span>
-          <div class="countdown" id="countdown-hero">
-            <div class="unit"><span class="val" id="cd-days-hero">–</span><span class="lbl">dagen</span></div>
-            <div class="unit"><span class="val" id="cd-hours-hero">–</span><span class="lbl">uur</span></div>
-            <div class="unit"><span class="val" id="cd-mins-hero">–</span><span class="lbl">min</span></div>
+          <span class="eyebrow mono">Volgende levering</span>
+          <h2>Vul je vriezer</h2>
+          <p>De volgende leverdag is <strong data-levering="datum">de tweede zaterdag van de maand</strong>. Bestellen kan tot <span data-levering="deadline">de donderdag ervoor, 23:59</span>.</p>
+          <span class="countdown-label">Bestellen kan nog</span>
+          <div class="countdown">
+            <div class="unit"><span class="val" data-levering="d">–</span><span class="lbl">dagen</span></div>
+            <div class="unit"><span class="val" data-levering="u">–</span><span class="lbl">uur</span></div>
+            <div class="unit"><span class="val" data-levering="m">–</span><span class="lbl">min</span></div>
           </div>
         </div>
         <div class="batch-cta">
-          <a href="bestellen.html" class="btn-primary">Claim je stuk →</a>
-          <span class="note">Elke donderdag sluit de ronde, zaterdag haal je &#39;m op of komt hij naar je toe.</span>
+          <a href="bestellen.html" class="btn-primary">Bestel een taart</a>
+          <span class="note">Ophalen in Eindhoven of bezorgd in Eindhoven en Oosterhout.</span>
         </div>
       </div>
     </div>
   </section>
-
-  <script>
-    (function(){
-      function nextThursday2359(){
-        var now = new Date();
-        var day = now.getDay();
-        var daysUntil = (4 - day + 7) % 7;
-        var target = new Date(now);
-        target.setDate(now.getDate() + daysUntil);
-        target.setHours(23,59,59,0);
-        if (target <= now) { target.setDate(target.getDate() + 7); }
-        return target;
-      }
-      function tick(){
-        var target = nextThursday2359();
-        var diff = Math.max(0, target - new Date());
-        var days = Math.floor(diff / 86400000);
-        var hours = Math.floor((diff % 86400000) / 3600000);
-        var mins = Math.floor((diff % 3600000) / 60000);
-        var d = document.getElementById('cd-days-hero');
-        var h = document.getElementById('cd-hours-hero');
-        var m = document.getElementById('cd-mins-hero');
-        if (d) d.textContent = days;
-        if (h) h.textContent = hours;
-        if (m) m.textContent = mins;
-      }
-      tick();
-      setInterval(tick, 30000);
-    })();
-  </script>
 
   <!-- VERHAAL -->
   <section class="verhaal" id="verhaal">
@@ -762,8 +742,8 @@
         </div>
         <div class="route-item">
           <span class="num mono">03</span>
-          <h3>Vers naar jou</h3>
-          <p>In kleine batches ingekocht, vriesvers bewaard, pas ontdooid na jouw bestelling.</p>
+          <h3>Nu in jouw vriezer</h3>
+          <p>Ik koop de taart in en bewaar hem bevroren. Jij kiest zelf wanneer je hem ontdooit.</p>
         </div>
       </div>
     </div>
@@ -792,29 +772,17 @@
       <div class="section-head">
         <span class="eyebrow mono" style="justify-content:center; display:inline-flex;">Assortiment</span>
         <h2>Kies je moment</h2>
-        <p>Bestel los om te proeven, een halve taart voor thuis, of een hele taart om te delen.</p>
-        <p class="mono" style="font-size:0.76rem; color:var(--wine); margin-top:10px;">Introductieprijzen &mdash; geldig voor deze eerste batch. Bij de volgende ronde gaan de prijzen omhoog.</p>
+        <p>Een halve taart voor thuis, of een hele om te delen. Bevroren en voorgesneden.</p>
       </div>
-      <div class="cards">
+      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px;margin-left:auto;margin-right:auto">
         <div class="card">
-          <span class="tag mono">Los stuk</span>
-          <h3>Eén stuk Taartlab</h3>
-          <div class="price">&euro;4,25</div>
-          <ul>
-            <li>1 royaal stuk (185 gram)</li>
-            <li>Rustig ontdooid, vers bij afhalen</li>
-            <li>Ideaal om te proberen</li>
-          </ul>
-          <a href="bestellen.html?product=stuk" class="btn-secondary">Bestel dit</a>
-        </div>
-        <div class="card featured">
-          <span class="tag mono">Meest gekozen</span>
+          <span class="tag mono">Voor thuis</span>
           <h3>Halve taart</h3>
           <div class="price">&euro;19<sup>,50</sup></div>
           <ul>
             <li>5 stuks (925 gram), samen verpakt</li>
-            <li>Perfect voor bij visite</li>
-            <li>Bespaart t.o.v. losse stuks</li>
+            <li>Voor een weekend of bij visite</li>
+            <li>12 maanden houdbaar in de vriezer</li>
           </ul>
           <a href="bestellen.html?product=halve" class="btn-secondary">Bestel dit</a>
         </div>
@@ -824,7 +792,7 @@
           <div class="price">&euro;36<sup>,50</sup></div>
           <ul>
             <li>10 stuks (1850 gram), de complete taart</li>
-            <li>Voor een verjaardag of etentje</li>
+            <li>Voor een verjaardag, etentje of voorraad</li>
             <li>Beste prijs per stuk</li>
           </ul>
           <a href="bestellen.html?product=hele" class="btn-secondary">Bestel dit</a>
@@ -858,23 +826,23 @@
       <div class="steps">
         <div class="step">
           <span class="stepnum">01</span>
-          <h3>Bestel v&oacute;&oacute;r donderdag 23:59</h3>
-          <p>Kies je stuk, halve of hele taart, en of je 'm vers ontdooid of bevroren wilt ontvangen.</p>
+          <h3>Bestel</h3>
+          <p>Kies een halve of hele taart. Bestellen kan tot <span data-levering="deadline">de donderdag voor de leverdag, 23:59</span>.</p>
         </div>
         <div class="step">
           <span class="stepnum">02</span>
-          <h3>Betaal via Tikkie</h3>
-          <p>Je ontvangt direct een betaallink na je bestelling.</p>
+          <h3>Betaal</h3>
+          <p>Je krijgt van mij een betaalverzoek op je telefoon. Daarna is je bestelling definitief.</p>
         </div>
         <div class="step">
           <span class="stepnum">03</span>
-          <h3>Rustig ontdooid (of niet)</h3>
-          <p>Koos je vers? Vrijdag begint het ontdooiproces &mdash; dat duurt zorgvuldig zo'n 12 uur. Koos je bevroren? Dan hoeven we niks te doen.</p>
+          <h3>Ophalen of bezorgd</h3>
+          <p>De volgende leverdag is <span data-levering="datum">de tweede zaterdag van de maand</span>. Ophalen kan in Eindhoven, bezorgen in Eindhoven en Oosterhout.</p>
         </div>
         <div class="step">
           <span class="stepnum">04</span>
-          <h3>Zaterdag ophalen of bezorgd</h3>
-          <p>Ophalen kan in Eindhoven, bezorgen in Eindhoven en Oosterhout &mdash; klaar om te serveren, of bevroren zodat jij zelf het moment kiest.</p>
+          <h3>Ontdooien</h3>
+          <p>Leg hem minimaal 12 uur in de koelkast. Daarna blijft hij gekoeld nog 3 dagen goed.</p>
         </div>
       </div>
     </div>
@@ -885,38 +853,24 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow mono" style="justify-content:center; display:inline-flex;">Waarom Taartlab</span>
-        <h2>Curatie, geen productielijn</h2>
+        <h2>Ik bak niet, ik zoek</h2>
       </div>
       <div class="waarom-grid">
         <div class="waarom-item">
           <div class="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10L8 15L17 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Handgeselecteerd</h3>
-          <p>Geen fabrieksmatig gebak — elk recept is beoordeeld voor het bij ons terechtkwam.</p>
+          <h3>Zelf geproefd</h3>
+          <p>Ik verkoop alleen wat ik zelf lekker genoeg vind. Nu is dat deze ene appeltaart.</p>
         </div>
         <div class="waarom-item">
           <div class="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/><path d="M10 6V10L13 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-          <h3>Nooit vroegtijdig ontdooid</h3>
-          <p>Blijft maandenlang vers in de vriezer, en gaat er pas uit zodra jij bestelt.</p>
+          <h3>Klaar wanneer jij wilt</h3>
+          <p>In de vriezer blijft hij 12 maanden goed. Haal hem eruit op de avond voor je visite.</p>
         </div>
         <div class="waarom-item">
           <div class="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.2 7.4L18 8.1L13.8 11.9L15 17.6L10 14.6L5 17.6L6.2 11.9L2 8.1L7.8 7.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-          <h3>Kleine batches</h3>
-          <p>We verkopen bewust in beperkte oplages — geen massaproductie, wel persoonlijk contact.</p>
+          <h3>Gewoon met Rik</h3>
+          <p>Je bestelt bij mij, niet bij een callcenter. Vragen? Dan krijg je mij.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRAKTEREN -->
-  <section class="zakelijk">
-    <div class="wrap">
-      <div class="zakelijk-banner">
-        <div>
-          <span class="zakelijk-badge">Binnenkort beschikbaar</span>
-          <h2>Trakteer met Taartlab</h2>
-          <p>Jarig? Kom aanzetten met het beste appelgebak in plaats van de standaard supermarkttaart. Geef je geboortedatum door (jaar niet nodig), en wij zorgen dat de taart op de juiste dag op kantoor ligt &mdash; binnen de regio Eindhoven.</p>
-        </div>
-        <a href="mailto:info@taartlab.nl?subject=Interesse%20in%20Trakteren%20met%20Taartlab" class="btn-secondary">Interesse? Laat het weten</a>
       </div>
     </div>
   </section>
@@ -930,24 +884,24 @@
       </div>
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-q">Is het echt vers als het uit de vriezer komt?<span class="plus">+</span></button>
-          <div class="faq-a"><p>Het gebak wordt pas ontdooid nadat jij hebt besteld. Dat rustige ontdooiproces duurt zorgvuldig zo'n 12 uur in de koelkast, en daarna blijft het nog maximaal 3 dagen vers bij max. 7&deg;C. <strong>Belangrijk: vries het na ontvangst niet opnieuw in</strong> &mdash; bewaar het in de koelkast en eet het binnen 2 dagen na het ophalen/bezorgen op.</p></div>
+          <button class="faq-q">Waarom bevroren?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Dan bepaal jij wanneer je taart eet. Bevroren blijft hij 12 maanden houdbaar, en je hoeft niet op tijd naar de bakker.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Kan ik het ook bevroren kopen?<span class="plus">+</span></button>
-          <div class="faq-a"><p>Ja. Bij het bestelformulier kies je tussen <strong>vers ontdooid</strong> (klaar om te eten bij ophalen/bezorgen) of <strong>bevroren</strong>, zodat jij zelf bepaalt wanneer het je uitkomt om te ontdooien &mdash; handig als je het later in de week wilt serveren. Bevroren is het minimaal 12 maanden houdbaar in de vriezer. Eenmaal ontdooid: minimaal 12 uur rustig in de koelkast, daarna max. 3 dagen houdbaar, en niet opnieuw invriezen.</p></div>
+          <button class="faq-q">Hoe ontdooi ik de taart?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Leg hem minimaal 12 uur in de koelkast, bijvoorbeeld een nacht. Daarna blijft hij nog 3 dagen goed bij maximaal 7&deg;C. <strong>Vries hem niet opnieuw in.</strong></p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Waar komt het gebak precies vandaan?<span class="plus">+</span></button>
-          <div class="faq-a"><p>We werken samen met een Europese banketbakkerij. Als fervent wielrenner en appeltaart-liefhebber heb ik onderweg al talloze varianten geproefd &mdash; dit is de smaak die er telkens bovenuit stak.</p></div>
+          <button class="faq-q">Bak je de taart zelf?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Nee. Ik ben fotograaf en fietser, geen bakker. Ik koop de taart bevroren in bij een leverancier van diepvriesgebak. Ik heb heel wat appeltaart geproefd, en deze stak erbovenuit.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q">Hoe bestel ik, en wanneer krijg ik het?<span class="plus">+</span></button>
-          <div class="faq-a"><p>Bestel v&oacute;&oacute;r donderdag 23:59. Je krijgt een Tikkie-link, en kiest een tijdslot op zaterdag. Ophalen doe je aan de Vrijstraat 48 in Eindhoven. Bezorgen kan in Oosterhout en tot 5 km van Eindhoven-centrum, voor &euro;3,50.</p></div>
+          <button class="faq-q">Wanneer en waar krijg ik hem?<span class="plus">+</span></button>
+          <div class="faq-a"><p>Elke tweede zaterdag van de maand. De volgende leverdag is <span data-levering="datum">de eerstvolgende tweede zaterdag</span>. Ophalen kan aan de Vrijstraat 48 in Eindhoven. Bezorgen kan in Oosterhout en tot 5 km van Eindhoven-centrum, voor &euro;3,50.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q">Zitten er allergenen in?<span class="plus">+</span></button>
-          <div class="faq-a"><p>Het gebak bevat tarwe (gluten), ei en melk. Het kan sporen bevatten van soja, amandelen, walnoten en andere noten. Twijfel je, neem dan vooraf even contact op.</p></div>
+          <div class="faq-a"><p>De taart bevat tarwe (gluten), ei en melk. Hij kan sporen bevatten van soja, amandelen, walnoten en andere noten. Wil je de hele ingredi&euml;ntenlijst? Mail naar info@taartlab.nl.</p></div>
         </div>
       </div>
     </div>
@@ -957,7 +911,7 @@
   <section class="footer-cta">
     <div class="wrap">
       <h2>Klaar om te proeven wat de zoektocht waard was?</h2>
-      <a href="#assortiment" class="btn-primary">Bekijk het assortiment →</a>
+      <a href="bestellen.html" class="btn-primary">Bestel een taart</a>
     </div>
   </section>
 
@@ -973,6 +927,8 @@
     </div>
   </div>
 </footer>
+
+<script src="levering.js"></script>
 
 <script>
   document.querySelectorAll('.faq-q').forEach(function(btn){
