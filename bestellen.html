@@ -34,7 +34,7 @@
   header{padding:24px 0; border-bottom:1px solid var(--line);}
   .logo{font-family:'Fraunces', serif; font-weight:900; font-size:1.3rem; display:flex; align-items:center; gap:8px;}
   .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--wine); display:inline-block;}
-  main{padding:48px 0 80px;}
+  main.wrap{padding:44px 24px 80px;}
   h1{font-size:clamp(1.8rem, 4vw, 2.4rem); margin-bottom:10px;}
   .sub{opacity:0.75; margin-bottom:36px;}
 
@@ -212,15 +212,21 @@
 
       <fieldset>
         <legend>Ophalen of bezorgen?</legend>
-        <div class="hint">Verder dan 5 km van Eindhoven-centrum? Dan kunnen we nog niet bezorgen — kies Afhalen.</div>
+        <div class="hint">Bezorgen kan in Oosterhout en tot 5 km van Eindhoven-centrum. Woon je ergens anders? Kies dan Afhalen.</div>
         <div class="options" id="delivery-options">
           <label class="option">
             <input type="radio" name="delivery" value="Afhalen bij Le Sorelline in Eindhoven (Vrijstraat 48)" required>
             <span class="opt-label">Afhalen — Vrijstraat 48, Eindhoven</span>
           </label>
           <label class="option">
-            <input type="radio" name="delivery" value="Bezorgen (+€3,50, binnen 5 km van Eindhoven-centrum)" required>
-            <span class="opt-label">Bezorgen (+€3,50)</span>
+            <input type="radio" name="delivery" value="Bezorgen in Eindhoven (+€3,50, binnen 5 km van het centrum)" required>
+            <span class="opt-label">Bezorgen in Eindhoven</span>
+            <span class="opt-price">+€3,50</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="delivery" value="Bezorgen in Oosterhout (+€3,50)" required>
+            <span class="opt-label">Bezorgen in Oosterhout</span>
+            <span class="opt-price">+€3,50</span>
           </label>
         </div>
       </fieldset>
@@ -232,7 +238,6 @@
 
       <fieldset>
         <legend>Welk tijdslot op zaterdag heeft je voorkeur?</legend>
-        <div class="hint">We bevestigen de exacte datum zodra de eerste batch binnen is.</div>
         <div class="options">
           <label class="option"><input type="radio" name="moment" value="Ochtend (10:00–12:00)" required><span class="opt-label">Ochtend (10:00–12:00)</span></label>
           <label class="option"><input type="radio" name="moment" value="Middag (13:00–15:00)" required><span class="opt-label">Middag (13:00–15:00)</span></label>
@@ -254,7 +259,7 @@
 
       <button type="submit">Bestel nu</button>
       <small class="disclaimer">Vers ontdooid: bewaar in de koelkast, eet binnen 2 dagen op. Bevroren: minimaal 12 uur ontdooien in de koelkast vóór gebruik, daarna max. 3 dagen houdbaar. Niet opnieuw invriezen.</small>
-      <small class="disclaimer">Je gegevens gebruiken we uitsluitend om je bestelling te bezorgen.</small>
+      <small class="disclaimer">Je gegevens gebruiken we alleen voor je bestelling. Lees de <a href="privacy.html">privacyverklaring</a>.<br>Taartlab is onderdeel van De Loor Studio, KvK 89193423.</small>
     </form>
   </div>
 
