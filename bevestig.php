@@ -39,9 +39,9 @@ $regels = "{$n} x {$p[0]}: " . $euro($n * $p[1]) . "\n" . ($l[1] ? 'Bezorgen: ' 
 $tekst = "Hoi {$naam},\n\nDank je wel, ik heb je bestelling ontvangen.\n\n{$regels}\n"
   . "Je krijgt van mij een betaalverzoek op {$tel}. Na je betaling is je bestelling definitief.\n\n"
   . "Je taart is bevroren. Leg hem thuis meteen in de vriezer, of ontdooi hem minimaal 12 uur in de koelkast. Daarna blijft hij gekoeld nog 3 dagen goed. Vries hem niet opnieuw in.\n"
-  . "Allergenen: tarwe (gluten), ei en melk. Kan sporen bevatten van soja, amandelen, walnoten en andere noten.\n\n"
+  . "Allergenen: tarwe (gluten), ei, melk en soja. Kan sporen bevatten van amandelen, walnoten en andere noten.\n\n"
   . "Klopt er iets niet? Antwoord dan op deze mail.\n\nGroet,\nRik van Taartlab\n\n"
-  . "Taartlab is onderdeel van De Loor Studio\nVrachelsedijk 81, 4904 TA Oosterhout, KvK 89193423\ninfo@taartlab.nl\n";
+  . "Taartlab is onderdeel van De Loor Studio\nVrachelsedijk 81, 4904 TA Oosterhout, KvK 89193423\nBtw-nummer NL004706414B16\ninfo@taartlab.nl\n";
 function verstuur($aan, $onderwerp, $tekst, $antwoord) {
   $kop = ['From' => 'Taartlab <info@taartlab.nl>', 'Reply-To' => $antwoord, 'MIME-Version' => '1.0', 'Content-Type' => 'text/plain; charset=UTF-8', 'Content-Transfer-Encoding' => 'base64'];
   return mail($aan, '=?UTF-8?B?' . base64_encode($onderwerp) . '?=', chunk_split(base64_encode($tekst)), $kop, '-finfo@taartlab.nl');
