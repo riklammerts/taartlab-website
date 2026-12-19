@@ -275,7 +275,7 @@
   </div>
 </main>
 
-<script src="levering.js?v=6"></script>
+<script src="levering.js?v=7"></script>
 <script>
   // Toggle visual "selected" state on the custom radio cards
   document.querySelectorAll('.option input[type="radio"]').forEach(function(input){
@@ -306,6 +306,14 @@
       }
     });
   });
+
+  // Andere tijden voor de avond op een extra leverdag
+  (function(){ var sl = window.leveringSloten && window.leveringSloten();
+    if (!sl || !sl.avond) return;
+    document.querySelectorAll('input[name="moment"]').forEach(function(m){
+      if (m.value.indexOf('Avond') !== 0) return;
+      m.value = 'Avond (' + sl.avond + ')'; m.nextElementSibling.textContent = m.value; });
+  })();
 
   var form = document.getElementById('order-form');
   var submitBtn = form.querySelector('button[type="submit"]');

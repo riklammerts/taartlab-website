@@ -2,7 +2,7 @@
 // Extra leverdag? Zet hem bij extra, met eigen besteldeadline en tijdsloten. Een maand overslaan? Zet die datum bij overslaan.
 // Een extra dag verdwijnt vanzelf van de site zodra de deadline voorbij is.
 var LEVERING = {
-  extra: [{ dag: '2026-12-22', deadline: '2026-12-20T23:59:59', afhalen: ['Middag'], bezorgen: ['Avond'] }],
+  extra: [{ dag: '2026-12-22', deadline: '2026-12-20T23:59:59', afhalen: ['Middag'], bezorgen: ['Avond'], avond: '16:00–20:00' }],
   overslaan: []
 };
 (function(){
@@ -28,5 +28,5 @@ var LEVERING = {
   tick(); setInterval(tick,30000);
   window.volgendeLevering = volgende; window.leveringIso = iso;
   // Tijdsloten voor een extra leverdag, of null voor de gewone zaterdag
-  window.leveringSloten = function(){ var e = extraVan(volgende(new Date())); return e ? { afhalen: e.afhalen, bezorgen: e.bezorgen } : null; };
+  window.leveringSloten = function(){ var e = extraVan(volgende(new Date())); return e ? { afhalen: e.afhalen, bezorgen: e.bezorgen, avond: e.avond } : null; };
 })();
