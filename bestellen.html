@@ -275,7 +275,7 @@
   </div>
 </main>
 
-<script src="levering.js?v=5"></script>
+<script src="levering.js?v=6"></script>
 <script>
   // Toggle visual "selected" state on the custom radio cards
   document.querySelectorAll('.option input[type="radio"]').forEach(function(input){
@@ -295,7 +295,9 @@
         document.querySelectorAll('input[name="moment"]').forEach(function(m){
           var ochtend = m.value.indexOf('Ochtend') === 0;
           var avond = m.value.indexOf('Avond') === 0;
-          var kan = !isBezorgen ? !avond : (input.value.indexOf('Oosterhout') > -1 ? !ochtend : ochtend);
+          var sl = window.leveringSloten && window.leveringSloten();
+          var kan = sl ? (isBezorgen ? sl.bezorgen : sl.afhalen).indexOf(m.value.split(' ')[0]) > -1
+                       : (!isBezorgen ? !avond : (input.value.indexOf('Oosterhout') > -1 ? !ochtend : ochtend));
           var kaart = m.closest('.option');
           m.disabled = !kan;
           kaart.style.display = kan ? '' : 'none';

@@ -32,7 +32,8 @@ if (count($t) >= 5) stop(429, false);
 $t[] = time(); @file_put_contents($f, implode("\n", $t), LOCK_EX);
 
 $maanden = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
-$datum = 'zaterdag ' . (int) $dag->format('j') . ' ' . $maanden[$dag->format('n') - 1];
+$dagen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+$datum = $dagen[(int) $dag->format('w')] . ' ' . (int) $dag->format('j') . ' ' . $maanden[$dag->format('n') - 1];
 $euro = function ($c) { return '€' . number_format($c / 100, 2, ',', '.'); };
 $regels = "{$n} x {$p[0]}: " . $euro($n * $p[1]) . "\n" . ($l[1] ? 'Bezorgen: ' . $euro($l[1]) . "\n" : '') . 'Totaal: ' . $euro($n * $p[1] + $l[1]) . " (inclusief btw)\n\n"
   . "{$datum}, " . strtolower($moment) . "\n{$l[0]}" . ($l[1] ? "\n{$adres}" : '') . "\n";
