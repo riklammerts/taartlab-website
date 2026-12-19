@@ -21,7 +21,7 @@ $n = filter_var($_POST['aantal'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min
 $email = filter_var(veld('email', 120), FILTER_VALIDATE_EMAIL);
 $naam = veld('naam', 60); $tel = veld('telefoon', 25); $adres = veld('bezorgadres', 120); $moment = veld('moment', 40); $code = veld('code', 12); $via = veld('code_via', 40);
 $dag = DateTime::createFromFormat('!Y-m-d', veld('leverdatum', 10));
-if (!$p || !$l || !$n || !$email || $naam === '' || !$dag || !preg_match('/^(Ochtend|Middag|Avond) \(\d\d:\d\d–\d\d:\d\d\)$/u', $moment)) stop(422, false);
+if (!$p || !$l || !$n || !$email || $naam === '' || !$dag || !preg_match('/^(Ochtend|Middag|Avond|Overdag) \(\d\d:\d\d–\d\d:\d\d\)$/u', $moment)) stop(422, false);
 if ($l[1] && $adres === '') stop(422, false);
 if (preg_match('~https?:|www\.|//~i', $naam . ' ' . $adres . ' ' . $tel)) stop(422, false); // geen links in mails naar anderen
 

@@ -2,7 +2,8 @@
 // Extra leverdag? Zet hem bij extra, met eigen besteldeadline en tijdsloten. Een maand overslaan? Zet die datum bij overslaan.
 // Een extra dag verdwijnt vanzelf van de site zodra de deadline voorbij is.
 var LEVERING = {
-  extra: [{ dag: '2026-12-22', deadline: '2026-12-20T23:59:59', afhalen: ['Middag'], bezorgen: ['Avond'], avond: '16:00–20:00' }],
+  extra: [{ dag: '2026-12-22', deadline: '2026-12-20T23:59:59', afhalen: ['Middag'], bezorgen: ['Avond'], avond: '16:00–20:00',
+           ook: { dag: '2026-12-23', wat: 'Oosterhout', moment: 'Overdag (10:00–17:00)', tekst: 'Woensdag 23 december, overdag (10:00–17:00)' } }],
   overslaan: []
 };
 (function(){
@@ -22,11 +23,13 @@ var LEVERING = {
     var nu = new Date(), z = volgende(nu), dl = deadline(z), r = Math.max(0, dl-nu);
     zet('datum',D[z.getDay()]+' '+z.getDate()+' '+M[z.getMonth()]);
     zet('deadline',D[dl.getDay()]+' '+dl.getDate()+' '+M[dl.getMonth()]+', 23:59');
+    var e = extraVan(z), o = e && e.ook && e.ook.dag.split('-');
+    zet('ook', o ? ', of in '+e.ook.wat+' op '+D[new Date(+o[0],o[1]-1,+o[2]).getDay()]+' '+(+o[2])+' '+M[o[1]-1] : '');
     zet('dag',z.getDate()); zet('maand',M[z.getMonth()]); zet('iso',iso(z));
     zet('d',Math.floor(r/864e5)); zet('u',Math.floor(r%864e5/36e5)); zet('m',Math.floor(r%36e5/6e4));
   }
   tick(); setInterval(tick,30000);
   window.volgendeLevering = volgende; window.leveringIso = iso;
   // Tijdsloten voor een extra leverdag, of null voor de gewone zaterdag
-  window.leveringSloten = function(){ var e = extraVan(volgende(new Date())); return e ? { afhalen: e.afhalen, bezorgen: e.bezorgen, avond: e.avond } : null; };
+  window.leveringSloten = function(){ var e = extraVan(volgende(new Date())); return e ? { afhalen: e.afhalen, bezorgen: e.bezorgen, avond: e.avond, ook: e.ook } : null; };
 })();

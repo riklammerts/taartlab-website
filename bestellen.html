@@ -165,7 +165,7 @@
     <p class="sub">Je krijgt de taart bevroren en voorgesneden. Jij kiest zelf wanneer je hem ontdooit.</p>
 
     <div class="countdown-banner">
-      <div class="txt">Levering op <strong data-levering="datum">de tweede zaterdag van de maand</strong>.<br>Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>.</div>
+      <div class="txt">Levering op <strong data-levering="datum">de tweede zaterdag van de maand</strong><span data-levering="ook"></span>.<br>Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>.</div>
       <div class="countdown" id="countdown-order">
         <div class="unit"><span class="val" data-levering="d">–</span><span class="lbl">dagen</span></div>
         <div class="unit"><span class="val" data-levering="u">–</span><span class="lbl">uur</span></div>
@@ -275,7 +275,7 @@
   </div>
 </main>
 
-<script src="levering.js?v=7"></script>
+<script src="levering.js?v=9"></script>
 <script>
   // Toggle visual "selected" state on the custom radio cards
   document.querySelectorAll('.option input[type="radio"]').forEach(function(input){
@@ -296,7 +296,7 @@
           var ochtend = m.value.indexOf('Ochtend') === 0;
           var avond = m.value.indexOf('Avond') === 0;
           var sl = window.leveringSloten && window.leveringSloten();
-          var kan = sl ? (isBezorgen ? sl.bezorgen : sl.afhalen).indexOf(m.value.split(' ')[0]) > -1
+          var kan = m.dataset.dag ? (isBezorgen && input.value.indexOf(m.dataset.wat) > -1) : sl ? (isBezorgen ? sl.bezorgen : sl.afhalen).indexOf(m.value.split(' ')[0]) > -1
                        : (!isBezorgen ? !avond : (input.value.indexOf('Oosterhout') > -1 ? !ochtend : ochtend));
           var kaart = m.closest('.option');
           m.disabled = !kan;
@@ -313,6 +313,21 @@
     document.querySelectorAll('input[name="moment"]').forEach(function(m){
       if (m.value.indexOf('Avond') !== 0) return;
       m.value = 'Avond (' + sl.avond + ')'; m.nextElementSibling.textContent = m.value; });
+    if (sl.ook) {
+      // Tweede dag in dezelfde ronde, alleen voor bezorgen in één plaats
+      var opties = document.querySelector('input[name="moment"]').closest('.options');
+      opties.insertAdjacentHTML('beforeend', '<label class="option"><input type="radio" name="moment" required><span class="opt-label"></span></label>');
+      var nieuw = opties.lastElementChild.querySelector('input');
+      nieuw.value = sl.ook.moment; nieuw.dataset.dag = sl.ook.dag; nieuw.dataset.wat = sl.ook.wat;
+      nieuw.nextElementSibling.textContent = sl.ook.tekst;
+      opties.closest('fieldset').querySelector('legend').textContent = 'Wanneer wil je je taart?';
+      document.querySelectorAll('input[name="moment"]').forEach(function(m){
+        if (!m.dataset.dag) m.nextElementSibling.textContent = 'Dinsdag 22 december, ' + m.value.charAt(0).toLowerCase() + m.value.slice(1);
+      });
+      nieuw.closest('.option').addEventListener('click', function(){
+        document.querySelectorAll('input[name="moment"]').forEach(function(x){ x.closest('.option').classList.toggle('selected', x === nieuw); });
+      });
+    }
   })();
 
   var form = document.getElementById('order-form');
@@ -330,6 +345,8 @@
     };
     // Eerst de eigen server. Formspree alleen als reserve, als dat niet lukt.
     var klantmail = false;
+    var gekozen = form.querySelector('input[name="moment"]:checked');
+    form.leverdatum.value = (gekozen && gekozen.dataset.dag) || leveringIso(volgendeLevering(new Date()));
     fetch('bevestig.php', { method: 'POST', body: new FormData(form) })
       .then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){ klantmail = d.klant === true; return d.ok === true; }).catch(function(){ return false; })
       .then(function(ok){
