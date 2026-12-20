@@ -57,7 +57,7 @@ function admin_page(string $title, string $body, bool $nav = true): void {
     if ($nav && admin_id()) {
         $here = basename($_SERVER['SCRIPT_NAME'] ?? '');
         echo '<nav>';
-        foreach (['index.php' => 'Overzicht', 'klanten.php' => 'Klanten', 'bestellingen.php' => 'Bestellingen'] as $f => $l)
+        foreach (['index.php' => 'Overzicht', 'klanten.php' => 'Klanten', 'bestellingen.php' => 'Bestellingen', 'proefpanel.php' => 'Proefpanel'] as $f => $l)
             echo '<a href="/beheer/' . ($f === 'index.php' ? '' : $f) . '"' . ($here === $f || ($here === 'klant.php' && $f === 'klanten.php') ? ' class="on"' : '') . '>' . $l . '</a>';
         echo '</nav>';
     }
