@@ -3,6 +3,7 @@
 require __DIR__ . '/../app/bootstrap.php';
 require __DIR__ . '/../app/beheer.php';
 require __DIR__ . '/../app/loyalty.php';
+require __DIR__ . '/../app/klant.php';
 admin_start();
 $admin = admin_require();
 $db = tl_db();
@@ -65,7 +66,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'delivery_cents' => $deliv, 'price_type' => $type, 'customer_name' => $c['name'], 'customer_email' => $c['email']]);
         admin_back('Bestelling toegevoegd. Zet hem op betaald zodra het geld binnen is.', $self);
     }
-    if ($do === 'betaald' && own('orders', $oid, $id)) admin_back(tl_order_paid($admin, $oid, (string) ($_POST['manier'] ?? '')), $self);
+    if ($do === 'betaald' && own('orders', $oid, $id)) {
+        $m = tl_order_paid($admin, $oid, (string) ($_POST['manier'] ?? ''));
+        if (str_starts_with($m, 'Op betaald')) $m .= tl_mail_paid($oid) ? ' De klant krijgt een mail met zijn stempelkaart.' : ' Er is geen mail gestuurd: geen e-mailadres bekend, of de mail lukte niet.';
+        admin_back($m, $self);
+    }
     if ($do === 'annuleren' && own('orders', $oid, $id)) admin_back(tl_order_cancel($admin, $oid, need((string) ($_POST['reden'] ?? ''), 'reden', $self)), $self);
     if ($do === 'beloning') {
         $type = (string) ($_POST['type'] ?? '');
@@ -100,7 +105,7 @@ $dots = str_repeat('●', min($open, $n)) . str_repeat('○', max(0, $n - $open)
 
 $s = $db->prepare('SELECT * FROM orders WHERE customer_id = ? ORDER BY created_at DESC, id DESC'); $s->execute([$id]);
 $orders = $s->fetchAll();
-$s = $db->prepare('SELECT r.*, rr.redeemed_at, o.order_no AS red_order FROM rewards r LEFT JOIN reward_redemptions rr ON rr.reward_id = r.id LEFT JOIN orders o ON o.id = rr.order_id WHERE r.customer_id = ? ORDER BY r.status = \'beschikbaar\' DESC, r.created_at DESC');
+$s = $db->prepare('SELECT r.*, rr.redeemed_at, o.order_no AS red_order, ro.order_no AS res_order FROM rewards r LEFT JOIN reward_redemptions rr ON rr.reward_id = r.id LEFT JOIN orders o ON o.id = rr.order_id LEFT JOIN orders ro ON ro.id = r.reserved_order_id WHERE r.customer_id = ? ORDER BY r.status = \'beschikbaar\' DESC, r.created_at DESC');
 $s->execute([$id]);
 $rewards = $s->fetchAll();
 $s = $db->prepare('SELECT s.*, o.order_no FROM stamps s LEFT JOIN orders o ON o.id = s.order_id WHERE s.customer_id = ? ORDER BY s.created_at DESC, s.id DESC'); $s->execute([$id]);
@@ -115,6 +120,7 @@ foreach ($rewards as $r) {
     $rw .= '<tr><td><span class="tag t-' . e($r['status']) . '">' . e($r['status']) . '</span><br><small>' . e(TL_REWARD_TYPES[$r['type']] ?? $r['type']) . '</small></td>'
         . '<td>' . e($r['description']) . '<br><small>' . e($r['reason']) . '</small>'
         . ($r['status'] === 'beschikbaar' && $r['expires_at'] ? '<br><small>Geldig tot ' . e(tl_local($r['expires_at'], false)) . '</small>' : '')
+        . ($r['status'] === 'beschikbaar' && $r['res_order'] ? '<br><span class="tag t-aangemaakt">gaat mee met ' . e($r['res_order']) . '</span>' : '')
         . ($r['redeemed_at'] ? '<br><small>Verzilverd ' . e(tl_local($r['redeemed_at'])) . ($r['red_order'] ? ' bij ' . e($r['red_order']) : '') . '</small>' : '') . '</td><td>';
     if ($r['status'] === 'beschikbaar') {
         $rw .= '<form method="post" class="inline">' . csrf_field() . '<input type="hidden" name="do" value="verzilveren"><input type="hidden" name="reward" value="' . (int) $r['id'] . '">'
@@ -129,7 +135,8 @@ foreach ($rewards as $r) {
 // Bestellingen
 $or = '';
 foreach ($orders as $o) {
-    $or .= '<tr><td><b>' . e($o['order_no']) . '</b><br><small>' . e($o['quantity'] . '× ' . (TL_PRODUCTS[$o['product']] ?? $o['product'])) . ($o['delivery_date'] ? ' · ' . e(tl_local($o['delivery_date'], false)) : '') . '</small>' . ($o['delivery_method'] ? '<br><small>' . e($o['delivery_method'] . ($o['delivery_moment'] ? ', ' . $o['delivery_moment'] : '')) . ($o['delivery_address'] ? '<br>' . e($o['delivery_address']) : '') . ($o['customer_phone'] ? ' · ' . e($o['customer_phone']) : '') . '</small>' : '')
+    $mee = $o['status'] === 'aangemaakt' ? tl_reserved_count((int) $o['id']) : 0;
+    $or .= '<tr><td><b>' . e($o['order_no']) . '</b>' . ($mee ? ' <span class="tag t-beschikbaar">+' . $mee . ' taartpunt mee</span>' : '') . '<br><small>' . e($o['quantity'] . '× ' . (TL_PRODUCTS[$o['product']] ?? $o['product'])) . ($o['delivery_date'] ? ' · ' . e(tl_local($o['delivery_date'], false)) : '') . '</small>' . ($o['delivery_method'] ? '<br><small>' . e($o['delivery_method'] . ($o['delivery_moment'] ? ', ' . $o['delivery_moment'] : '')) . ($o['delivery_address'] ? '<br>' . e($o['delivery_address']) : '') . ($o['customer_phone'] ? ' · ' . e($o['customer_phone']) : '') . '</small>' : '')
         . ($o['referral_code'] ? '<br><small>Code ' . e($o['referral_code']) . ($o['own_code'] ? ' (eigen)' : '') . '</small>' : '')
         . ($o['source'] === 'formulier' ? ' <span class="tag">website</span>' : '') . '</td>'
         . '<td>' . tl_euro((int) $o['amount_cents'] + (int) $o['delivery_cents']) . '<br><small>' . e(TL_PRICE_TYPES[$o['price_type']] ?? $o['price_type']) . '</small></td>'

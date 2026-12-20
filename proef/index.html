@@ -58,6 +58,7 @@ button,.btn{display:block;width:100%;text-align:center;border:0;border-radius:99
 button:disabled{opacity:.6}
 #err{color:#9c1c1c;font-weight:600;margin:16px 0 0}
 [hidden]{display:none!important}
+.hl{color:var(--wine);font-weight:600}legend{color:var(--brown)}:root{--brown:#4a2e22}
 .trap{position:absolute;left:-9999px}
 </style>
 </head>
@@ -67,7 +68,7 @@ button:disabled{opacity:.6}
 <form id="form" novalidate>
   <p class="k" id="panel">Proefpanel</p>
   <h1>Welk cijfer krijgt <em>deze appeltaart?</em></h1>
-  <p>Wees eerlijk, ook als het beter kan. Je helpt me bepalen wat er straks in het lab komt. Het kost je een minuut.</p>
+  <p>Wees <strong class="hl">eerlijk</strong>, ook als het beter kan. Je helpt me bepalen wat er straks in het lab komt. Het kost je <strong class="hl">een minuut</strong>.</p>
 
   <fieldset><legend>Jouw cijfer</legend><div class="grades" id="grades"></div>
     <label class="f" for="smaak">Wat viel je op aan de smaak?</label>
@@ -78,14 +79,14 @@ button:disabled{opacity:.6}
   </fieldset>
 
   <fieldset><legend>Verdien een stuk appeltaart</legend>
-    <p>Meld je aan voor mijn mail, dan krijg je meteen een persoonlijke link om door te sturen. Bestelt iemand via jou voor het eerst een hele taart? Dan krijgen jullie allebei een stuk cadeau.</p>
+    <p>Meld je aan voor mijn mail, dan krijg je meteen een <strong class="hl">persoonlijke link</strong> om door te sturen. Bestelt iemand via jou voor het eerst een hele taart? Dan krijgen jullie <strong class="hl">allebei een stuk cadeau</strong>.</p>
     <label class="check"><input type="checkbox" name="nieuws" id="nws"><span>Ja, mail mij over bestelrondes en nieuwe smaken, en geef mij mijn link. Afmelden kan altijd.</span></label>
     <div id="codebox" hidden><label class="f" for="kaartcode">De code op je kaartje</label>
     <input type="text" id="kaartcode" autocomplete="off" autocapitalize="characters" placeholder="Bijvoorbeeld 012-ABCD"></div>
   </fieldset>
 
   <fieldset><legend>Nooit meer een verjaardag zonder taart</legend>
-    <p>Van jezelf, je moeder of die ene collega. Je krijgt op tijd een mail, zodat je een taart in huis kunt halen. Je beslist dan pas of je bestelt.</p>
+    <p>Van jezelf, je moeder of die ene collega. Je krijgt <strong class="hl">op tijd een mail</strong>, zodat je een taart in huis kunt halen. Je beslist dan pas of je bestelt.</p>
     <label class="check"><input type="checkbox" name="herinnering" id="her"><span>Ja, herinner mij aan een verjaardag.</span></label>
     <div id="bday" hidden>
       <label class="f" for="jarige">Wie is er jarig?</label>
@@ -107,7 +108,7 @@ button:disabled{opacity:.6}
 <div id="done" hidden tabindex="-1">
   <p class="k" id="panel2">Proefpanel</p>
   <h1 id="doneTitle">Dank je wel. <em>Genoteerd.</em></h1>
-  <p id="doneText">Bij je volgende bestelling krijg je als panellid een stuk cadeau, welk cijfer je ook gaf.</p>
+  <p id="doneText">Bij je volgende bestelling krijg je als panellid <strong class="hl">een stuk cadeau</strong>, welk cijfer je ook gaf.</p>
   <section id="amb" hidden><h2>Je bent ambassadeur van Taartlab</h2>
   <p id="ref"></p><p class="k" id="mycode" hidden style="overflow-wrap:anywhere"></p>
   <a class="btn" id="wa" hidden target="_blank" rel="noopener">Stuur door via WhatsApp</a>

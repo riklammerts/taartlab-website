@@ -36,6 +36,13 @@ function tl_cents(string $s): ?int {
     return (int) round((float) str_replace(',', '.', $s) * 100);
 }
 function tl_euro(int $cents): string { return '€ ' . number_format($cents / 100, 2, ',', '.'); }
+// '2027-01-09' -> '9 januari'
+function tl_date_nl(?string $d): string {
+    if (!$d) return '';
+    $m = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+    $t = strtotime(substr($d, 0, 10));
+    return (int) date('j', $t) . ' ' . $m[(int) date('n', $t) - 1] . (date('Y', $t) !== date('Y') ? ' ' . date('Y', $t) : '');
+}
 function tl_local(?string $utc, bool $time = true): string {
     if (!$utc) return '';
     $d = new DateTime($utc, new DateTimeZone('UTC'));
@@ -68,7 +75,7 @@ function tl_open_stamps(int $customer): int {
 // Zet beschikbare beloningen waarvan de geldigheid voorbij is op vervallen
 function tl_expire_rewards(): void {
     $db = tl_db();
-    $ids = $db->query("SELECT id FROM rewards WHERE status = 'beschikbaar' AND expires_at IS NOT NULL AND expires_at < UTC_TIMESTAMP()")->fetchAll(PDO::FETCH_COLUMN);
+    $ids = $db->query("SELECT id FROM rewards WHERE status = 'beschikbaar' AND reserved_order_id IS NULL AND expires_at IS NOT NULL AND expires_at < UTC_TIMESTAMP()")->fetchAll(PDO::FETCH_COLUMN);
     foreach ($ids as $id) {
         $db->prepare("UPDATE rewards SET status = 'vervallen' WHERE id = ? AND status = 'beschikbaar'")->execute([$id]);
         tl_audit(null, 'beloning_vervallen', 'rewards', (int) $id);
@@ -107,6 +114,7 @@ function tl_review_received(int $customer, ?int $admin, string $how): string {
     $db->prepare('INSERT INTO rewards (customer_id, type, description, reason, expires_at) VALUES (?, ?, ?, ?, ?)')
         ->execute([$customer, 'proefpanel', tl_setting('reward_description', '1 gratis taartpunt'), 'Bedankt voor je cijfer in het proefpanel', tl_reward_expiry()]);
     tl_audit($admin, 'beloning_aangemaakt', 'rewards', (int) $db->lastInsertId(), 'Proefpanel');
+    tl_reserve_for_open_order($customer);
     return 'Cijfer verwerkt: de gratis taartpunt van het proefpanel staat klaar.';
 }
 
@@ -175,6 +183,7 @@ function tl_order_create(?int $admin, array $o): int {
                     $o['referral_code'] ?? null, (int) ($o['own_code'] ?? 0), $o['source'] ?? 'beheer', $o['customer_name'], $o['customer_email'], $o['customer_phone'] ?? null]);
             $id = (int) $db->lastInsertId();
             tl_audit($admin, 'bestelling_aangemaakt', 'orders', $id, ($o['source'] ?? 'beheer') === 'formulier' ? 'Via de website' : null);
+            if ($o['customer_id'] && ($o['source'] ?? 'beheer') !== 'import') tl_reserve_rewards((int) $o['customer_id'], $id);
             return $id;
         } catch (PDOException $e) {
             if ($e->getCode() !== '23000' || $try === 2) throw $e; // nummer net door iemand anders gepakt: opnieuw
@@ -183,9 +192,27 @@ function tl_order_create(?int $admin, array $o): int {
     throw new RuntimeException('Geen bestelnummer.');
 }
 
+// Alle beschikbare beloningen van de klant gaan mee met deze bestelling. Geeft het aantal terug.
+function tl_reserve_rewards(int $customer, int $order): int {
+    $s = tl_db()->prepare("UPDATE rewards SET reserved_order_id = ? WHERE customer_id = ? AND status = 'beschikbaar' AND reserved_order_id IS NULL
+                           AND (expires_at IS NULL OR expires_at > UTC_TIMESTAMP())");
+    $s->execute([$order, $customer]);
+    if ($n = $s->rowCount()) tl_audit(null, 'beloning_gereserveerd', 'orders', $order, "$n beloning(en) gaan mee");
+    return $n;
+}
+// Een nieuwe beloning gaat mee met een bestelling die al openstaat, als die er is
+function tl_reserve_for_open_order(int $customer): void {
+    $s = tl_db()->prepare("SELECT id FROM orders WHERE customer_id = ? AND status = 'aangemaakt' ORDER BY created_at, id LIMIT 1"); $s->execute([$customer]);
+    if ($o = (int) $s->fetchColumn()) tl_reserve_rewards($customer, $o);
+}
+function tl_reserved_count(int $order): int {
+    $s = tl_db()->prepare("SELECT COUNT(*) FROM rewards WHERE reserved_order_id = ? AND status = 'beschikbaar'"); $s->execute([$order]);
+    return (int) $s->fetchColumn();
+}
+
 // Een bestelling van het formulier op de website. Koppelt aan de klant met hetzelfde e-mailadres,
 // of maakt een nieuwe klant aan. Status blijft 'aangemaakt' tot de eigenaar de betaling afvinkt.
-function tl_order_from_form(array $f): string {
+function tl_order_from_form(array $f): array {
     $db = tl_db();
     $db->beginTransaction();
     try {
@@ -202,7 +229,7 @@ function tl_order_from_form(array $f): string {
         $s = $db->prepare('SELECT order_no FROM orders WHERE id = ?'); $s->execute([$id]);
         $no = (string) $s->fetchColumn();
         $db->commit();
-        return $no;
+        return ['no' => $no, 'rewards' => tl_reserved_count($id)];
     } catch (Throwable $t) { if ($db->inTransaction()) $db->rollBack(); throw $t; }
 }
 
@@ -217,9 +244,17 @@ function tl_order_paid(int $admin, int $order, string $method): string {
         $db->prepare("UPDATE orders SET status = 'betaald', payment_method = ?, paid_at = UTC_TIMESTAMP() WHERE id = ?")->execute([$method, $order]);
         tl_audit($admin, 'bestelling_betaald', 'orders', $order, $method);
         $msg = tl_stamp_for_order($order, $admin);
+        $s = $db->prepare("SELECT id FROM rewards WHERE reserved_order_id = ? AND status = 'beschikbaar' FOR UPDATE"); $s->execute([$order]);
+        $red = 0;
+        foreach ($s->fetchAll(PDO::FETCH_COLUMN) as $rid) {
+            $db->prepare('INSERT INTO reward_redemptions (reward_id, order_id, admin_id) VALUES (?, ?, ?)')->execute([$rid, $order, $admin]);
+            $db->prepare("UPDATE rewards SET status = 'verzilverd' WHERE id = ?")->execute([$rid]);
+            tl_audit($admin, 'beloning_verzilverd', 'rewards', (int) $rid, 'Automatisch bij bestelling ' . $order);
+            $red++;
+        }
         $db->commit();
     } catch (Throwable $t) { $db->rollBack(); throw $t; }
-    return 'Op betaald gezet. ' . $msg;
+    return 'Op betaald gezet. ' . $msg . ($red ? ' ' . $red . ' gratis ' . ($red === 1 ? 'taartpunt gaat' : 'taartpunten gaan') . ' mee met deze bestelling: geef ' . ($red === 1 ? 'hem' : 'ze') . ' mee.' : '');
 }
 
 function tl_order_cancel(int $admin, int $order, string $reason): string {
@@ -230,6 +265,7 @@ function tl_order_cancel(int $admin, int $order, string $reason): string {
         if (!$st || $st === 'geannuleerd') { $db->rollBack(); return 'Deze bestelling was al geannuleerd.'; }
         $db->prepare("UPDATE orders SET status = 'geannuleerd', cancelled_at = UTC_TIMESTAMP() WHERE id = ?")->execute([$order]);
         tl_audit($admin, 'bestelling_geannuleerd', 'orders', $order, $reason);
+        $db->prepare("UPDATE rewards SET reserved_order_id = NULL WHERE reserved_order_id = ? AND status = 'beschikbaar'")->execute([$order]);
         $msg = 'Geannuleerd.';
         $s = $db->prepare('SELECT id, reward_id FROM stamps WHERE order_id = ? AND voided_at IS NULL FOR UPDATE'); $s->execute([$order]);
         if ($stamp = $s->fetch()) {
@@ -256,6 +292,8 @@ function tl_order_link(int $admin, int $order, int $customer): string {
         if ($cur) { $db->rollBack(); return 'Deze bestelling hoort al bij een klant.'; }
         $db->prepare('UPDATE orders SET customer_id = ? WHERE id = ?')->execute([$customer, $order]);
         tl_audit($admin, 'bestelling_gekoppeld', 'orders', $order, 'Klant ' . $customer);
+        $st = $db->prepare('SELECT status FROM orders WHERE id = ?'); $st->execute([$order]);
+        if ($st->fetchColumn() === 'aangemaakt') tl_reserve_rewards($customer, $order);
         $msg = tl_stamp_for_order($order, $admin);
         $db->commit();
     } catch (Throwable $t) { $db->rollBack(); throw $t; }
@@ -270,6 +308,7 @@ function tl_reward_create(int $admin, int $customer, string $type, string $reaso
         ->execute([$customer, $type, tl_setting('reward_description', '1 gratis taartpunt'), mb_substr($reason, 0, 255), $order, $expires ? tl_reward_expiry() : null]);
     $id = (int) $db->lastInsertId();
     tl_audit($admin, 'beloning_aangemaakt', 'rewards', $id, $reason);
+    tl_reserve_for_open_order($customer);
     return $id;
 }
 

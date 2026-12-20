@@ -33,12 +33,12 @@ $t[] = time(); @file_put_contents($f, implode("\n", $t), LOCK_EX);
 
 // Bestelling ook in de database zetten, zodat stempels en beloningen kloppen.
 // Lukt dat niet, dan gaan de mails gewoon door: de bestelling mag nooit verloren gaan.
-$bestelnr = ''; $dbfout = false;
+$bestelnr = ''; $dbfout = false; $punten = 0;
 if (is_file(__DIR__ . '/app/loyalty.php')) {
   try {
     require_once __DIR__ . '/app/bootstrap.php';
     require_once __DIR__ . '/app/loyalty.php';
-    if (tl_config()) $bestelnr = tl_order_from_form([
+    if (tl_config()) ['no' => $bestelnr, 'rewards' => $punten] = tl_order_from_form([
       'naam' => $naam, 'email' => $email, 'telefoon' => $tel, 'product' => $p[1] === 3650 ? 'hele' : 'halve', 'aantal' => $n,
       'bedrag' => $n * $p[1], 'bezorging' => $l[1], 'levering' => $l[0], 'moment' => $moment, 'adres' => $l[1] ? $adres : '',
       'leverdatum' => $dag->format('Y-m-d'), 'code' => preg_match('/^[A-Za-z0-9-]{1,12}$/', $code) ? $code : '', 'eigen' => $via === 'eigen code']);
@@ -54,7 +54,8 @@ $datum = $dagen[(int) $dag->format('w')] . ' ' . (int) $dag->format('j') . ' ' .
 $euro = function ($c) { return '€' . number_format($c / 100, 2, ',', '.'); };
 $regels = "{$n} x {$p[0]}: " . $euro($n * $p[1]) . "\n" . ($l[1] ? 'Bezorgen: ' . $euro($l[1]) . "\n" : '') . 'Totaal: ' . $euro($n * $p[1] + $l[1]) . " (inclusief btw)\n\n"
   . "{$datum}, " . strtolower($moment) . "\n{$l[0]}" . ($l[1] ? "\n{$adres}" : '') . "\n";
-$tekst = "Hoi {$naam},\n\nDank je wel, ik heb je bestelling ontvangen.\n\n{$regels}\n"
+$cadeau = $punten ? ($punten === 1 ? 'Je hebt 1 gratis taartpunt gespaard. Die krijg je bij deze bestelling erbij.' : "Je hebt {$punten} gratis taartpunten gespaard. Die krijg je bij deze bestelling erbij.") : '';
+$tekst = "Hoi {$naam},\n\nDank je wel, ik heb je bestelling ontvangen.\n\n{$regels}\n" . ($cadeau ? "{$cadeau}\n\n" : '')
   . "Je krijgt van mij een betaalverzoek op {$tel}. Na je betaling is je bestelling definitief.\n\n"
   . "Je taart is bevroren. Leg hem thuis meteen in de vriezer, of ontdooi hem minimaal 12 uur in de koelkast, met de doos open. Daarna blijft hij gekoeld nog 3 dagen goed. Vries hem niet opnieuw in.\n"
   . "Haast? Zet hem bevroren ongeveer 15 minuten in de oven op 180 graden en laat hem daarna 30 minuten rusten.\n"
@@ -79,7 +80,7 @@ $html = '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="
   . '<h1 style="margin:0 0 14px;font-family:Georgia,serif;font-size:27px;line-height:1.25;color:#2B1B14">Dank je wel, ' . $h($naam) . '</h1>'
   . "<p style=\"{$al}\">Ik heb je bestelling ontvangen. Je krijgt van mij een betaalverzoek op " . $h($tel) . '. Na je betaling is je bestelling definitief.</p>'
   . "<h2 style=\"{$kopje}\">Je bestelling</h2><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">"
-  . $rij($h("{$n} x {$p[0]}"), $euro($n * $p[1])) . ($l[1] ? $rij('Bezorgen', $euro($l[1])) : '') . $rij('Totaal, inclusief btw', $euro($n * $p[1] + $l[1]), true) . '</table>'
+  . $rij($h("{$n} x {$p[0]}"), $euro($n * $p[1])) . ($l[1] ? $rij('Bezorgen', $euro($l[1])) : '') . ($punten ? $rij($punten . ' gratis ' . ($punten === 1 ? 'taartpunt' : 'taartpunten') . ' van je stempelkaart', '€0,00') : '') . $rij('Totaal, inclusief btw', $euro($n * $p[1] + $l[1]), true) . '</table>'
   . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px"><tr><td style="background:#2B1B14;padding:18px 20px;font-size:15px;line-height:1.6;color:#FBF2E2">'
   . '<strong style="color:#EBCB8C">' . ucfirst($datum) . '</strong><br>' . $h($moment) . '<br>' . $h($l[0]) . ($l[1] ? '<br>' . $h($adres) : '') . '</td></tr></table>'
   . "<h2 style=\"{$kopje}\">Bewaren en ontdooien</h2>"
@@ -103,6 +104,6 @@ function verstuur($aan, $onderwerp, $tekst, $antwoord, $html = '') {
   }
   return mail($aan, '=?UTF-8?B?' . base64_encode($onderwerp) . '?=', $body, $kop, '-finfo@taartlab.nl');
 }
-$kopie = verstuur('info@taartlab.nl', 'Bestelling ' . ($bestelnr ? "{$bestelnr} " : '') . "{$naam}: {$n} x {$p[0]}", ($bestelnr ? "Bestelnummer: {$bestelnr} (staat in het beheer)\n\n" : ($dbfout ? "Let op: niet in het beheer gezet, voeg hem daar zelf toe.\n\n" : '')) . "{$naam}\n{$tel}\n{$email}\n\n{$regels}\nCode: " . ($code ?: 'geen') . " ({$via})\n", $email);
+$kopie = verstuur('info@taartlab.nl', 'Bestelling ' . ($bestelnr ? "{$bestelnr} " : '') . "{$naam}: {$n} x {$p[0]}", ($bestelnr ? "Bestelnummer: {$bestelnr} (staat in het beheer)\n" . ($punten ? "GEEF MEE: {$punten} gratis " . ($punten === 1 ? 'taartpunt' : 'taartpunten') . " van de stempelkaart\n" : '') . "\n" : ($dbfout ? "Let op: niet in het beheer gezet, voeg hem daar zelf toe.\n\n" : '')) . "{$naam}\n{$tel}\n{$email}\n\n{$regels}\nCode: " . ($code ?: 'geen') . " ({$via})\n", $email);
 $klant = verstuur($email, 'Je bestelling bij Taartlab', $tekst, 'info@taartlab.nl', $html);
 stop($kopie ? 200 : 500, $kopie, $klant);

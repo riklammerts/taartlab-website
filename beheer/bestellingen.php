@@ -3,6 +3,7 @@
 require __DIR__ . '/../app/bootstrap.php';
 require __DIR__ . '/../app/beheer.php';
 require __DIR__ . '/../app/loyalty.php';
+require __DIR__ . '/../app/klant.php';
 admin_start();
 $admin = admin_require();
 $db = tl_db();
@@ -14,7 +15,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $do = (string) ($_POST['do'] ?? '');
     $oid = (int) ($_POST['order'] ?? 0);
-    if ($do === 'betaald') admin_back(tl_order_paid($admin, $oid, (string) ($_POST['manier'] ?? '')), $self);
+    if ($do === 'betaald') {
+        $m = tl_order_paid($admin, $oid, (string) ($_POST['manier'] ?? ''));
+        if (str_starts_with($m, 'Op betaald')) $m .= tl_mail_paid($oid) ? ' De klant krijgt een mail met zijn stempelkaart.' : ' Er is geen mail gestuurd: geen e-mailadres bekend, of de mail lukte niet.';
+        admin_back($m, $self);
+    }
     if ($do === 'annuleren') {
         $r = trim((string) ($_POST['reden'] ?? ''));
         if ($r === '') admin_back('Vul een reden in.', $self);
@@ -37,7 +42,8 @@ $copts = ''; foreach ($customers as $c) $copts .= '<option value="' . (int) $c['
 $sum = 0; $rows = '';
 foreach ($orders as $o) {
     $total = (int) $o['amount_cents'] + (int) $o['delivery_cents']; $sum += $total;
-    $rows .= '<tr><td><b>' . e($o['order_no']) . '</b><br>'
+    $mee = $o['status'] === 'aangemaakt' ? tl_reserved_count((int) $o['id']) : 0;
+    $rows .= '<tr><td><b>' . e($o['order_no']) . '</b>' . ($mee ? ' <span class="tag t-beschikbaar">+' . $mee . ' taartpunt mee</span>' : '') . '<br>'
         . ($o['customer_id'] ? '<a href="/beheer/klant.php?id=' . (int) $o['customer_id'] . '">' . e($o['cname']) . '</a>' : e($o['customer_name'] ?: 'Onbekend') . ' <span class="tag t-aangemaakt">niet gekoppeld</span>')
         . '<br><small>' . e($o['quantity'] . '× ' . (TL_PRODUCTS[$o['product']] ?? $o['product'])) . ($o['delivery_date'] ? ' · ' . e(tl_local($o['delivery_date'], false)) : '') . '</small>' . ($o['delivery_method'] ? '<br><small>' . e($o['delivery_method'] . ($o['delivery_moment'] ? ', ' . $o['delivery_moment'] : '')) . ($o['delivery_address'] ? '<br>' . e($o['delivery_address']) : '') . ($o['customer_phone'] ? ' · ' . e($o['customer_phone']) : '') . '</small>' : '')
         . ($o['referral_code'] ? '<br><small>Code ' . e($o['referral_code']) . ($o['own_code'] ? ' (eigen)' : '') . '</small>' : '')
