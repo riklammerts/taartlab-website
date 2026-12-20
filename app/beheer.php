@@ -21,6 +21,8 @@ function admin_id(): ?int {
 function admin_require(): int {
     $id = admin_id();
     if (!$id) { header('Location: /beheer/'); exit; }
+    // Nieuwe code maar de database nog niet bijgewerkt: eerst naar het overzicht om de migraties uit te voeren
+    if (tl_pending()) { admin_flash('De database moet eerst bijgewerkt worden. Tik op Migraties uitvoeren.'); header('Location: /beheer/'); exit; }
     return $id;
 }
 

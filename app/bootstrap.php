@@ -128,6 +128,9 @@ function tl_applied(): array {
     $db->exec('CREATE TABLE IF NOT EXISTS schema_migrations (version VARCHAR(64) NOT NULL PRIMARY KEY, applied_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
     return $db->query('SELECT version FROM schema_migrations ORDER BY version')->fetchAll(PDO::FETCH_COLUMN);
 }
+// true als er nog migraties uitgevoerd moeten worden
+function tl_pending(): bool { return (bool) array_diff(tl_migrations(), tl_applied()); }
+
 // Voert openstaande migraties in volgorde uit. Stopt bij de eerste fout. Geeft de uitgevoerde versies terug.
 function tl_migrate(): array {
     $db = tl_db(); $done = [];

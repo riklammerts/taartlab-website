@@ -32,6 +32,8 @@ function page(string $body): void {
 }
 
 if (!tl_config()) page('<h1>Stempelkaart</h1><p>De stempelkaart is nog niet beschikbaar.</p>');
+try { $pending = tl_pending(); } catch (Throwable $e) { $pending = true; error_log('Taartlab kaart: ' . $e->getMessage()); }
+if ($pending) page('<h1>Even geduld</h1><div class="box">De stempelkaart wordt bijgewerkt. Probeer het over een paar minuten opnieuw.</div>');
 
 $msg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $admin = admin_id();
 $err = $msg ? '<div class="card' . ($admin ? '' : ' err') . '">' . e($msg) . '</div>' : '';
+$err .= $admin ? admin_flash() : '';
 
 if (!$admin) {
     admin_page('Inloggen', $err . '<div class="card"><form method="post">' . csrf_field() . '<input type="hidden" name="do" value="inloggen">'
