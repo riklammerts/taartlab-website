@@ -1,0 +1,3 @@
+# Deze map bevat alleen code die door andere scripts wordt ingeladen. Nooit rechtstreeks opvraagbaar.
+Require all denied
+Deny from all

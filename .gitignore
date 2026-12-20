@@ -1,0 +1,13 @@
+# Nooit in GitHub: geheimen, lokale werkmappen
+config.php
+config-*.php
+!app/config.voorbeeld.php
+*.pem
+*.p12
+*.key
+*.json.key
+service-account*.json
+.claude-flow/
+.swarm/
+**/.claude-flow/
+**/.swarm/
