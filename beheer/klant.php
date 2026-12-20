@@ -35,11 +35,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $name = need((string) ($_POST['naam'] ?? ''), 'naam', $self);
         $email = trim((string) ($_POST['email'] ?? ''));
         if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) admin_back('Dat e-mailadres klopt niet.', $self);
+        $code = strtoupper(trim((string) ($_POST['kaartcode'] ?? '')));
+        if ($code !== '' && !preg_match('/^\d{3}-[A-Z0-9]{4}$/', $code)) admin_back('Een kaartcode ziet eruit als 001-ABCD.', $self);
+        $panel = !empty($_POST['panel']) ? 1 : 0;
+        $db->beginTransaction();
         try {
-            $db->prepare('UPDATE customers SET name = ?, email = ?, email_norm = ?, phone = ?, note = ? WHERE id = ?')
-                ->execute([mb_substr($name, 0, 120), $email ?: null, tl_email_norm($email), trim((string) ($_POST['telefoon'] ?? '')) ?: null, trim((string) ($_POST['notitie'] ?? '')) ?: null, $id]);
+            $db->prepare('UPDATE customers SET name = ?, email = ?, email_norm = ?, phone = ?, note = ?, customer_code = ?, panel = ? WHERE id = ?')
+                ->execute([mb_substr($name, 0, 120), $email ?: null, tl_email_norm($email), trim((string) ($_POST['telefoon'] ?? '')) ?: null, trim((string) ($_POST['notitie'] ?? '')) ?: null, $code ?: null, $panel, $id]);
+            if ($panel && !$c['panel'] && !$c['review_at']) {
+                // Nieuw panellid zonder cijfer: open stempels gaan wachten
+                $db->prepare('UPDATE stamps SET held = 1 WHERE customer_id = ? AND reward_id IS NULL AND voided_at IS NULL')->execute([$id]);
+            } elseif (!$panel && $c['panel']) {
+                $db->prepare('UPDATE stamps SET held = 0 WHERE customer_id = ? AND held = 1')->execute([$id]);
+                tl_convert_stamps($id, $admin);
+            }
+            $db->commit();
         } catch (PDOException $e) {
-            if ($e->getCode() === '23000') admin_back('Er is al een andere klant met dit e-mailadres.', $self);
+            $db->rollBack();
+            if ($e->getCode() === '23000') admin_back('Er is al een andere klant met dit e-mailadres of deze kaartcode.', $self);
             throw $e;
         }
         tl_audit($admin, 'klant_gewijzigd', 'customers', $id);
@@ -72,6 +85,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         admin_back(tl_reward_redeem($admin, $rid, $for && own('orders', $for, $id) ? $for : null), $self);
     }
     if ($do === 'intrekken' && own('rewards', $rid, $id)) admin_back(tl_reward_revoke($admin, $rid, need((string) ($_POST['reden'] ?? ''), 'reden', $self)), $self);
+    if ($do === 'cijfer') {
+        $db->beginTransaction();
+        try { $m = tl_review_received($id, $admin, 'Handmatig in het beheer'); $db->commit(); } catch (Throwable $t) { $db->rollBack(); throw $t; }
+        admin_back($m, $self);
+    }
     if ($do === 'stempel_erbij') admin_back(tl_stamp_add($admin, $id, need((string) ($_POST['reden'] ?? ''), 'reden', $self)), $self);
     if ($do === 'stempel_eraf') admin_back(tl_stamp_void($admin, $id, need((string) ($_POST['reden'] ?? ''), 'reden', $self)), $self);
     admin_back('Dat lukte niet.', $self);
@@ -79,6 +97,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $n = tl_stamps_per_reward();
 $open = tl_open_stamps($id);
+$held = tl_held_stamps($id);
+$panelInfo = '';
+if ($c['panel']) {
+    $panelInfo = '<p style="margin:8px 0 0">' . ($c['review_at'] ? '<span class="tag t-beschikbaar">Proefpanel: cijfer gegeven ' . e(tl_local($c['review_at'], false)) . '</span>'
+        : '<span class="tag t-aangemaakt">Proefpanel: wacht op cijfer</span>' . ($held ? ' <small>' . $held . ' ' . ($held === 1 ? 'stempel wacht' : 'stempels wachten') . '</small>' : '')
+          . '<form method="post" class="inline">' . csrf_field() . '<input type="hidden" name="do" value="cijfer"><button>Cijfer ontvangen</button></form>') . '</p>';
+}
 $dots = str_repeat('●', min($open, $n)) . str_repeat('○', max(0, $n - $open));
 
 $s = $db->prepare('SELECT * FROM orders WHERE customer_id = ? ORDER BY created_at DESC, id DESC'); $s->execute([$id]);
@@ -132,7 +157,7 @@ foreach ($orders as $o) {
 $st = '';
 foreach ($stamps as $x) {
     $st .= '<tr><td>' . e(tl_local($x['created_at'], false)) . '</td><td>' . e($x['order_no'] ?: ($x['source'] === 'import' ? 'Startstempel' : 'Handmatig')) . ($x['note'] ? '<br><small>' . e($x['note']) . '</small>' : '') . '</td><td>'
-        . ($x['voided_at'] ? '<span class="tag t-ingetrokken">ingetrokken</span><br><small>' . e($x['void_reason']) . '</small>' : ($x['reward_id'] ? '<span class="tag t-verzilverd">in beloning</span>' : '<span class="tag t-beschikbaar">open</span>')) . '</td></tr>';
+        . ($x['voided_at'] ? '<span class="tag t-ingetrokken">ingetrokken</span><br><small>' . e($x['void_reason']) . '</small>' : ($x['reward_id'] ? '<span class="tag t-verzilverd">in beloning</span>' : ($x['held'] ? '<span class="tag t-aangemaakt">wacht op cijfer</span>' : '<span class="tag t-beschikbaar">open</span>'))) . '</td></tr>';
 }
 
 $typeOpts = '';
@@ -143,6 +168,7 @@ $prodOpts = ''; foreach (TL_PRODUCTS as $k => $l) $prodOpts .= '<option value="'
 admin_page($c['name'], admin_flash()
     . '<div class="card"><div class="dots" aria-label="' . $open . ' van ' . $n . ' stempels">' . $dots . '</div><p style="margin:4px 0 0">' . $open . ' van ' . $n . ' stempels'
     . ($c['customer_code'] ? ' · kaart ' . e($c['customer_code']) : '') . '</p>'
+    . $panelInfo
     . ($c['email'] ? '<p style="margin:4px 0 0"><small>' . e($c['email']) . '</small></p>' : '') . ($c['note'] ? '<p style="margin:4px 0 0"><small>' . e($c['note']) . '</small></p>' : '') . '</div>'
 
     . '<h2>Beloningen</h2><div class="card">' . ($rw ? '<table>' . $rw . '</table>' : '<p>Nog geen beloningen.</p>')
@@ -168,4 +194,6 @@ admin_page($c['name'], admin_flash()
     . '<label for="m">E-mailadres</label><input id="m" name="email" type="email" value="' . e($c['email']) . '" maxlength="190">'
     . '<label for="t">Telefoon</label><input id="t" name="telefoon" value="' . e($c['phone']) . '" maxlength="30">'
     . '<label for="o">Notitie</label><input id="o" name="notitie" value="' . e($c['note']) . '" maxlength="255">'
+    . '<label for="k">Kaartcode proefpanel</label><input id="k" name="kaartcode" value="' . e($c['customer_code']) . '" maxlength="8" autocapitalize="characters" placeholder="001-ABCD">'
+    . '<label style="font-weight:400"><input type="checkbox" name="panel" value="1" style="width:auto"' . ($c['panel'] ? ' checked' : '') . '> Lid van het proefpanel: stempels tellen pas na het cijfer</label>'
     . '<button>Opslaan</button></form></details></div>');

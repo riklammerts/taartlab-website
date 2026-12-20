@@ -60,7 +60,14 @@ function tl_customer_create(?int $admin, string $name, ?string $email, ?string $
 
 // Telt open stempels (nog niet in een beloning omgezet en niet ongeldig gemaakt)
 function tl_open_stamps(int $customer): int {
-    $s = tl_db()->prepare('SELECT COUNT(*) FROM stamps WHERE customer_id = ? AND reward_id IS NULL AND voided_at IS NULL');
+    $s = tl_db()->prepare('SELECT COUNT(*) FROM stamps WHERE customer_id = ? AND reward_id IS NULL AND voided_at IS NULL AND held = 0');
+    $s->execute([$customer]);
+    return (int) $s->fetchColumn();
+}
+
+// Stempels die wachten op het cijfer van een panellid
+function tl_held_stamps(int $customer): int {
+    $s = tl_db()->prepare('SELECT COUNT(*) FROM stamps WHERE customer_id = ? AND reward_id IS NULL AND voided_at IS NULL AND held = 1');
     $s->execute([$customer]);
     return (int) $s->fetchColumn();
 }
@@ -80,7 +87,7 @@ function tl_expire_rewards(): void {
 function tl_convert_stamps(int $customer, ?int $admin): int {
     $db = tl_db(); $n = tl_stamps_per_reward(); $made = 0;
     while (true) {
-        $s = $db->prepare('SELECT id FROM stamps WHERE customer_id = ? AND reward_id IS NULL AND voided_at IS NULL ORDER BY created_at, id LIMIT ' . $n . ' FOR UPDATE');
+        $s = $db->prepare('SELECT id FROM stamps WHERE customer_id = ? AND reward_id IS NULL AND voided_at IS NULL AND held = 0 ORDER BY created_at, id LIMIT ' . $n . ' FOR UPDATE');
         $s->execute([$customer]);
         $ids = $s->fetchAll(PDO::FETCH_COLUMN);
         if (count($ids) < $n) break;
@@ -92,6 +99,31 @@ function tl_convert_stamps(int $customer, ?int $admin): int {
         $made++;
     }
     return $made;
+}
+
+// Panelleden krijgen hun stempels pas als ze hun cijfer hebben gegeven
+function tl_waits_for_review(int $customer): int {
+    $s = tl_db()->prepare('SELECT panel = 1 AND review_at IS NULL FROM customers WHERE id = ?'); $s->execute([$customer]);
+    return (int) $s->fetchColumn();
+}
+
+// Het cijfer van een panellid is binnen: wachtende stempels tellen mee en de proefpanelbeloning staat klaar.
+// Veilig om vaker aan te roepen. Moet binnen een transactie draaien.
+function tl_review_received(int $customer, ?int $admin, string $how): string {
+    $db = tl_db();
+    $s = $db->prepare('SELECT panel, review_at FROM customers WHERE id = ? FOR UPDATE'); $s->execute([$customer]);
+    $c = $s->fetch();
+    if (!$c || !$c['panel']) return 'Deze klant zit niet in het proefpanel.';
+    if ($c['review_at']) return 'Het cijfer was al verwerkt.';
+    $db->prepare('UPDATE customers SET review_at = UTC_TIMESTAMP() WHERE id = ?')->execute([$customer]);
+    $s = $db->prepare('UPDATE stamps SET held = 0 WHERE customer_id = ? AND held = 1'); $s->execute([$customer]);
+    $freed = $s->rowCount();
+    tl_audit($admin, 'cijfer_ontvangen', 'customers', $customer, $how);
+    $db->prepare('INSERT INTO rewards (customer_id, type, description, reason, expires_at) VALUES (?, ?, ?, ?, ?)')
+        ->execute([$customer, 'proefpanel', tl_setting('reward_description', '1 gratis taartpunt'), 'Bedankt voor je cijfer in het proefpanel', tl_reward_expiry()]);
+    tl_audit($admin, 'beloning_aangemaakt', 'rewards', (int) $db->lastInsertId(), 'Proefpanel');
+    $made = tl_convert_stamps($customer, $admin);
+    return 'Cijfer verwerkt: ' . $freed . ' ' . ($freed === 1 ? 'stempel telt' : 'stempels tellen') . ' nu mee en de proefpanelbeloning staat klaar.' . ($made ? ' De kaart is ook vol.' : '');
 }
 
 // Geeft de stempel voor een betaalde bestelling, als die er recht op heeft. Veilig om vaker aan te roepen.
@@ -106,8 +138,10 @@ function tl_stamp_for_order(int $order, ?int $admin): string {
     if ($o['price_type'] === 'promo') return 'Promo-bestelling: geen stempel.';
     $s = $db->prepare('SELECT id FROM stamps WHERE order_id = ?'); $s->execute([$order]);
     if ($s->fetchColumn()) return 'Stempel was al gegeven.';
-    $db->prepare("INSERT INTO stamps (customer_id, order_id, source) VALUES (?, ?, 'bestelling')")->execute([$o['customer_id'], $order]);
-    tl_audit($admin, 'stempel_gegeven', 'stamps', (int) $db->lastInsertId(), 'Bestelling ' . $order);
+    $held = tl_waits_for_review((int) $o['customer_id']);
+    $db->prepare("INSERT INTO stamps (customer_id, order_id, source, held) VALUES (?, ?, 'bestelling', ?)")->execute([$o['customer_id'], $order, $held]);
+    tl_audit($admin, 'stempel_gegeven', 'stamps', (int) $db->lastInsertId(), 'Bestelling ' . $order . ($held ? ', wacht op cijfer' : ''));
+    if ($held) return 'Stempel gegeven. Hij telt mee zodra dit panellid zijn cijfer heeft gegeven.';
     $made = tl_convert_stamps((int) $o['customer_id'], $admin);
     return 'Stempel gegeven.' . ($made ? ' De kaart is vol: er staat een gratis taartpunt klaar.' : '');
 }
@@ -115,7 +149,8 @@ function tl_stamp_for_order(int $order, ?int $admin): string {
 function tl_stamp_add(int $admin, int $customer, string $note): string {
     $db = tl_db(); $db->beginTransaction();
     try {
-        $db->prepare("INSERT INTO stamps (customer_id, source, note) VALUES (?, 'correctie', ?)")->execute([$customer, mb_substr($note, 0, 255)]);
+        $held = tl_waits_for_review($customer);
+        $db->prepare("INSERT INTO stamps (customer_id, source, note, held) VALUES (?, 'correctie', ?, ?)")->execute([$customer, mb_substr($note, 0, 255), $held]);
         tl_audit($admin, 'stempel_handmatig', 'stamps', (int) $db->lastInsertId(), $note);
         $made = tl_convert_stamps($customer, $admin);
         $db->commit();

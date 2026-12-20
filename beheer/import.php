@@ -22,6 +22,7 @@ function parse_rows(string $text, PDO $db): array {
         $r['bedrag'] = tl_cents($f[4] ?? '');
         $r['bezorging'] = tl_cents($f[5] ?? '0');
         $r['status'] = strtolower($f[6] ?? '');
+        $r['panel'] = in_array(strtolower($f[7] ?? ''), ['panel', 'ja', 'proefpanel'], true);
         if ($r['naam'] === '' || mb_strlen($r['naam']) > 120) $r['fout'] = 'Naam ontbreekt';
         elseif (!isset(TL_PRODUCTS[$r['product']])) $r['fout'] = 'Product moet hele of halve zijn';
         elseif ($r['aantal'] < 1 || $r['aantal'] > 50) $r['fout'] = 'Aantal klopt niet';
@@ -37,6 +38,7 @@ function parse_rows(string $text, PDO $db): array {
         }
         if (!$r['fout']) {
             if ($r['prijs'] === 'promo') $r['let_op'] = 'Promo: geen stempel';
+            elseif ($r['panel']) $r['let_op'] = 'Proefpanel: stempel telt na het cijfer';
             elseif ($r['status'] === 'betaald') $r['let_op'] = 'Krijgt meteen 1 stempel';
             else $r['let_op'] = 'Stempel volgt als jij op Betaald tikt';
         }
@@ -60,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $db->beginTransaction();
             try {
                 $cid = tl_customer_create($admin, $r['naam'], null, null, null, 'Pilot december 2026');
+                if ($r['panel']) $db->prepare('UPDATE customers SET panel = 1 WHERE id = ?')->execute([$cid]);
                 $oid = tl_order_create($admin, ['customer_id' => $cid, 'delivery_date' => '', 'product' => $r['product'], 'quantity' => $r['aantal'],
                     'amount_cents' => $r['bedrag'], 'delivery_cents' => $r['bezorging'], 'price_type' => $r['prijs'], 'source' => 'import',
                     'customer_name' => $r['naam'], 'customer_email' => null]);
@@ -95,6 +98,6 @@ if (($_GET['stap'] ?? '') === 'controle' && $text !== '') {
 
 admin_page('Klanten importeren', admin_flash()
     . '<div class="card"><p>Plak één klant per regel, met puntkomma\'s ertussen:</p>'
-    . '<p class="code" style="font-size:14px;letter-spacing:0">naam; hele/halve; aantal; normaal/familie/promo; bedrag taart; bezorging; betaald/open</p>'
-    . '<p><small>Voorbeeld: <code>Jan Jansen; hele; 1; normaal; 36,50; 3,50; open</code><br>Bedragen inclusief btw. Je ziet eerst een controle, er wordt nog niets opgeslagen.</small></p>'
+    . '<p class="code" style="font-size:14px;letter-spacing:0">naam; hele/halve; aantal; normaal/familie/promo; bedrag taart; bezorging; betaald/open; panel</p>'
+    . '<p><small>Voorbeeld: <code>Jan Jansen; hele; 1; normaal; 36,50; 3,50; open; panel</code><br>Zet <i>panel</i> aan het eind bij proefpanelleden: hun stempel telt pas als ze hun cijfer hebben gegeven. Anders laat je het weg.<br>Bedragen inclusief btw. Je ziet eerst een controle, er wordt nog niets opgeslagen.</small></p>'
     . '<form method="post">' . csrf_field() . '<input type="hidden" name="do" value="controleren"><textarea name="lijst" rows="12" style="font:14px ui-monospace,monospace" required>' . e($text) . '</textarea><button>Controleren</button></form></div>');
