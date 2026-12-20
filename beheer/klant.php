@@ -99,7 +99,7 @@ $panelInfo = '';
 $s = $db->prepare('SELECT score, taste, created_at FROM panel_reviews WHERE customer_id = ? ORDER BY created_at DESC'); $s->execute([$id]);
 foreach ($s->fetchAll() as $rv) $panelInfo .= '<p style="margin:8px 0 0"><b style="font:700 22px Georgia,serif;color:var(--wine)">' . (int) $rv['score'] . '</b> <small>' . e(tl_local($rv['created_at'], false)) . '</small>' . ($rv['taste'] ? '<br><small>' . e($rv['taste']) . '</small>' : '') . '</p>';
 if ($c['panel']) {
-    $panelInfo = '<p style="margin:8px 0 0">' . ($c['review_at'] ? '<span class="tag t-beschikbaar">Proefpanel: cijfer gegeven ' . e(tl_local($c['review_at'], false)) . '</span>'
+    $panelInfo .= '<p style="margin:8px 0 0">' . ($c['review_at'] ? '<span class="tag t-beschikbaar">Proefpanel: cijfer gegeven ' . e(tl_local($c['review_at'], false)) . '</span>'
         : '<span class="tag t-aangemaakt">Proefpanel: taartpunt wacht op cijfer</span>'
           . '<form method="post" class="inline">' . csrf_field() . '<input type="hidden" name="do" value="cijfer"><button>Cijfer ontvangen</button></form>') . '</p>';
 }
