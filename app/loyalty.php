@@ -49,7 +49,7 @@ function tl_email_norm(?string $email): ?string {
     return $e === '' ? null : $e;
 }
 
-function tl_customer_create(int $admin, string $name, ?string $email, ?string $phone, ?string $code, ?string $note): int {
+function tl_customer_create(?int $admin, string $name, ?string $email, ?string $phone, ?string $code, ?string $note): int {
     $db = tl_db();
     $db->prepare('INSERT INTO customers (public_id, customer_code, email, email_norm, name, phone, note) VALUES (?, ?, ?, ?, ?, ?, ?)')
         ->execute([bin2hex(random_bytes(16)), $code ?: null, $email ?: null, tl_email_norm($email), $name, $phone ?: null, $note ?: null]);
@@ -147,21 +147,47 @@ function tl_next_order_no(): string {
     return sprintf('TL-%s-%04d', $y, $last ? (int) substr($last, -4) + 1 : 1);
 }
 
-function tl_order_create(int $admin, array $o): int {
+function tl_order_create(?int $admin, array $o): int {
     $db = tl_db();
     for ($try = 0; $try < 3; $try++) {
         try {
-            $db->prepare("INSERT INTO orders (order_no, customer_id, delivery_date, product, quantity, amount_cents, delivery_cents, price_type, source, customer_name, customer_email)
-                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-                ->execute([tl_next_order_no(), $o['customer_id'], $o['delivery_date'] ?: null, $o['product'], $o['quantity'], $o['amount_cents'], $o['delivery_cents'], $o['price_type'], $o['source'] ?? 'beheer', $o['customer_name'], $o['customer_email']]);
+            $db->prepare("INSERT INTO orders (order_no, customer_id, delivery_date, product, quantity, amount_cents, delivery_cents, delivery_method, delivery_moment, delivery_address,
+                            price_type, referral_code, own_code, source, customer_name, customer_email, customer_phone)
+                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+                ->execute([tl_next_order_no(), $o['customer_id'], $o['delivery_date'] ?: null, $o['product'], $o['quantity'], $o['amount_cents'], $o['delivery_cents'],
+                    $o['delivery_method'] ?? null, $o['delivery_moment'] ?? null, $o['delivery_address'] ?? null, $o['price_type'],
+                    $o['referral_code'] ?? null, (int) ($o['own_code'] ?? 0), $o['source'] ?? 'beheer', $o['customer_name'], $o['customer_email'], $o['customer_phone'] ?? null]);
             $id = (int) $db->lastInsertId();
-            tl_audit($admin, 'bestelling_aangemaakt', 'orders', $id);
+            tl_audit($admin, 'bestelling_aangemaakt', 'orders', $id, ($o['source'] ?? 'beheer') === 'formulier' ? 'Via de website' : null);
             return $id;
         } catch (PDOException $e) {
             if ($e->getCode() !== '23000' || $try === 2) throw $e; // nummer net door iemand anders gepakt: opnieuw
         }
     }
     throw new RuntimeException('Geen bestelnummer.');
+}
+
+// Een bestelling van het formulier op de website. Koppelt aan de klant met hetzelfde e-mailadres,
+// of maakt een nieuwe klant aan. Status blijft 'aangemaakt' tot de eigenaar de betaling afvinkt.
+function tl_order_from_form(array $f): string {
+    $db = tl_db();
+    $db->beginTransaction();
+    try {
+        $norm = tl_email_norm($f['email']);
+        $s = $db->prepare('SELECT id FROM customers WHERE email_norm = ? AND deleted_at IS NULL FOR UPDATE'); $s->execute([$norm]);
+        $cid = (int) $s->fetchColumn();
+        if (!$cid) $cid = tl_customer_create(null, $f['naam'], $f['email'], $f['telefoon'], null, null);
+        $id = tl_order_create(null, [
+            'customer_id' => $cid, 'delivery_date' => $f['leverdatum'], 'product' => $f['product'], 'quantity' => $f['aantal'],
+            'amount_cents' => $f['bedrag'], 'delivery_cents' => $f['bezorging'], 'delivery_method' => mb_substr($f['levering'], 0, 80),
+            'delivery_moment' => $f['moment'], 'delivery_address' => $f['adres'] ?: null, 'price_type' => 'normaal',
+            'referral_code' => $f['code'] ? strtoupper($f['code']) : null, 'own_code' => $f['eigen'] ? 1 : 0, 'source' => 'formulier',
+            'customer_name' => $f['naam'], 'customer_email' => $f['email'], 'customer_phone' => $f['telefoon'] ?: null]);
+        $s = $db->prepare('SELECT order_no FROM orders WHERE id = ?'); $s->execute([$id]);
+        $no = (string) $s->fetchColumn();
+        $db->commit();
+        return $no;
+    } catch (Throwable $t) { if ($db->inTransaction()) $db->rollBack(); throw $t; }
 }
 
 // Alleen de eigenaar zet een bestelling op betaald, met de manier waarop. Nooit automatisch.

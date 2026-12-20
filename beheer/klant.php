@@ -112,7 +112,9 @@ foreach ($rewards as $r) {
 // Bestellingen
 $or = '';
 foreach ($orders as $o) {
-    $or .= '<tr><td><b>' . e($o['order_no']) . '</b><br><small>' . e($o['quantity'] . '× ' . (TL_PRODUCTS[$o['product']] ?? $o['product'])) . ($o['delivery_date'] ? ' · ' . e(tl_local($o['delivery_date'], false)) : '') . '</small></td>'
+    $or .= '<tr><td><b>' . e($o['order_no']) . '</b><br><small>' . e($o['quantity'] . '× ' . (TL_PRODUCTS[$o['product']] ?? $o['product'])) . ($o['delivery_date'] ? ' · ' . e(tl_local($o['delivery_date'], false)) : '') . '</small>' . ($o['delivery_method'] ? '<br><small>' . e($o['delivery_method'] . ($o['delivery_moment'] ? ', ' . $o['delivery_moment'] : '')) . ($o['delivery_address'] ? '<br>' . e($o['delivery_address']) : '') . ($o['customer_phone'] ? ' · ' . e($o['customer_phone']) : '') . '</small>' : '')
+        . ($o['referral_code'] ? '<br><small>Code ' . e($o['referral_code']) . ($o['own_code'] ? ' (eigen)' : '') . '</small>' : '')
+        . ($o['source'] === 'formulier' ? ' <span class="tag">website</span>' : '') . '</td>'
         . '<td>' . tl_euro((int) $o['amount_cents'] + (int) $o['delivery_cents']) . '<br><small>' . e(TL_PRICE_TYPES[$o['price_type']] ?? $o['price_type']) . '</small></td>'
         . '<td><span class="tag t-' . e($o['status']) . '">' . e($o['status']) . '</span>' . ($o['payment_method'] ? '<br><small>' . e($o['payment_method']) . '</small>' : '') . '<br>';
     if ($o['status'] === 'aangemaakt') {

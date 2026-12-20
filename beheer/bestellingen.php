@@ -39,7 +39,9 @@ foreach ($orders as $o) {
     $total = (int) $o['amount_cents'] + (int) $o['delivery_cents']; $sum += $total;
     $rows .= '<tr><td><b>' . e($o['order_no']) . '</b><br>'
         . ($o['customer_id'] ? '<a href="/beheer/klant.php?id=' . (int) $o['customer_id'] . '">' . e($o['cname']) . '</a>' : e($o['customer_name'] ?: 'Onbekend') . ' <span class="tag t-aangemaakt">niet gekoppeld</span>')
-        . '<br><small>' . e($o['quantity'] . '× ' . (TL_PRODUCTS[$o['product']] ?? $o['product'])) . ($o['delivery_date'] ? ' · ' . e(tl_local($o['delivery_date'], false)) : '') . '</small></td>'
+        . '<br><small>' . e($o['quantity'] . '× ' . (TL_PRODUCTS[$o['product']] ?? $o['product'])) . ($o['delivery_date'] ? ' · ' . e(tl_local($o['delivery_date'], false)) : '') . '</small>' . ($o['delivery_method'] ? '<br><small>' . e($o['delivery_method'] . ($o['delivery_moment'] ? ', ' . $o['delivery_moment'] : '')) . ($o['delivery_address'] ? '<br>' . e($o['delivery_address']) : '') . ($o['customer_phone'] ? ' · ' . e($o['customer_phone']) : '') . '</small>' : '')
+        . ($o['referral_code'] ? '<br><small>Code ' . e($o['referral_code']) . ($o['own_code'] ? ' (eigen)' : '') . '</small>' : '')
+        . ($o['source'] === 'formulier' ? ' <span class="tag">website</span>' : '') . '</td>'
         . '<td>' . tl_euro($total) . '<br><small>' . e(TL_PRICE_TYPES[$o['price_type']] ?? $o['price_type']) . '</small></td>'
         . '<td><span class="tag t-' . e($o['status']) . '">' . e($o['status']) . '</span>' . ($o['payment_method'] ? '<br><small>' . e($o['payment_method']) . '</small>' : '') . '<br>';
     if ($o['status'] === 'aangemaakt') {

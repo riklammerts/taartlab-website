@@ -6,7 +6,7 @@ header('Cache-Control: no-store');
 function stop($code, $ok, $klant = false) { http_response_code($code); echo json_encode(['ok' => $ok, 'klant' => $klant]); exit; }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') stop(405, false);
 $host = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
-if (!in_array($host, ['taartlab.nl', 'www.taartlab.nl'], true)) stop(403, false);
+if (!in_array($host, ['taartlab.nl', 'www.taartlab.nl', 'test.taartlab.nl'], true)) stop(403, false);
 if (!empty($_POST['_gotcha'])) stop(200, true);
 
 function veld($k, $max) {
@@ -30,6 +30,23 @@ $f = sys_get_temp_dir() . '/taartlab_' . hash('sha256', ($_SERVER['REMOTE_ADDR']
 $t = array_filter(is_file($f) ? explode("\n", (string) file_get_contents($f)) : [], function ($x) { return (int) $x > time() - 3600; });
 if (count($t) >= 5) stop(429, false);
 $t[] = time(); @file_put_contents($f, implode("\n", $t), LOCK_EX);
+
+// Bestelling ook in de database zetten, zodat stempels en beloningen kloppen.
+// Lukt dat niet, dan gaan de mails gewoon door: de bestelling mag nooit verloren gaan.
+$bestelnr = ''; $dbfout = false;
+if (is_file(__DIR__ . '/app/loyalty.php')) {
+  try {
+    require_once __DIR__ . '/app/bootstrap.php';
+    require_once __DIR__ . '/app/loyalty.php';
+    if (tl_config()) $bestelnr = tl_order_from_form([
+      'naam' => $naam, 'email' => $email, 'telefoon' => $tel, 'product' => $p[1] === 3650 ? 'hele' : 'halve', 'aantal' => $n,
+      'bedrag' => $n * $p[1], 'bezorging' => $l[1], 'levering' => $l[0], 'moment' => $moment, 'adres' => $l[1] ? $adres : '',
+      'leverdatum' => $dag->format('Y-m-d'), 'code' => preg_match('/^[A-Za-z0-9-]{1,12}$/', $code) ? $code : '', 'eigen' => $via === 'eigen code']);
+  } catch (Throwable $e) {
+    $dbfout = true;
+    error_log('Taartlab: bestelling niet in de database gezet: ' . $e->getMessage());
+  }
+}
 
 $maanden = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 $dagen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
@@ -86,6 +103,6 @@ function verstuur($aan, $onderwerp, $tekst, $antwoord, $html = '') {
   }
   return mail($aan, '=?UTF-8?B?' . base64_encode($onderwerp) . '?=', $body, $kop, '-finfo@taartlab.nl');
 }
-$kopie = verstuur('info@taartlab.nl', "Bestelling {$naam}: {$n} x {$p[0]}", "{$naam}\n{$tel}\n{$email}\n\n{$regels}\nCode: " . ($code ?: 'geen') . " ({$via})\n", $email);
+$kopie = verstuur('info@taartlab.nl', 'Bestelling ' . ($bestelnr ? "{$bestelnr} " : '') . "{$naam}: {$n} x {$p[0]}", ($bestelnr ? "Bestelnummer: {$bestelnr} (staat in het beheer)\n\n" : ($dbfout ? "Let op: niet in het beheer gezet, voeg hem daar zelf toe.\n\n" : '')) . "{$naam}\n{$tel}\n{$email}\n\n{$regels}\nCode: " . ($code ?: 'geen') . " ({$via})\n", $email);
 $klant = verstuur($email, 'Je bestelling bij Taartlab', $tekst, 'info@taartlab.nl', $html);
 stop($kopie ? 200 : 500, $kopie, $klant);
