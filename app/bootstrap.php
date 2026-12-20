@@ -37,7 +37,10 @@ function e(?string $s): string { return htmlspecialchars((string) $s, ENT_QUOTES
 
 function tl_headers(): void {
     header('Content-Type: text/html; charset=utf-8');
-    header('Cache-Control: no-store');
+    header('Cache-Control: no-store, private');
+    header('Pragma: no-cache');
+    // LiteSpeed Cache op de server mag deze pagina's nooit bewaren: anders zie je na inloggen een oude pagina
+    header('X-LiteSpeed-Cache-Control: no-cache, private');
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: DENY');
     header('Referrer-Policy: same-origin');

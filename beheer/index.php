@@ -53,7 +53,7 @@ if (!$admin) {
         . '<label for="m">E-mailadres</label><input id="m" name="email" type="email" autocomplete="username" required>'
         . '<label for="w">Wachtwoord</label><input id="w" name="wachtwoord" type="password" autocomplete="current-password" required>'
         . '<label for="c">Code uit je authenticator-app</label><input id="c" name="code" inputmode="numeric" autocomplete="one-time-code" required>'
-        . '<button>Inloggen</button></form></div>', false);
+        . '<button>Inloggen</button></form></div><p><small><a href="/beheer/herstel.php">Kom je er niet in? Inloggen herstellen</a></small></p>', false);
     exit;
 }
 

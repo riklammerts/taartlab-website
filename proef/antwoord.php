@@ -2,6 +2,7 @@
 // Mailt een antwoord van het proefpanel naar info@taartlab.nl. Stuurt nooit iets naar een ander adres.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+header('X-LiteSpeed-Cache-Control: no-cache');
 function stop($code, $ok) { http_response_code($code); echo json_encode(['ok' => $ok]); exit; }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') stop(405, false);
 $host = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);

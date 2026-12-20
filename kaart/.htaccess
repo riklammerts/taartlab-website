@@ -1,0 +1,7 @@
+# Beheer nooit laten cachen door LiteSpeed
+<IfModule LiteSpeed>
+  CacheDisable public /
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-store, private"
+</IfModule>

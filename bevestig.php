@@ -3,6 +3,7 @@
 // Prijzen worden hier opnieuw berekend, zodat niemand ze in de browser kan aanpassen.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+header('X-LiteSpeed-Cache-Control: no-cache');
 function stop($code, $ok, $klant = false) { http_response_code($code); echo json_encode(['ok' => $ok, 'klant' => $klant]); exit; }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') stop(405, false);
 $host = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
