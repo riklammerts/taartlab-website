@@ -36,6 +36,15 @@ function tl_cents(string $s): ?int {
     return (int) round((float) str_replace(',', '.', $s) * 100);
 }
 function tl_euro(int $cents): string { return '€ ' . number_format($cents / 100, 2, ',', '.'); }
+// Omschrijving voor het betaalverzoek, bijvoorbeeld: Taartlab bestelling 22 dec - 1 hele taart (TL-0012)
+function tl_payment_text(array $o): string {
+    $m = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+    $t = strtotime(substr($o['delivery_date'] ?: $o['created_at'], 0, 10));
+    $q = (int) $o['quantity'];
+    $what = $q . ' ' . ($o['product'] === 'hele' ? ($q === 1 ? 'hele taart' : 'hele taarten') : ($q === 1 ? 'halve taart' : 'halve taarten'));
+    return 'Taartlab bestelling ' . (int) date('j', $t) . ' ' . $m[(int) date('n', $t) - 1] . ' - ' . $what . ' (TL-' . substr($o['order_no'], -4) . ')';
+}
+
 // '2027-01-09' -> '9 januari'
 function tl_date_nl(?string $d): string {
     if (!$d) return '';

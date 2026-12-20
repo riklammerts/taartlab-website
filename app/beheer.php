@@ -52,6 +52,7 @@ function admin_page(string $title, string $body, bool $nav = true): void {
         . '.note{background:#eef6ee;border-color:#b9dcbf}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 140px}.inline{display:inline}.inline button{margin:4px 4px 0 0;padding:6px 12px;font-size:14px}'
         . '.alt{background:#fff;color:var(--wine);border:1px solid var(--wine)}.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;background:#eee}.t-betaald,.t-beschikbaar{background:#dff0e2}.t-aangemaakt{background:#fff1d6}.t-geannuleerd,.t-vervallen,.t-ingetrokken{background:#f1e1e1}.t-verzilverd{background:#e3e7f5}'
         . '.dots{font-size:26px;letter-spacing:4px;color:var(--wine)}details summary{cursor:pointer;font-weight:600;color:var(--wine)}a{color:var(--wine)}'
+        . '@media (max-width:640px){table.stack td{display:block;border:0;padding:3px 0}table.stack tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}table.stack td:last-child{padding-bottom:6px}}.pay{background:#fff7e6;border:1px solid #ebcb8c;border-radius:8px;padding:6px 8px;margin:6px 0}.pay code{font-size:13px;word-break:break-word}.pay .copy{margin:4px 0 0;padding:4px 10px;font-size:13px;background:#2a1a14}'
         . 'table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}small{color:#6b5a4c}'
         . '</style></head><body><header><b>Taartlab beheer</b>';
     if ($nav && admin_id()) echo '<form method="post" action="/beheer/">' . csrf_field() . '<input type="hidden" name="do" value="uitloggen"><button>Uitloggen</button></form>';
@@ -63,5 +64,5 @@ function admin_page(string $title, string $body, bool $nav = true): void {
             echo '<a href="/beheer/' . ($f === 'index.php' ? '' : $f) . '"' . ($here === $f || ($here === 'klant.php' && $f === 'klanten.php') ? ' class="on"' : '') . '>' . $l . '</a>';
         echo '</nav>';
     }
-    echo '<main><h1>' . e($title) . '</h1>' . $body . '</main></body></html>';
+    echo '<main><h1>' . e($title) . '</h1>' . $body . '</main><script src="/beheer/beheer.js" defer></script></body></html>';
 }

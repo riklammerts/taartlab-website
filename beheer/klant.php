@@ -144,6 +144,7 @@ foreach ($orders as $o) {
         . '<td>' . tl_euro((int) $o['amount_cents'] + (int) $o['delivery_cents']) . '<br><small>' . e(TL_PRICE_TYPES[$o['price_type']] ?? $o['price_type']) . '</small></td>'
         . '<td><span class="tag t-' . e($o['status']) . '">' . e($o['status']) . '</span>' . ($o['payment_method'] ? '<br><small>' . e($o['payment_method']) . '</small>' : '') . '<br>';
     if ($o['status'] === 'aangemaakt') {
+        $or .= '<div class="pay"><small>Betaalverzoek ' . tl_euro((int) $o['amount_cents'] + (int) $o['delivery_cents']) . '</small><br><code>' . e(tl_payment_text($o)) . '</code> <button type="button" class="copy" data-copy="' . e(tl_payment_text($o)) . '">Kopieer</button></div>';
         $or .= '<form method="post" class="inline">' . csrf_field() . '<input type="hidden" name="do" value="betaald"><input type="hidden" name="order" value="' . (int) $o['id'] . '">'
             . '<button name="manier" value="betaalverzoek">Betaald via verzoek</button><button name="manier" value="contant">Contant</button></form>';
     }
@@ -178,7 +179,7 @@ admin_page($c['name'], admin_flash()
     . '<label for="br">Reden</label><input id="br" name="reden" required maxlength="255" placeholder="Bijvoorbeeld: eerste klant, bedankt">'
     . '<p><small>Geldig voor ' . (int) tl_setting('reward_valid_days', '183') . ' dagen.</small></p><button>Toevoegen</button></form></details></div>'
 
-    . '<h2>Bestellingen</h2><div class="card">' . ($or ? '<table>' . $or . '</table>' : '<p>Nog geen bestellingen.</p>')
+    . '<h2>Bestellingen</h2><div class="card">' . ($or ? '<table class="stack">' . $or . '</table>' : '<p>Nog geen bestellingen.</p>')
     . '<details><summary>Bestelling toevoegen</summary><form method="post">' . csrf_field() . '<input type="hidden" name="do" value="bestelling">'
     . '<div class="row"><div><label for="p">Product</label><select id="p" name="product">' . $prodOpts . '</select></div><div><label for="a">Aantal</label><input id="a" name="aantal" type="number" min="1" max="50" value="1" required></div></div>'
     . '<div class="row"><div><label for="pt">Prijs</label><select id="pt" name="prijs">' . $priceOpts . '</select></div><div><label for="ld">Leverdatum</label><input id="ld" name="leverdatum" type="date"></div></div>'

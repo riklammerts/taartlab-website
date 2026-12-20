@@ -51,6 +51,7 @@ foreach ($orders as $o) {
         . '<td>' . tl_euro($total) . '<br><small>' . e(TL_PRICE_TYPES[$o['price_type']] ?? $o['price_type']) . '</small></td>'
         . '<td><span class="tag t-' . e($o['status']) . '">' . e($o['status']) . '</span>' . ($o['payment_method'] ? '<br><small>' . e($o['payment_method']) . '</small>' : '') . '<br>';
     if ($o['status'] === 'aangemaakt') {
+        $rows .= '<div class="pay"><small>Betaalverzoek ' . tl_euro((int) $o['amount_cents'] + (int) $o['delivery_cents']) . '</small><br><code>' . e(tl_payment_text($o)) . '</code> <button type="button" class="copy" data-copy="' . e(tl_payment_text($o)) . '">Kopieer</button></div>';
         $rows .= '<form method="post" class="inline">' . csrf_field() . '<input type="hidden" name="do" value="betaald"><input type="hidden" name="order" value="' . (int) $o['id'] . '">'
             . '<button name="manier" value="betaalverzoek">Betaald via verzoek</button><button name="manier" value="contant">Contant</button></form>';
     }
@@ -70,5 +71,5 @@ foreach (['open' => 'Nog te betalen', 'betaald' => 'Betaald', 'geannuleerd' => '
     $tabs .= '<a href="/beheer/bestellingen.php?f=' . $k . '" class="tag' . ($k === $filter ? ' t-beschikbaar' : '') . '" style="text-decoration:none;margin:0 6px 6px 0">' . $l . '</a>';
 
 admin_page('Bestellingen', admin_flash() . '<p>' . $tabs . '</p>'
-    . '<div class="card">' . ($rows ? '<table>' . $rows . '</table><p><small>' . count($orders) . ' bestellingen · samen ' . tl_euro($sum) . '</small></p>' : '<p>Geen bestellingen in deze lijst.</p>') . '</div>'
+    . '<div class="card">' . ($rows ? '<table class="stack">' . $rows . '</table><p><small>' . count($orders) . ' bestellingen · samen ' . tl_euro($sum) . '</small></p>' : '<p>Geen bestellingen in deze lijst.</p>') . '</div>'
     . '<p><small>Een bestelling voeg je toe bij de klant zelf, via Klanten.</small></p>');
