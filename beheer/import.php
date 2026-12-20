@@ -38,9 +38,7 @@ function parse_rows(string $text, PDO $db): array {
         }
         if (!$r['fout']) {
             if ($r['prijs'] === 'promo') $r['let_op'] = 'Promo: geen stempel';
-            elseif ($r['panel']) $r['let_op'] = 'Proefpanel: stempel telt na het cijfer';
-            elseif ($r['status'] === 'betaald') $r['let_op'] = 'Krijgt meteen 1 stempel';
-            else $r['let_op'] = 'Stempel volgt als jij op Betaald tikt';
+            else $r['let_op'] = ($r['status'] === 'betaald' ? 'Krijgt meteen 1 stempel' : 'Stempel volgt als jij op Betaald tikt') . ($r['panel'] ? '. Proefpanel: taartpunt na het cijfer' : '');
         }
         $rows[] = $r;
     }
@@ -99,5 +97,5 @@ if (($_GET['stap'] ?? '') === 'controle' && $text !== '') {
 admin_page('Klanten importeren', admin_flash()
     . '<div class="card"><p>Plak één klant per regel, met puntkomma\'s ertussen:</p>'
     . '<p class="code" style="font-size:14px;letter-spacing:0">naam; hele/halve; aantal; normaal/familie/promo; bedrag taart; bezorging; betaald/open; panel</p>'
-    . '<p><small>Voorbeeld: <code>Jan Jansen; hele; 1; normaal; 36,50; 3,50; open; panel</code><br>Zet <i>panel</i> aan het eind bij proefpanelleden: hun stempel telt pas als ze hun cijfer hebben gegeven. Anders laat je het weg.<br>Bedragen inclusief btw. Je ziet eerst een controle, er wordt nog niets opgeslagen.</small></p>'
+    . '<p><small>Voorbeeld: <code>Jan Jansen; hele; 1; normaal; 36,50; 3,50; open; panel</code><br>Zet <i>panel</i> aan het eind bij proefpanelleden: ze krijgen een gratis taartpunt zodra hun cijfer binnen is. Anders laat je het weg.<br>Bedragen inclusief btw. Je ziet eerst een controle, er wordt nog niets opgeslagen.</small></p>'
     . '<form method="post">' . csrf_field() . '<input type="hidden" name="do" value="controleren"><textarea name="lijst" rows="12" style="font:14px ui-monospace,monospace" required>' . e($text) . '</textarea><button>Controleren</button></form></div>');

@@ -17,7 +17,7 @@ $t = array_filter(is_file($f) ? explode("\n", (string) file_get_contents($f)) : 
 if (count($t) >= 40) stop(429, false);
 $t[] = time(); @file_put_contents($f, implode("\n", $t), LOCK_EX);
 
-// Het cijfer ook in de database bewaren. Hoort de kaartcode bij een panellid, dan tellen zijn stempels vanaf nu mee.
+// Het cijfer ook in de database bewaren. Hoort de kaartcode bij een panellid, dan staat zijn gratis taartpunt klaar.
 // Lukt dat niet, dan gaat de mail gewoon door.
 $verwerkt = '';
 if (is_file(__DIR__ . '/../app/loyalty.php')) {

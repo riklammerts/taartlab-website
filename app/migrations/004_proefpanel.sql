@@ -1,12 +1,9 @@
--- Taartlab Loyalty, migratie 004: proefpanel. Stempels van een panellid tellen pas mee na zijn cijfer.
+-- Taartlab Loyalty, migratie 004: proefpanel. Een panellid krijgt zijn gratis taartpunt pas na zijn cijfer.
 -- Terugdraaien: 004_proefpanel.down.sql
 
 ALTER TABLE customers
   ADD COLUMN panel     TINYINT(1) NOT NULL DEFAULT 0 AFTER customer_code,  -- 1 = lid van het proefpanel
   ADD COLUMN review_at DATETIME   NULL AFTER panel;                        -- wanneer het cijfer binnenkwam
-
-ALTER TABLE stamps
-  ADD COLUMN held TINYINT(1) NOT NULL DEFAULT 0 AFTER reward_id;           -- 1 = wacht op het cijfer van het panellid
 
 CREATE TABLE panel_reviews (
   id           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
