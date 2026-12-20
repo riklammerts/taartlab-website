@@ -8,7 +8,7 @@ tl_session('tl_kaart_s');
 
 function page(string $body): void {
     echo '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        . '<meta name="robots" content="noindex"><meta name="theme-color" content="#7A2333"><meta name="apple-mobile-web-app-title" content="Taartlab"><meta name="apple-mobile-web-app-capable" content="yes">'
+        . '<meta name="robots" content="noindex"><meta name="theme-color" content="#7A2333"><meta name="apple-mobile-web-app-title" content="Taartlab"><link rel="apple-touch-icon" href="/kaart/icoon.png"><link rel="icon" href="/kaart/icoon.png"><meta name="apple-mobile-web-app-capable" content="yes">'
         . '<title>Mijn stempelkaart · Taartlab</title><style>'
         . ':root{--wine:#7A2333;--wine-dark:#5C1A26;--cream:#FBF2E2;--ink:#2B1B14;--brown:#4A2E22;--gold:#EBCB8C;--gold-soft:#FFF3DA;--line:#E7D6BF}*{box-sizing:border-box}'
         . 'body{margin:0;font:16px/1.55 -apple-system,system-ui,Segoe UI,sans-serif;background:var(--cream);color:var(--ink)}'
@@ -25,6 +25,7 @@ function page(string $body): void {
         . '.link{background:none;color:var(--wine);text-decoration:underline;padding:0;width:auto;font-weight:400;margin:0;display:inline}'
         . 'table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right}'
         . '.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}.tag.ok{background:#E3F1E5;color:#25603A}.tag.wait{background:var(--gold-soft);color:#8A5A00;border:1px solid var(--gold)}'
+        . '.howto ol{margin:8px 0 0;padding-left:22px}.howto li{margin:0 0 8px}.howto .key{display:inline-block;min-width:26px;text-align:center;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:var(--cream);color:var(--brown);font-weight:700}'
         . 'p.muted,.muted{color:#5A483F;font-size:14px}a{color:var(--wine)}.upd{display:flex;justify-content:space-between;color:#8a776b;font-size:13px;margin-top:26px}'
         . '</style></head><body><header><div class="in"><span>&bull;</span> Taartlab</div></header><main>' . $body . '</main><script src="/kaart/kaart.js" defer></script></body></html>';
     exit;
@@ -105,6 +106,18 @@ page('<h1>Hoi <span class="name">' . e($first) . '</span></h1>'
     . ($rw ? '<h2>Klaar voor jou</h2>' . $rw : '')
     . '<h2>Je bestellingen</h2>' . ($or ? '<div class="box"><table>' . $or . '</table></div>' : '<p class="muted">Nog geen bestellingen.</p>')
     . '<a class="btn" href="/bestellen.html">Bestel een taart</a>'
-    . '<h2>Altijd bij de hand</h2><p class="muted">Zet deze pagina op je beginscherm. Op een iPhone: tik op de deelknop en kies <i>Zet op beginscherm</i>. Op Android: menu en dan <i>Toevoegen aan startscherm</i>.</p>'
+    . '<h2>Zet je kaart op je beginscherm</h2>'
+    . '<div class="box howto" data-os="ios"><b>iPhone</b><ol>'
+    . '<li>Open deze pagina in <strong class="hl">Safari</strong>. Zit je in je mailapp, tik dan eerst op het kompas of op <i>Open in Safari</i>.</li>'
+    . '<li>Tik onderin op de <strong class="hl">drie puntjes</strong> <span class="key">•••</span> naast het adres. Zie je meteen het deelicoon <span class="key"><svg width="15" height="17" viewBox="0 0 15 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M7.5 1v10M4 4.5 7.5 1 11 4.5"/><path d="M5 7H2.5v9h10V7H10"/></svg></span>, dan sla je deze stap over.</li>'
+    . '<li>Tik op <strong class="hl">Deel</strong> <span class="key"><svg width="15" height="17" viewBox="0 0 15 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M7.5 1v10M4 4.5 7.5 1 11 4.5"/><path d="M5 7H2.5v9h10V7H10"/></svg></span>.</li>'
+    . '<li>Scrol een stukje omlaag en tik op <strong class="hl">Zet op beginscherm</strong> <span class="key">&#xFF0B;</span>. Staat het er niet? Tik dan eerst op <i>Meer</i>.</li>'
+    . '<li>Tik rechtsboven op <strong class="hl">Voeg toe</strong>. Je kaart staat nu als icoon tussen je apps.</li></ol></div>'
+    . '<div class="box howto" data-os="android"><b>Android</b><ol>'
+    . '<li>Open deze pagina in <strong class="hl">Chrome</strong>.</li>'
+    . '<li>Tik rechtsboven op de <strong class="hl">drie puntjes</strong> <span class="key">&#x22EE;</span>.</li>'
+    . '<li>Tik op <strong class="hl">Toevoegen aan startscherm</strong> of <strong class="hl">App installeren</strong>.</li>'
+    . '<li>Tik op <strong class="hl">Toevoegen</strong>. Je kaart staat nu tussen je apps.</li></ol></div>'
+    . '<p class="muted" id="howto-other" hidden><a href="#" id="howto-all">Andere telefoon? Toon beide uitleggen</a></p>'
     . '<div class="upd"><span>Bijgewerkt om ' . e((new DateTime('now', new DateTimeZone('Europe/Amsterdam')))->format('H:i')) . ' · <a href="/kaart/">Vernieuwen</a></span>'
     . '<form method="post" style="margin:0">' . csrf_field() . '<input type="hidden" name="do" value="uitloggen"><button class="link">Uitloggen</button></form></div>');

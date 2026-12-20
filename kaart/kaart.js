@@ -8,3 +8,17 @@
   });
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 })();
+
+// Toon alleen de uitleg voor het eigen toestel. Draait de kaart al als icoon op het beginscherm, dan is de uitleg niet meer nodig.
+(function () {
+  var boxes = document.querySelectorAll('.howto');
+  if (!boxes.length) return;
+  var standalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches;
+  var ua = navigator.userAgent, os = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : '';
+  var title = boxes[0].previousElementSibling;
+  if (standalone) { boxes.forEach(function (b) { b.hidden = true; }); if (title) title.hidden = true; return; }
+  if (!os) return;
+  boxes.forEach(function (b) { b.hidden = b.getAttribute('data-os') !== os; });
+  var other = document.getElementById('howto-other'), all = document.getElementById('howto-all');
+  if (other && all) { other.hidden = false; all.onclick = function (e) { e.preventDefault(); boxes.forEach(function (b) { b.hidden = false; }); other.hidden = true; }; }
+})();
