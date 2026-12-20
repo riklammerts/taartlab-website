@@ -1,7 +1,5 @@
-# Beheer nooit laten cachen door LiteSpeed
-<IfModule LiteSpeed>
-  CacheDisable public /
-</IfModule>
+# Beheer en kaart nooit laten cachen
 <IfModule mod_headers.c>
   Header set Cache-Control "no-store, private"
+  Header set X-LiteSpeed-Cache-Control "no-cache, private"
 </IfModule>
