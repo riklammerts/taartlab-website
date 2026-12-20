@@ -14,7 +14,7 @@ function page(string $body): void {
         . 'body{margin:0;font:16px/1.55 -apple-system,system-ui,Segoe UI,sans-serif;background:var(--cream);color:var(--ink)}'
         . 'header{padding:20px 22px 0;max-width:520px;margin:0 auto;font:700 22px Georgia,serif}header span{color:var(--wine)}'
         . 'main{max-width:520px;margin:0 auto;padding:16px 18px 48px}h1{font:700 28px/1.2 Georgia,serif;margin:8px 0 16px}h2{font:700 19px Georgia,serif;color:var(--wine);margin:28px 0 8px}'
-        . '.card{background:var(--wine);color:#fff;border-radius:18px;padding:22px;box-shadow:0 10px 30px #7a233333}.card small{color:#f3dcc0}'
+        . '.card{background:var(--wine);color:#fff;border-radius:18px;padding:22px;box-shadow:0 10px 30px #7a233333;margin-bottom:18px}.card small{color:#f3dcc0}'
         . '.stamps{display:flex;gap:10px;margin:16px 0 10px}.stamp{flex:1;aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff80;display:grid;place-items:center;font-size:22px}'
         . '.stamp.on{background:var(--gold);border:2px solid var(--gold);color:var(--wine)}.stamp.wait{border:2px solid var(--gold);color:var(--gold);font-size:15px}'
         . '.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 12px}'
