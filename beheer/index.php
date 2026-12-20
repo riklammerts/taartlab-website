@@ -69,4 +69,4 @@ admin_page('Overzicht', $err . $env
     . ($pending ? '<p class="warn">Nog uit te voeren: ' . e(implode(', ', $pending)) . '</p><form method="post">' . csrf_field() . '<input type="hidden" name="do" value="migreren"><button>Migraties uitvoeren</button></form>'
                 : '<p class="ok">Alles is bijgewerkt.</p>')
     . '</div><div class="card"><h2 style="margin-top:0">Inhoud</h2><table>' . $rows . '</table></div>'
-    . '<p><a href="/beheer/klanten.php">Naar klanten</a> · <a href="/beheer/bestellingen.php">Naar bestellingen</a></p>');
+    . '<p><a href="/beheer/klanten.php">Naar klanten</a> · <a href="/beheer/bestellingen.php">Naar bestellingen</a> · <a href="/beheer/import.php">Klanten importeren</a></p>');

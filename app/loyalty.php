@@ -152,8 +152,8 @@ function tl_order_create(int $admin, array $o): int {
     for ($try = 0; $try < 3; $try++) {
         try {
             $db->prepare("INSERT INTO orders (order_no, customer_id, delivery_date, product, quantity, amount_cents, delivery_cents, price_type, source, customer_name, customer_email)
-                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'beheer', ?, ?)")
-                ->execute([tl_next_order_no(), $o['customer_id'], $o['delivery_date'] ?: null, $o['product'], $o['quantity'], $o['amount_cents'], $o['delivery_cents'], $o['price_type'], $o['customer_name'], $o['customer_email']]);
+                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+                ->execute([tl_next_order_no(), $o['customer_id'], $o['delivery_date'] ?: null, $o['product'], $o['quantity'], $o['amount_cents'], $o['delivery_cents'], $o['price_type'], $o['source'] ?? 'beheer', $o['customer_name'], $o['customer_email']]);
             $id = (int) $db->lastInsertId();
             tl_audit($admin, 'bestelling_aangemaakt', 'orders', $id);
             return $id;
