@@ -90,7 +90,7 @@ foreach ($rewards as $r) {
     $when = $r['ordered_at'] ? 'Gaat mee met je bestelling' . ($r['delivery_date'] ? ' van ' . e(tl_date_nl($r['delivery_date'])) : '') . '.'
         : 'Krijg je automatisch bij je volgende bestelling.';
     $rw .= '<div class="box reward"><b>' . e($r['description']) . '</b><br>' . $when . '<br><span class="muted">' . e($r['reason'])
-        . ($r['expires_at'] && !$r['ordered_at'] ? ' · geldig tot ' . e(tl_date_nl(tl_local($r['expires_at'], false) ? date('Y-m-d', strtotime($r['expires_at'] . ' UTC')) : '')) : '') . '</span></div>';
+        . ($r['expires_at'] && !$r['ordered_at'] ? ' · geldig tot ' . e(tl_date_nl($r['expires_at'])) : '') . '</span></div>';
 }
 $or = '';
 foreach ($orders as $o) {
