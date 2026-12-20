@@ -17,6 +17,7 @@ if ($hasAdmin) { header('Location: /beheer/'); exit; }
 
 $msg = '';
 $token = (string) (tl_config()['setup_token'] ?? '');
+if (isset($_GET['opnieuw'])) { unset($_SESSION['setup']); header('Location: /beheer/setup.php'); exit; }
 $step = $_SESSION['setup'] ?? null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -65,5 +66,5 @@ if (!$step) {
         . '<p class="code">' . e(trim(chunk_split($step['secret'], 4, ' '))) . '</p>'
         . '<p><a href="' . e($uri) . '">Of tik hier om hem direct in je app te zetten</a> (werkt op de telefoon met de app).</p>'
         . '<form method="post">' . csrf_field() . '<input type="hidden" name="do" value="bevestig"><label for="c">Code van 6 cijfers uit de app</label>'
-        . '<input id="c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" required><button>Bevestigen</button></form></div>', false);
+        . '<input id="c" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" required><button>Bevestigen</button></form><p><a href="/beheer/setup.php?opnieuw=1">Opnieuw beginnen met een nieuwe sleutel</a></p></div>', false);
 }

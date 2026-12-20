@@ -92,7 +92,8 @@ function tl_audit(?int $admin, string $action, string $entity, ?int $id = null, 
 // ---------- TOTP (RFC 6238), voor de tweede factor van beheer ----------
 function totp_secret(): string {
     $a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'; $s = '';
-    foreach (str_split(random_bytes(20)) as $byte) $s .= $a[ord($byte) & 31];
+    // 32 tekens = 160 bits: de lengte die authenticator-apps verwachten
+    foreach (str_split(random_bytes(32)) as $byte) $s .= $a[ord($byte) & 31];
     return $s;
 }
 function base32_decode_str(string $b32): string {
