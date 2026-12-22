@@ -176,6 +176,7 @@ em{font-style:italic;font-weight:400;color:var(--wine)}
 .prijs .pp{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--gold-soft)}
 .voor{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:6px}
 .totaal{margin-top:10px;font-size:1rem;opacity:.85}
+.anker{margin:6px 0 0;font-size:.9rem;opacity:.7}
 .totaal b{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--ivory)}
 .specs{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light)}
 .specs div{padding:14px 0}
@@ -351,7 +352,7 @@ footer a:hover{color:var(--ivory)}
       <p class="big" data-reveal style="margin-top:22px">Een verse taart moet je op tijd halen en snel opeten. Deze ligt gewoon <b>klaar in je vriezer</b>, maandenlang. <em>Jij bepaalt wanneer.</em></p>
       <figure class="vriesbeeld" data-mask><img src="assets/doos-vriezer.webp" width="1400" height="870" alt="Dichte taartdoos met een venster waardoor je de bevroren, voorgesneden appeltaart met ijskristallen ziet" loading="lazy"><figcaption class="mono">Recht uit de vriezer &middot; voorgesneden en klaar</figcaption></figure>
       <div class="moments">
-        <div class="moment" data-reveal><span class="mono">Onverwacht</span><h3>Visite aan de deur</h3><p>Een paar punten een kwartier in de oven, even laten rusten, en er staat appeltaart op tafel.</p></div>
+        <div class="moment" data-reveal><span class="mono">Onverwacht</span><h3>Visite aan de deur</h3><p>Nooit meer met lege handen als er onverwacht iemand aanbelt. Een paar punten een kwartier in de oven, even laten rusten, en er staat appeltaart op tafel.</p></div>
         <div class="moment" data-reveal style="--d:.1s"><span class="mono">Gepland</span><h3>Een verjaardag</h3><p>Avond van tevoren in de koelkast, de volgende dag een complete taart voor tien.</p></div>
         <div class="moment" data-reveal style="--d:.2s"><span class="mono">Op het werk</span><h3>Traktatie voor het team</h3><p>Voor een jarige collega of een vrijdagmiddag. <a href="kantoor/">Vraag een voorstel aan</a>.</p></div>
         <div class="moment" data-reveal style="--d:.3s"><span class="mono">Gewoon</span><h3>Zin in iets lekkers</h3><p>Voorgesneden, dus je pakt er ook gewoon &eacute;&eacute;n punt uit. De rest blijft goed.</p></div>
@@ -386,13 +387,14 @@ footer a:hover{color:var(--ivory)}
               <span class="pp">per punt</span>
             </div>
             <p class="totaal"><span class="v-hele">Hele taart, samen <b>&euro;36,50</b></span><span class="v-halve">Halve taart, samen <b>&euro;19,50</b></span> &middot; inclusief btw</p>
+            <p class="anker">Ter vergelijking: in de lunchroom betaal je al snel &euro;4,50 of meer voor een punt appeltaart.</p>
             <div class="specs">
               <div><b class="v-hele">10</b><b class="v-halve">5</b><span>royale punten</span></div>
               <div><b class="v-hele">1.850 g</b><b class="v-halve">925 g</b><span>appeltaart</span></div>
               <div><b>12 mnd</b><span>houdbaar na bakken</span></div>
             </div>
             <p class="tip v-hele"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9.5 7 13.5 15 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>5 extra royale punten voor maar &euro;17 extra.</b> De laagste prijs per punt, en de rest blijft gewoon goed in je vriezer.</span></p>
-            <p class="tip v-halve"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M9 5.5v4M9 12.3v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Goed voor een weekend. <b>Voor &euro;17 meer heb je er 5 punten bij</b>, met de hele taart. <label for="m-hele" style="text-decoration:underline;cursor:pointer">Bekijk de hele</label></span></p>
+            <p class="tip v-halve"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M9 5.5v4M9 12.3v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span><b>Eerst proeven?</b> Begin met een halve. <b>Voor &euro;17 meer heb je er 5 punten bij</b>, met de hele taart. <label for="m-hele" style="text-decoration:underline;cursor:pointer">Bekijk de hele</label></span></p>
             <a class="btn light v-hele" href="bestellen.html?v=2&amp;product=hele">Bestel de hele taart <span class="arr">&rarr;</span></a>
             <a class="btn light v-halve" href="bestellen.html?v=2&amp;product=halve">Bestel de halve taart <span class="arr">&rarr;</span></a>
             <p class="klein">Betalen via een betaalverzoek. Ophalen in Eindhoven, of bezorgd in Eindhoven (tot 5 km van het centrum), Oosterhout en Breda (&euro;3,50).</p>
@@ -438,7 +440,7 @@ footer a:hover{color:var(--ivory)}
       <div class="band" data-reveal>
         <div>
           <h3>Volgende levering <strong data-levering="datum">de tweede zaterdag van de maand</strong><span data-levering="ook"></span></h3>
-          <p>Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>. E&eacute;n vaste leverdag per maand. Zo houd ik het simpel en de prijs scherp.</p>
+          <p>Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>. E&eacute;n vaste leverdag per maand. Zo houd ik het simpel en de prijs scherp.<span data-levering="nadien"></span></p>
         </div>
         <div class="teller" aria-label="Tijd tot de besteldeadline">
           <div><b data-levering="d">&ndash;</b><span>dagen</span></div>

@@ -25,6 +25,8 @@ var LEVERING = {
     zet('deadline',D[dl.getDay()]+' '+dl.getDate()+' '+M[dl.getMonth()]+', 23:59');
     var e = extraVan(z), o = e && e.ook && e.ook.dag.split('-');
     zet('ook', o ? ', of in '+e.ook.wat+' op '+D[new Date(+o[0],o[1]-1,+o[2]).getDay()]+' '+(+o[2])+' '+M[o[1]-1] : '');
+    var na = volgende(new Date(dl.getTime()+1000));
+    zet('nadien', na ? ' Mis je deze, dan is de volgende levering pas op '+D[na.getDay()]+' '+na.getDate()+' '+M[na.getMonth()]+'.' : '');
     zet('dag',z.getDate()); zet('maand',M[z.getMonth()]); zet('iso',iso(z));
     zet('d',Math.floor(r/864e5)); zet('u',Math.floor(r%864e5/36e5)); zet('m',Math.floor(r%36e5/6e4));
   }
