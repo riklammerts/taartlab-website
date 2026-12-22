@@ -16,7 +16,7 @@ function veld($k, $max) {
   return preg_match('/^.{0,' . $max . '}$/u', $v) ? $v : '';
 }
 $producten = ['Halve taart (5 stuks) — €19,50' => ['Halve taart (5 stuks), bevroren', 1950], 'Hele taart (10 stuks) — €36,50' => ['Hele taart (10 stuks), bevroren', 3650]];
-$levering = ['Afhalen bij Le Sorelline in Eindhoven (Vrijstraat 48)' => ['Afhalen aan de Vrijstraat 48 in Eindhoven', 0], 'Bezorgen in Eindhoven (+€3,50, binnen 5 km van het centrum)' => ['Bezorgen in Eindhoven', 350], 'Bezorgen in Oosterhout (+€3,50)' => ['Bezorgen in Oosterhout', 350]];
+$levering = ['Afhalen bij Le Sorelline in Eindhoven (Vrijstraat 48)' => ['Afhalen aan de Vrijstraat 48 in Eindhoven', 0], 'Bezorgen in Eindhoven (+€3,50, binnen 5 km van het centrum)' => ['Bezorgen in Eindhoven', 350], 'Bezorgen in Oosterhout (+€3,50)' => ['Bezorgen in Oosterhout', 350], 'Bezorgen in Breda (+€3,50)' => ['Bezorgen in Breda', 350]];
 $p = $producten[veld('product', 80)] ?? null; $l = $levering[veld('delivery', 120)] ?? null;
 $n = filter_var($_POST['aantal'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 10]]);
 $email = filter_var(veld('email', 120), FILTER_VALIDATE_EMAIL);
