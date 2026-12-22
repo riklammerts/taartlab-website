@@ -1,951 +1,550 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taartlab: de appeltaart voor in je vriezer</title>
-<meta name="description" content="De appeltaart die altijd klaarligt in je vriezer. Roomboter, 50% appel, 10 royale punten van 185 gram, tot 12 maanden houdbaar. Ophalen in Eindhoven of bezorgd in Eindhoven en Oosterhout.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Taartlab: patisserie-appeltaart voor in je vriezer</title>
+<meta name="description" content="Altijd een goede appeltaart in huis. Kruimeldeeg met roomboter, 50% appel, voorgesneden in royale punten van 185 gram en tot 12 maanden houdbaar in de vriezer. Ophalen in Eindhoven of bezorgd in Eindhoven en Oosterhout.">
+<link rel="canonical" href="https://taartlab.nl/">
+<meta name="theme-color" content="#2B1B14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taartlab">
-<meta property="og:title" content="Taartlab: een goede appeltaart in je vriezer">
-<meta property="og:description" content="De appeltaart die altijd klaarligt in je vriezer. Roomboter, 50% appel, voorgesneden in royale punten.">
+<meta property="og:title" content="Taartlab: altijd een goede appeltaart in je vriezer">
+<meta property="og:description" content="Patisseriekwaliteit, diepgevroren en voorgesneden. Haal hem eruit wanneer jij wilt.">
 <meta property="og:url" content="https://taartlab.nl/">
 <meta property="og:image" content="https://taartlab.nl/assets/deelfoto.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Appeltaart van Taartlab met een losse punt ervoor">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/kaart/icoon.png">
+<link rel="apple-touch-icon" href="/kaart/icoon.png">
+<link rel="preload" as="image" href="assets/taart-boven.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Taartlab appeltaart","description":"Appeltaart met kruimeldeeg van roomboter en 50% appel, diepgevroren en voorgesneden in punten van circa 185 gram.","image":"https://taartlab.nl/assets/foto-taart-boven.jpg","brand":{"@type":"Brand","name":"Taartlab"},
+"offers":[{"@type":"Offer","name":"Hele taart, 10 punten","price":"36.50","priceCurrency":"EUR","availability":"https://schema.org/PreOrder","url":"https://taartlab.nl/bestellen.html?v=2&product=hele"},
+{"@type":"Offer","name":"Halve taart, 5 punten","price":"19.50","priceCurrency":"EUR","availability":"https://schema.org/PreOrder","url":"https://taartlab.nl/bestellen.html?v=2&product=halve"}]}
+</script>
+<script>document.documentElement.className='js';</script>
 <style>
-  :root{
-    --ivory:#FBF2E2;
-    --paper:#F6EAD4;
-    --wine:#7A2333;
-    --wine-dark:#5C1A26;
-    --espresso:#2B1B14;
-    --gold:#D9A544;
-    --gold-soft:#EBCB8C;
-    --sage:#78875C;
-    --line: rgba(43,27,20,0.14);
-    --shadow: 0 18px 40px -18px rgba(43,27,20,0.35);
-    --radius: 22px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--ivory);
-    color:var(--espresso);
-    font-family:'Inter', sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{
-    font-family:'Fraunces', serif;
-    font-weight:700;
-    line-height:1.05;
-    letter-spacing:-0.01em;
-    color:var(--espresso);
-  }
-  .mono{
-    font-family:'IBM Plex Mono', monospace;
-    letter-spacing:0.03em;
-    text-transform:uppercase;
-  }
-  a{color:inherit; text-decoration:none;}
-  img{max-width:100%; display:block;}
-  .wrap{max-width:1160px; margin:0 auto; padding:0 28px;}
-  section{position:relative;}
+:root{
+  --ivory:#FBF2E2; --paper:#F3E5CC; --cream:#FFF9EE;
+  --espresso:#2B1B14; --cocoa:#4A2E22; --wine:#7A2333; --wine-dark:#5C1A26;
+  --caramel:#B4652E; --gold:#D9A544; --gold-soft:#EBCB8C;
+  --line:rgba(43,27,20,.14); --line-light:rgba(251,242,226,.16);
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.75,.15,1); --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--espresso);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.02;letter-spacing:-.02em;font-variation-settings:"opsz" 144}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--wine)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+em{font-style:italic;font-weight:400;color:var(--wine)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  /* focus visibility */
-  a:focus-visible, button:focus-visible{
-    outline:3px solid var(--wine);
-    outline-offset:3px;
-    border-radius:6px;
-  }
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
-  }
+/* knoppen */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--espresso);color:var(--ivory);text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid var(--espresso);transition:background .3s var(--ease),transform .3s var(--ease),color .3s}
+.btn .arr{display:inline-block;transition:transform .35s var(--ease)}
+.btn:hover{background:var(--wine);border-color:var(--wine)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--espresso)}
+.btn.ghost:hover{background:var(--espresso);color:var(--ivory)}
+.btn.light{background:var(--ivory);color:var(--espresso);border-color:var(--ivory)}
+.btn.light:hover{background:var(--gold-soft);border-color:var(--gold-soft)}
+.btn.wine{background:var(--wine);border-color:var(--wine)}
+.btn.wine:hover{background:var(--wine-dark);border-color:var(--wine-dark)}
 
-  /* ---------- Nav ---------- */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(251,242,226,0.88);
-    backdrop-filter: blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:18px 28px;
-    max-width:1160px; margin:0 auto;
-  }
-  .logo{
-    font-family:'Fraunces', serif;
-    font-weight:900;
-    font-size:1.4rem;
-    display:flex; align-items:center; gap:8px;
-  }
-  .logo .dot{
-    width:9px; height:9px; border-radius:50%;
-    background:var(--wine);
-    display:inline-block;
-  }
-  .nav-links{
-    display:flex; gap:32px;
-    font-size:0.92rem; font-weight:500;
-  }
-  .nav-links a{opacity:0.75; transition:opacity .2s;}
-  .nav-links a:hover{opacity:1;}
-  .nav-cta{
-    background:var(--wine); color:var(--ivory);
-    padding:11px 22px; border-radius:100px;
-    font-weight:600; font-size:0.88rem;
-    transition:transform .2s, background .2s;
-    white-space:nowrap;
-  }
-  .nav-cta:hover{background:var(--wine-dark); transform:translateY(-1px);}
-  .nav-mobile-links{display:none;}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(251,242,226,.86);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-weight:800;font-size:1.45rem;text-decoration:none;display:flex;align-items:center;gap:9px;letter-spacing:-.02em}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--wine)}
+.nav ul{display:flex;gap:30px;list-style:none;font-size:.9rem}
+.nav ul a{text-decoration:none;opacity:.78}
+.nav ul a:hover{opacity:1}
+.nav .btn{padding:11px 20px;font-size:.86rem}
+@media(max-width:860px){.nav ul{display:none}}
 
-  /* ---------- Hero ---------- */
-  .hero{
-    padding:88px 0 80px;
-    overflow:hidden;
-  }
-  .hero-grid{
-    display:grid;
-    grid-template-columns:1.05fr 0.95fr;
-    gap:56px;
-    align-items:center;
-  }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:10px;
-    font-size:0.78rem; font-weight:600;
-    color:var(--wine);
-    margin-bottom:22px;
-  }
-  .eyebrow::before{
-    content:"";
-    width:26px; height:1px;
-    background:var(--wine);
-  }
-  .hero h1{
-    font-size:clamp(2.4rem, 4.6vw, 3.6rem);
-    margin-bottom:22px;
-  }
-  .hero h1 em{
-    font-style:italic;
-    color:var(--wine);
-  }
-  .hero p.lede{
-    font-size:1.13rem;
-    max-width:480px;
-    opacity:0.82;
-    margin-bottom:34px;
-  }
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px;}
-  .btn-primary{
-    background:var(--espresso); color:var(--ivory);
-    padding:16px 30px; border-radius:100px;
-    font-weight:600; font-size:0.98rem;
-    display:inline-flex; align-items:center; gap:10px;
-    transition:transform .2s, background .2s;
-    border:none; cursor:pointer;
-  }
-  .btn-primary:hover{background:var(--wine); transform:translateY(-2px);}
-  .btn-secondary{
-    border:1.5px solid var(--line);
-    padding:15px 26px; border-radius:100px;
-    font-weight:600; font-size:0.98rem;
-    transition:border-color .2s, background .2s;
-  }
-  .btn-secondary:hover{border-color:var(--espresso); background:rgba(43,27,20,0.04);}
-  .trust-row{
-    display:flex; gap:26px; flex-wrap:wrap;
-    font-size:0.84rem; opacity:0.7;
-  }
-  .trust-row span{display:flex; align-items:center; gap:7px;}
-  .trust-row svg{flex-shrink:0;}
+/* hero */
+.hero{position:relative;padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,72px);align-items:end}
+.hero h1{font-size:clamp(3rem,8.4vw,7.4rem);font-weight:600;margin:22px 0 26px}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .l span{display:inline-block}
+.hero .lede{font-size:clamp(1.05rem,1.4vw,1.2rem);max-width:30em;color:var(--cocoa)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 30px}
+.next{display:flex;gap:14px;align-items:center;padding-top:22px;border-top:1px solid var(--line);font-size:.92rem;color:var(--cocoa);max-width:34em}
+.next .dot{width:8px;height:8px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 0 rgba(122,35,51,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(122,35,51,0)}100%{box-shadow:0 0 0 0 rgba(122,35,51,0)}}
+.hero-media{position:relative}
+.hero-media .frame{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--paper)}
+.hero-media img{width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero-media figcaption{display:flex;justify-content:space-between;margin-top:12px;color:var(--cocoa)}
+.seal{position:absolute;left:-34px;bottom:56px;width:118px;height:118px;border-radius:50%;background:var(--wine);color:var(--ivory);display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:.98rem;line-height:1.1;transform:rotate(-8deg)}
+.seal small{display:block;font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;opacity:.8;margin-top:4px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero h1{margin-top:18px}.hero-media .frame{aspect-ratio:5/4}.hero-media img{object-position:50% 40%}.seal{left:auto;right:-4px;top:-30px;bottom:auto;width:96px;height:96px;font-size:.84rem}.hero-ctas{margin:28px 0 24px}}
 
-  /* Hero visual: illustrated apple-pie cross section */
-  .hero-visual{
-    position:relative;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .plate{
-    position:relative;
-    width:100%;
-    max-width:420px;
-  }
-  .plate img{
-    width:100%; height:auto;
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-  }
-  .stamp{
-    position:absolute;
-    width:104px; height:104px;
-    border:1.5px dashed var(--wine);
-    border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    text-align:center;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.62rem;
-    color:var(--wine);
-    line-height:1.3;
-    text-transform:uppercase;
-    letter-spacing:0.04em;
-    background:var(--ivory);
-  }
-  .stamp.s1{ top:-26px; right:-12px; transform:rotate(9deg); }
+/* concept */
+.concept{padding:clamp(80px,11vw,150px) 0;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.concept .big{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.9rem);line-height:1.08;letter-spacing:-.02em;max-width:17em;font-weight:400}
+.concept .big b{font-weight:600}
+.moments{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,7vw,90px);border-top:1px solid var(--line)}
+.moment{padding:28px 24px 0 0}
+.moment+.moment{padding-left:24px;border-left:1px solid var(--line)}
+.moment .mono{color:var(--caramel)}
+.moment h3{font-size:1.45rem;margin:14px 0 10px}
+.moment p{font-size:.94rem;color:var(--cocoa)}
+@media(max-width:860px){.moments{grid-template-columns:1fr 1fr}.moment:nth-child(3){padding-left:0;border-left:0}.moment{padding-bottom:28px;border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.moments{grid-template-columns:1fr}.moment+.moment{padding-left:0;border-left:0}}
 
-  /* ---------- Eerste batch ---------- */
-  .eerstebatch{
-    padding:0 0 20px;
-  }
-  .batch-banner{
-    background:var(--wine);
-    color:var(--ivory);
-    border-radius:var(--radius);
-    padding:52px 48px;
-    display:grid;
-    grid-template-columns:auto 1fr auto;
-    gap:40px;
-    align-items:center;
-    box-shadow:var(--shadow);
-  }
-  .batch-badge{
-    background:rgba(251,242,226,0.12);
-    border:1px solid rgba(251,242,226,0.3);
-    border-radius:16px;
-    padding:18px 22px;
-    text-align:center;
-    min-width:120px;
-  }
-  .batch-badge .n{
-    font-family:'Fraunces', serif;
-    font-size:2.2rem;
-    font-weight:700;
-    line-height:1;
-    display:block;
-  }
-  .batch-badge .label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.62rem;
-    text-transform:uppercase;
-    letter-spacing:0.05em;
-    opacity:0.8;
-    display:block;
-    margin-top:6px;
-  }
-  .batch-copy .eyebrow{color:var(--gold); margin-bottom:12px;}
-  .batch-copy .eyebrow::before{background:var(--gold);}
-  .batch-copy h2{color:var(--ivory); font-size:clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom:10px;}
-  .batch-copy p{opacity:0.82; max-width:480px; font-size:0.98rem;}
-  .batch-cta{display:flex; flex-direction:column; align-items:flex-start; gap:10px;}
-  .batch-cta .btn-primary{background:var(--gold); color:var(--espresso);}
-  .batch-cta .btn-primary:hover{background:var(--gold-soft);}
-  .batch-cta .note{font-size:0.78rem; opacity:0.65; max-width:180px;}
-  .countdown{
-    display:flex; gap:10px; margin-top:18px;
-  }
-  .countdown .unit{
-    background:rgba(251,242,226,0.1);
-    border:1px solid rgba(251,242,226,0.22);
-    border-radius:10px;
-    padding:8px 12px;
-    text-align:center;
-    min-width:52px;
-  }
-  .countdown .unit .val{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:1.15rem;
-    font-weight:600;
-    color:var(--ivory);
-    display:block;
-    line-height:1;
-  }
-  .countdown .unit .lbl{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.6rem;
-    text-transform:uppercase;
-    letter-spacing:0.04em;
-    color:var(--gold);
-    display:block;
-    margin-top:4px;
-  }
-  .countdown-label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.68rem;
-    text-transform:uppercase;
-    letter-spacing:0.05em;
-    color:var(--gold);
-    margin-bottom:8px;
-    display:block;
-  }
-  @media (max-width: 880px){
-    .batch-banner{grid-template-columns:1fr; text-align:left; padding:40px 28px;}
-    .batch-cta{align-items:flex-start;}
-  }
+/* ===== taartselector ===== */
+.maat{position:fixed;top:45%;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.kies{position:relative;background:var(--espresso);color:var(--ivory);padding:clamp(72px,10vw,130px) 0;overflow:hidden}
+.kies::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(217,165,68,.16),transparent 70%);pointer-events:none}
+.kies .eyebrow{color:var(--gold-soft)}
+.kies h2{font-size:clamp(2.4rem,5.4vw,4.6rem);margin:20px 0 0;color:var(--ivory)}
+.kies h2 em{color:var(--gold-soft)}
+.kies-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,90px);align-items:center;margin-top:clamp(36px,5vw,64px)}
+@media(max-width:900px){.kies-grid{grid-template-columns:1fr}}
 
-  /* ---------- Verhaal ---------- */
-  .verhaal{
-    padding:100px 0;
-    background:var(--espresso);
-    color:var(--ivory);
-  }
-  .verhaal .wrap{
-    display:grid;
-    grid-template-columns:0.85fr 1.15fr;
-    gap:70px;
-    align-items:center;
-  }
-  .verhaal .eyebrow{color:var(--gold);}
-  .verhaal .eyebrow::before{background:var(--gold);}
-  .verhaal h2{
-    color:var(--ivory);
-    font-size:clamp(1.9rem, 3.4vw, 2.6rem);
-    margin-bottom:20px;
-  }
-  .verhaal p{
-    opacity:0.82; font-size:1.04rem; max-width:480px;
-  }
-  .route{
-    position:relative;
-    padding:8px 0;
-  }
-  .route-line{
-    position:absolute; left:15px; top:8px; bottom:8px;
-    width:1px;
-    background:repeating-linear-gradient(to bottom, var(--gold) 0 6px, transparent 6px 12px);
-  }
-  .route-item{
-    position:relative;
-    padding:0 0 34px 46px;
-  }
-  .route-item:last-child{padding-bottom:0;}
-  .route-item::before{
-    content:"";
-    position:absolute; left:6px; top:4px;
-    width:19px; height:19px;
-    border-radius:50%;
-    background:var(--espresso);
-    border:2px solid var(--gold);
-  }
-  .route-item .num{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.72rem;
-    color:var(--gold);
-    display:block; margin-bottom:6px;
-  }
-  .route-item h3{
-    color:var(--ivory);
-    font-size:1.15rem;
-    margin-bottom:6px;
-    font-weight:600;
-  }
-  .route-item p{
-    font-size:0.94rem;
-    opacity:0.72;
-    max-width:420px;
-  }
+/* doos */
+.doos{position:relative;aspect-ratio:1;max-width:600px;width:100%;margin:0 auto;perspective:1400px}
+.doos .bodem{position:absolute;inset:0;background:linear-gradient(160deg,#F7ECD8,#E9D8BB);border-radius:6px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.4)}
+.doos .tray{position:absolute;inset:7.5%;background:radial-gradient(circle at 40% 35%,#2a201b,#120d0b 70%);border-radius:10px;box-shadow:inset 0 2px 14px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.5)}
+.doos .pie{position:absolute;inset:9%;width:82%;height:82%;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.pie-in{transition:transform .9s var(--ease)}
+.w{transform:translate(0,0);opacity:1;transition:transform .8s var(--ease),opacity .55s var(--ease);transition-delay:calc(var(--k)*70ms)}
+.deksel{position:absolute;inset:0;transform-origin:50% 0;border-radius:6px;background:linear-gradient(170deg,#FBF4E6,#EBDBC0);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 60px -30px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform 1.4s var(--ease),opacity .9s ease .5s;z-index:3;backface-visibility:hidden}
+.deksel .merk{text-align:center;color:var(--espresso)}
+.deksel .merk b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em}
+.deksel .merk span{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--wine)}
+.deksel .lint{position:absolute;inset:0 auto 0 50%;width:7%;transform:translateX(-50%);background:linear-gradient(90deg,var(--wine-dark),var(--wine),var(--wine-dark));opacity:.92}
+.deksel .merk{position:relative;z-index:1;background:linear-gradient(170deg,#FBF4E6,#F1E4CC);padding:22px 30px;border-radius:4px;box-shadow:0 4px 14px rgba(43,27,20,.12)}
+.js .doos:not(.open) .deksel{transform:none}
+.doos.open .deksel,.no-js .deksel{transform:rotateX(-104deg) translateY(-6%);opacity:0;pointer-events:none}
+.doos.open .deksel{transition:transform 1.5s cubic-bezier(.55,.05,.25,1) .35s,opacity .8s ease 1.2s}
+.no-js .deksel{display:none}
+.doos .gewicht{position:absolute;right:-4%;bottom:10%;z-index:4;background:var(--ivory);color:var(--espresso);border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 
-  /* ---------- Oprichter ---------- */
-  .oprichter{padding:100px 0;}
-  .oprichter-grid{
-    display:grid;
-    grid-template-columns:0.75fr 1.25fr;
-    gap:60px;
-    align-items:center;
-  }
-  .founder-photo{
-    position:relative;
-    border-radius:var(--radius);
-    overflow:hidden;
-    border:1px solid var(--line);
-    box-shadow:var(--shadow);
-  }
-  .founder-photo img{
-    width:100%;
-    aspect-ratio:4/5;
-    object-fit:cover;
-    display:block;
-  }
-  .founder-caption{
-    position:absolute;
-    bottom:0; left:0; right:0;
-    padding:16px 18px;
-    background:linear-gradient(to top, rgba(43,27,20,0.75), transparent);
-    color:var(--ivory);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.7rem;
-    letter-spacing:0.03em;
-  }
-  .oprichter-copy .eyebrow{margin-bottom:16px;}
-  .oprichter-copy h2{font-size:clamp(1.8rem, 3vw, 2.3rem); margin-bottom:18px;}
-  .oprichter-copy p{font-size:1.02rem; opacity:0.82; max-width:520px; margin-bottom:14px;}
-  .oprichter-copy .signature{
-    font-family:'Fraunces', serif;
-    font-style:italic;
-    font-size:1.2rem;
-    margin-top:20px;
-    color:var(--wine);
-  }
-  @media (max-width: 880px){
-    .oprichter-grid{grid-template-columns:1fr; gap:32px;}
-    .founder-photo{max-width:340px;}
-  }
+/* intro: punten vallen op hun plek */
+.js .doos:not(.open) .w{opacity:0;transform:translate(calc(var(--dx)*1.6),calc(var(--dy)*1.6 - 40px))}
+.doos.open .w{transition-delay:calc(1.05s + var(--i,0)*60ms)}
+.doos.open.settled .w{transition-delay:calc(var(--k)*70ms)}
 
-  /* ---------- Voor bedrijven ---------- */
-  .zakelijk{padding:0 0 110px;}
-  .zakelijk-banner{
-    border:1.5px dashed var(--wine);
-    border-radius:var(--radius);
-    padding:48px;
-    display:grid;
-    grid-template-columns:1fr auto;
-    gap:32px;
-    align-items:center;
-    background:var(--paper);
-  }
-  .zakelijk-badge{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em;
-    color:var(--wine);
-    margin-bottom:16px;
-  }
-  .zakelijk-badge::before{
-    content:"";
-    width:7px; height:7px; border-radius:50%;
-    background:var(--wine);
-    display:inline-block;
-  }
-  .zakelijk h2{font-size:clamp(1.5rem, 2.6vw, 1.9rem); margin-bottom:10px;}
-  .zakelijk p{opacity:0.78; max-width:480px; font-size:0.98rem;}
-  @media (max-width: 880px){
-    .zakelijk-banner{grid-template-columns:1fr; text-align:left;}
-  }
+/* keuze: halve taart */
+#m-halve:checked ~ main .w.x{opacity:0;transform:translate(calc(var(--dx)*1.8),calc(var(--dy)*1.8 + 30px)) rotate(-6deg);transition-delay:calc((4 - var(--k))*55ms)}
+#m-halve:checked ~ main .pie-in{transform:translateX(-12%)}
 
-  /* ---------- Assortiment ---------- */
-  .assortiment{padding:110px 0 100px;}
-  .section-head{
-    text-align:center;
-    max-width:560px;
-    margin:0 auto 56px;
-  }
-  .section-head h2{font-size:clamp(1.9rem, 3.4vw, 2.5rem); margin-bottom:16px;}
-  .section-head p{opacity:0.75; font-size:1.02rem;}
-  .cards{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:24px;
-  }
-  .card{
-    background:var(--paper);
-    border-radius:var(--radius);
-    padding:36px 30px;
-    border:1px solid var(--line);
-    display:flex; flex-direction:column;
-    transition:transform .25s, box-shadow .25s;
-  }
-  .card.featured{
-    background:var(--espresso);
-    color:var(--ivory);
-    transform:scale(1.035);
-    box-shadow:var(--shadow);
-  }
-  .card:hover{transform:translateY(-4px);}
-  .card.featured:hover{transform:scale(1.035) translateY(-4px);}
-  .card .tag{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.7rem;
-    text-transform:uppercase;
-    letter-spacing:0.06em;
-    color:var(--wine);
-    margin-bottom:14px;
-  }
-  .card.featured .tag{color:var(--gold);}
-  .card h3{font-size:1.3rem; margin-bottom:8px;}
-  .card .price{
-    font-family:'Fraunces', serif;
-    font-size:2.4rem;
-    font-weight:700;
-    margin:14px 0 18px;
-  }
-  .card .price sup{font-size:1rem; font-weight:500; opacity:0.6;}
-  .card ul{list-style:none; margin-bottom:28px; flex-grow:1;}
-  .card li{
-    font-size:0.92rem;
-    padding:9px 0;
-    border-top:1px solid var(--line);
-    opacity:0.85;
-  }
-  .card.featured li{border-top-color:rgba(251,242,226,0.14);}
-  .card .btn-secondary{text-align:center; justify-content:center;}
-  .card.featured .btn-secondary{border-color:rgba(251,242,226,0.3); color:var(--ivory);}
-  .card.featured .btn-secondary:hover{background:rgba(251,242,226,0.08);}
+/* bediening */
+.keuze{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px}
+.keuze label{position:relative;display:block;cursor:pointer;padding:18px 18px 16px;border:1px solid var(--line-light);border-radius:6px;transition:border-color .3s,background .3s}
+.keuze label:hover{border-color:rgba(251,242,226,.4)}
+.keuze .naam{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:600}
+.keuze .sub{display:block;font-size:.84rem;opacity:.7;margin-top:2px}
+.keuze .badge{position:absolute;top:-11px;right:12px;background:var(--gold);color:var(--espresso);font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+#m-halve:checked ~ main label[for=m-halve],#m-hele:checked ~ main label[for=m-hele]{border-color:var(--gold-soft);background:rgba(235,203,140,.08);box-shadow:inset 0 0 0 1px var(--gold-soft)}
+#m-halve:focus-visible ~ main label[for=m-halve],#m-hele:focus-visible ~ main label[for=m-hele]{outline:2px solid var(--gold-soft);outline-offset:3px}
+.info{border-top:1px solid var(--line-light);padding-top:26px}
+.prijs{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.prijs .bedrag{font-family:var(--serif);font-size:clamp(3.4rem,7vw,5rem);font-weight:600;line-height:1;letter-spacing:-.03em}
+.prijs .bedrag sup{font-size:.42em;vertical-align:.95em;margin-left:2px}
+.prijs .pp{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--gold-soft)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light)}
+.specs div{padding:14px 0}
+.specs div+div{padding-left:16px;border-left:1px solid var(--line-light)}
+.specs b{display:block;font-family:var(--serif);font-size:1.55rem;font-weight:600}
+.specs span{font-size:.8rem;opacity:.68}
+.tip{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;margin:0 0 24px;padding:14px 16px;border-radius:6px;background:rgba(217,165,68,.12);color:var(--gold-soft)}
+.tip b{color:var(--ivory)}
+.tip svg{flex:0 0 auto;margin-top:3px}
+.info .btn{width:100%;justify-content:center;padding:19px 26px;font-size:1rem}
+.info .klein{margin-top:14px;font-size:.84rem;opacity:.66;text-align:center}
+#m-hele:checked ~ * .v-halve,#m-halve:checked ~ * .v-hele{display:none!important}
+.count{display:inline-block;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-  /* ---------- Zo ziet 'm eruit (echte foto's, los/organisch) ---------- */
-  .echt{padding:40px 0 100px;}
-  .echt-gallery{
-    display:flex;
-    align-items:flex-start;
-    justify-content:center;
-    gap:36px;
-    flex-wrap:wrap;
-    padding:20px 10px 10px;
-  }
-  .echt-photo{
-    background:#fff;
-    padding:14px 14px 20px;
-    border-radius:4px;
-    box-shadow:var(--shadow);
-    transition:transform .25s ease;
-  }
-  .echt-photo img{
-    display:block;
-    width:220px;
-    height:auto;
-    border-radius:2px;
-  }
-  .echt-photo.r1{transform:rotate(-4deg); margin-top:18px;}
-  .echt-photo.r2{transform:rotate(3deg);}
-  .echt-photo.r2 img{width:190px;}
-  .echt-photo.r3{transform:rotate(-2deg); margin-top:30px;}
-  .echt-photo:hover{transform:rotate(0deg) translateY(-4px) scale(1.03);}
+/* kwaliteit */
+.kwaliteit{padding:clamp(80px,11vw,150px) 0}
+.kw-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.kw-media{position:relative;display:grid;grid-template-columns:1fr .62fr;gap:14px;align-items:end}
+.kw-media .a{aspect-ratio:2/3;overflow:hidden;border-radius:4px}
+.kw-media .b{aspect-ratio:3/4;overflow:hidden;border-radius:4px;margin-bottom:-40px}
+.kw-media img{width:100%;height:100%;object-fit:cover}
+.kwaliteit h2{font-size:clamp(2.2rem,4.6vw,3.8rem);margin:18px 0 22px}
+.kwaliteit p.lead{color:var(--cocoa);max-width:30em;font-size:1.05rem}
+.cijfers{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border-top:1px solid var(--line)}
+.cijfers div{padding:20px 18px 0 0}
+.cijfers div+div{padding-left:18px;border-left:1px solid var(--line)}
+.cijfers b{display:block;font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:600;letter-spacing:-.03em;color:var(--wine);line-height:1}
+.cijfers span{display:block;font-size:.86rem;color:var(--cocoa);margin-top:8px}
+@media(max-width:860px){.kw-grid{grid-template-columns:1fr}.kw-media .b{margin-bottom:0}}
 
-  @media (max-width: 640px){
-    .echt-gallery{gap:20px;}
-    .echt-photo img{width:150px !important;}
-    .echt-photo.r1, .echt-photo.r3{margin-top:0;}
-  }
+/* hoe het werkt */
+.werkt{padding:clamp(80px,10vw,130px) 0;background:var(--paper)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,60px)}
+.sec-head h2{font-size:clamp(2.2rem,4.6vw,3.8rem);margin-top:16px}
+.stappen{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s}
+.stap{position:relative;padding:28px 26px 0 0;border-top:1px solid var(--espresso)}
+.stap+.stap{padding-left:26px}
+.stap .nr{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--wine)}
+.stap h3{font-size:1.6rem;margin:16px 0 10px}
+.stap p{font-size:.94rem;color:var(--cocoa)}
+.stap .ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;margin-top:20px;color:var(--wine)}
+@media(max-width:860px){.stappen{grid-template-columns:1fr 1fr;row-gap:36px}.stap:nth-child(3){padding-left:0}}
+@media(max-width:520px){.stappen{grid-template-columns:1fr}.stap+.stap{padding-left:0}}
+.band{margin-top:clamp(50px,7vw,80px);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:var(--espresso);color:var(--ivory);border-radius:6px;padding:clamp(26px,4vw,40px)}
+.band h3{font-size:clamp(1.5rem,2.6vw,2.1rem);color:var(--ivory)}
+.band h3 strong{color:var(--gold-soft);font-weight:600}
+.band p{opacity:.75;margin-top:8px;font-size:.95rem}
+.teller{display:flex;gap:10px}
+.teller div{min-width:74px;text-align:center;padding:12px 8px;border:1px solid var(--line-light);border-radius:6px}
+.teller b{display:block;font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1}
+.teller span{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
+@media(max-width:760px){.band{grid-template-columns:1fr}}
 
-  /* ---------- Hoe het werkt ---------- */
-  .werkt{
-    padding:100px 0;
-    background:var(--paper);
-  }
-  .steps{
-    display:grid;
-    grid-template-columns:repeat(4, 1fr);
-    gap:28px;
-    counter-reset:step;
-  }
-  .step{position:relative; padding-top:8px;}
-  .step .stepnum{
-    font-family:'Fraunces', serif;
-    font-size:2.6rem;
-    font-weight:700;
-    color:var(--gold-soft);
-    -webkit-text-stroke:1.5px var(--wine);
-    color:transparent;
-    margin-bottom:14px;
-    display:block;
-  }
-  .step h3{font-size:1.05rem; margin-bottom:8px;}
-  .step p{font-size:0.9rem; opacity:0.72;}
+/* verhaal */
+.verhaal{padding:clamp(80px,11vw,150px) 0}
+.vh-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:center}
+.vh-foto{position:relative}
+.vh-foto .frame{aspect-ratio:3/4;overflow:hidden;border-radius:4px}
+.vh-foto img{width:100%;height:100%;object-fit:cover}
+.vh-foto figcaption{margin-top:12px;color:var(--cocoa)}
+.verhaal h2{font-size:clamp(2.2rem,4.6vw,3.8rem);margin:18px 0 24px}
+.verhaal p{color:var(--cocoa);font-size:1.05rem;max-width:32em}
+.verhaal p+p{margin-top:16px}
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.route div{padding:18px 16px 0 0}
+.route div+div{padding-left:16px;border-left:1px solid var(--line)}
+.route b{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:600}
+.route span{font-size:.88rem;color:var(--cocoa)}
+.sig{display:block;font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--wine);margin-top:26px}
+@media(max-width:860px){.vh-grid{grid-template-columns:1fr}.vh-foto{max-width:420px}}
+@media(max-width:520px){.route{grid-template-columns:1fr}.route div+div{padding-left:0;border-left:0}}
 
-  /* ---------- Waarom ---------- */
-  .waarom{padding:100px 0;}
-  .waarom-grid{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:40px;
-  }
-  .waarom-item{padding-right:20px;}
-  .waarom-item .icon{
-    width:44px; height:44px;
-    border-radius:50%;
-    background:var(--wine);
-    color:var(--ivory);
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom:20px;
-  }
-  .waarom-item h3{font-size:1.1rem; margin-bottom:10px;}
-  .waarom-item p{font-size:0.94rem; opacity:0.75;}
+/* faq */
+.faq{padding:clamp(80px,10vw,130px) 0;background:var(--cream);border-top:1px solid var(--line)}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,90px)}
+.faq h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin-top:16px}
+.faq-intro p{color:var(--cocoa);margin-top:18px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:var(--serif);font-size:1.22rem;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .4s var(--ease),background .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--espresso);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--gold-soft)}
+.faq .a{padding:0 0 24px;color:var(--cocoa);max-width:40em}
+@media(max-width:860px){.faq-grid{grid-template-columns:1fr}}
 
-  /* ---------- FAQ ---------- */
-  .faq{padding:100px 0 120px; background:var(--espresso); color:var(--ivory);}
-  .faq .section-head h2{color:var(--ivory);}
-  .faq .section-head p{opacity:0.65;}
-  .faq-list{max-width:720px; margin:0 auto;}
-  .faq-item{
-    border-bottom:1px solid rgba(251,242,226,0.16);
-  }
-  .faq-q{
-    width:100%;
-    background:none; border:none; color:inherit;
-    text-align:left;
-    padding:26px 0;
-    font-family:'Fraunces', serif;
-    font-size:1.12rem;
-    font-weight:600;
-    display:flex; justify-content:space-between; align-items:center;
-    cursor:pointer;
-    gap:20px;
-  }
-  .faq-q .plus{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:1.3rem;
-    color:var(--gold);
-    transition:transform .25s;
-    flex-shrink:0;
-  }
-  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
-  .faq-a{
-    max-height:0;
-    overflow:hidden;
-    transition:max-height .3s ease;
-  }
-  .faq-item.open .faq-a{max-height:1200px;}
-  .faq-a p{
-    padding-bottom:26px;
-    opacity:0.72;
-    font-size:0.96rem;
-    max-width:600px;
-  }
+/* slot */
+.slot{position:relative;padding:clamp(90px,12vw,160px) 0;background:var(--wine);color:var(--ivory);overflow:hidden;text-align:center}
+.slot h2{font-size:clamp(2.6rem,6.6vw,5.8rem);color:var(--ivory);max-width:12em;margin:0 auto}
+.slot h2 em{color:var(--gold-soft)}
+.slot p{opacity:.8;margin:22px auto 36px;max-width:30em}
+.slot .ring{position:absolute;width:520px;height:520px;border-radius:50%;border:1px solid rgba(251,242,226,.12);left:50%;top:50%;transform:translate(-50%,-50%)}
+.slot .ring.b{width:820px;height:820px}
 
-  /* ---------- Footer CTA ---------- */
-  .footer-cta{
-    padding:90px 0 60px;
-    text-align:center;
-  }
-  .footer-cta h2{
-    font-size:clamp(2rem, 4vw, 2.8rem);
-    max-width:640px;
-    margin:0 auto 28px;
-  }
-  footer{
-    border-top:1px solid var(--line);
-    padding:36px 0;
-  }
-  .footer-row{
-    display:flex; justify-content:space-between; align-items:center;
-    flex-wrap:wrap; gap:16px;
-    font-size:0.85rem;
-    opacity:0.65;
-  }
-  .footer-row a{opacity:1; font-weight:600;}
-  .footer-links{display:flex; gap:22px;}
+footer{background:var(--espresso);color:rgba(251,242,226,.7);padding:42px 0 calc(42px + env(safe-area-inset-bottom));font-size:.86rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer nav{display:flex;gap:22px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ivory)}
 
-  /* ---------- Responsive ---------- */
-  @media (max-width: 880px){
-    .nav-links{display:none;}
-    .hero-grid{grid-template-columns:1fr; gap:48px;}
-    .hero{padding:52px 0 60px;}
-    .plate{max-width:320px; margin:0 auto;}
-    .verhaal .wrap{grid-template-columns:1fr; gap:44px;}
-    .cards{grid-template-columns:1fr; }
-    .card.featured{transform:none;}
-    .card.featured:hover{transform:translateY(-4px);}
-    .steps{grid-template-columns:1fr 1fr; gap:36px 24px;}
-    .waarom-grid{grid-template-columns:1fr; gap:36px;}
-    .footer-row{flex-direction:column; align-items:flex-start;}
-  }
+/* vaste balk op mobiel */
+.balk{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;background:var(--espresso);color:var(--ivory);border-radius:999px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .5s var(--ease)}
+.balk.show{transform:none}
+.balk .t{font-size:.86rem;line-height:1.25}
+.balk .t b{display:block;font-family:var(--serif);font-size:1.05rem}
+.balk .btn{padding:12px 18px;font-size:.88rem}
+@media(max-width:760px){.balk{display:flex}}
+
+/* reveal */
+.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js [data-mask]{clip-path:inset(12% 0 0 0);transition:clip-path 1.3s var(--ease)}
+.js [data-mask].in{clip-path:inset(0 0 0 0)}
+.js .hero h1 .l span{transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:calc(var(--n)*90ms + .1s)}
+.js.loaded .hero h1 .l span{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js [data-reveal],.js [data-mask],.js .hero h1 .l span{opacity:1;transform:none;clip-path:none}
+  .js .doos:not(.open) .w{opacity:1;transform:none}
+  .js .doos .deksel{display:none}
+}
 </style>
 </head>
 <body>
+<input class="maat" type="radio" name="maat" id="m-hele" value="hele" checked aria-label="Hele taart">
+<input class="maat" type="radio" name="maat" id="m-halve" value="halve" aria-label="Halve taart">
 
-<header>
-  <div class="nav">
-    <a href="#top" class="logo"><span class="dot"></span>Taartlab</a>
-    <nav class="nav-links">
-      <a href="#verhaal">Het verhaal</a>
-      <a href="#eerstebatch">Volgende levering</a>
-      <a href="#assortiment">Assortiment</a>
-      <a href="#werkt">Hoe het werkt</a>
-      <a href="#faq">Vragen</a>
-    </nav>
-    <a href="bestellen.html?v=2" class="nav-cta">Bestel nu</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Taartlab, naar de homepage"><i></i>Taartlab</a>
+    <ul>
+      <li><a href="#concept">Het idee</a></li>
+      <li><a href="#kies">De taart</a></li>
+      <li><a href="#werkt">Hoe het werkt</a></li>
+      <li><a href="#verhaal">Verhaal</a></li>
+      <li><a href="#vragen">Vragen</a></li>
+    </ul>
+    <a class="btn wine" href="bestellen.html?v=2">Bestel</a>
   </div>
 </header>
 
-<main id="top">
-
-  <!-- HERO -->
+<main>
+  <!-- 01 HERO -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow mono">Gemaakt voor je vriezer</span>
-        <h1>Altijd een goede appeltaart <em>in je vriezer</em>.</h1>
-        <p class="lede">Visite aan de deur, een verjaardag of gewoon zin? Haal hem uit de vriezer en er staat een taart van patisseriekwaliteit op tafel. Kruimeldeeg met roomboter en 50% appel, bevroren en voorgesneden. Ik bak niet, ik zoek: dit is de appeltaart die bij mij bovenaan eindigde.</p>
-        <div class="hero-ctas">
-          <a href="bestellen.html?v=2" class="btn-primary">Bestel een taart</a>
-          <a href="#werkt" class="btn-secondary">Hoe het werkt</a>
+        <span class="eyebrow mono">Patisseriekwaliteit &middot; gewoon in je vriezer</span>
+        <h1><span class="l"><span style="--n:0">Altijd een</span></span><span class="l"><span style="--n:1">goede appeltaart</span></span><span class="l"><span style="--n:2"><em>in je vriezer.</em></span></span></h1>
+        <p class="lede" data-reveal style="--d:.5s">Diepgevroren en voorgesneden. Visite aan de deur, een verjaardag of gewoon zin? Haal hem eruit en er staat een taart van patisseriekwaliteit op tafel.</p>
+        <div class="hero-ctas" data-reveal style="--d:.65s">
+          <a class="btn" href="#kies">Ontdek de taart <span class="arr">&rarr;</span></a>
+          <a class="btn ghost" href="#werkt">Hoe het werkt</a>
         </div>
-        <div class="trust-row">
-          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Tot 12 maanden houdbaar in de vriezer</span>
-          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Royale punten van 185 gram</span>
-          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vanaf &euro;3,65 per punt</span>
-          <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8L6.5 12.5L14 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ophalen of bezorgen</span>
-        </div>
+        <p class="next" data-reveal style="--d:.8s"><span class="dot" aria-hidden="true"></span><span>Volgende levering <strong data-levering="datum">de tweede zaterdag van de maand</strong>. Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>.</span></p>
       </div>
+      <figure class="hero-media" data-reveal style="--d:.2s">
+        <div class="frame" data-mask><img src="assets/hero-taart.jpg" width="880" height="1100" alt="Punt Taartlab-appeltaart met grote stukken appel, naast de rest van de taart" fetchpriority="high" data-parallax></div>
+        <div class="seal" aria-hidden="true"><div>50%<br>appel<small>ROOMBOTER</small></div></div>
+        <figcaption class="mono"><span>Recht uit de doos</span><span>Geen stockfoto</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
-      <div class="hero-visual">
-        <div class="plate">
-          <img src="assets/hero-taart.jpg" width="880" height="1100" alt="Punt Taartlab appeltaart met grote stukken appel, naast de rest van de taart">
-
-          <div class="stamp s1">Getest<br>onderweg</div>
-        </div>
+  <!-- 02 CONCEPT -->
+  <section class="concept" id="concept">
+    <div class="wrap">
+      <span class="eyebrow mono" data-reveal>Het idee</span>
+      <p class="big" data-reveal style="margin-top:22px">Een verse taart moet je op tijd halen en snel opeten. Deze ligt gewoon <b>klaar in je vriezer</b>, tot twaalf maanden lang. <em>Jij bepaalt wanneer.</em></p>
+      <div class="moments">
+        <div class="moment" data-reveal><span class="mono">Onverwacht</span><h3>Visite aan de deur</h3><p>Leg een paar punten in de oven en binnen een half uur staat er appeltaart op tafel.</p></div>
+        <div class="moment" data-reveal style="--d:.1s"><span class="mono">Gepland</span><h3>Een verjaardag</h3><p>Avond van tevoren in de koelkast, de volgende dag een complete taart voor tien.</p></div>
+        <div class="moment" data-reveal style="--d:.2s"><span class="mono">Op het werk</span><h3>Traktatie voor het team</h3><p>Voor een jarige collega of een vrijdagmiddag. <a href="kantoor/">Vraag een voorstel aan</a>.</p></div>
+        <div class="moment" data-reveal style="--d:.3s"><span class="mono">Gewoon</span><h3>Zin in iets lekkers</h3><p>Voorgesneden, dus je pakt er ook gewoon &eacute;&eacute;n punt uit. De rest blijft goed.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- VOLGENDE LEVERING -->
-  <section class="eerstebatch" id="eerstebatch">
+  <!-- 03 TAARTSELECTOR -->
+  <section class="kies" id="kies" aria-labelledby="kies-t">
     <div class="wrap">
-      <div class="batch-banner">
-        <div class="batch-badge">
-          <span class="n" data-levering="dag">2e</span>
-          <span class="label" data-levering="maand">zaterdag</span>
+      <span class="eyebrow mono">Kies je taart</span>
+      <h2 id="kies-t">Vijf punten, of <em>tien</em>.</h2>
+      <div class="kies-grid">
+        <div class="doos" id="doos">
+          <div class="bodem"></div>
+          <div class="tray"></div>
+          <svg class="pie" viewBox="0 0 680 680" role="img" aria-labelledby="pie-t"><title id="pie-t">Bovenaanzicht van de appeltaart, voorgesneden in punten</title><defs><image id="taartimg" href="assets/taart-boven.webp" width="680" height="680"/><clipPath id="pw0"><path d="M340 340L347.1 2.1A338 338 0 0 1 532.9 62.5Z"/></clipPath><clipPath id="pw1"><path d="M340 340L544.4 70.8A338 338 0 0 1 659.2 228.8Z"/></clipPath><clipPath id="pw2"><path d="M340 340L663.6 242.3A338 338 0 0 1 663.6 437.7Z"/></clipPath><clipPath id="pw3"><path d="M340 340L659.2 451.2A338 338 0 0 1 544.4 609.2Z"/></clipPath><clipPath id="pw4"><path d="M340 340L532.9 617.5A338 338 0 0 1 347.1 677.9Z"/></clipPath><clipPath id="pw5"><path d="M340 340L332.9 677.9A338 338 0 0 1 147.1 617.5Z"/></clipPath><clipPath id="pw6"><path d="M340 340L135.6 609.2A338 338 0 0 1 20.8 451.2Z"/></clipPath><clipPath id="pw7"><path d="M340 340L16.4 437.7A338 338 0 0 1 16.4 242.3Z"/></clipPath><clipPath id="pw8"><path d="M340 340L20.8 228.8A338 338 0 0 1 135.6 70.8Z"/></clipPath><clipPath id="pw9"><path d="M340 340L147.1 62.5A338 338 0 0 1 332.9 2.1Z"/></clipPath></defs><g class="pie-in"><g class="w" style="--dx:19px;--dy:-57px;--k:0"><g clip-path="url(#pw0)"><use href="#taartimg" transform="rotate(-106.5 340 340)"/></g></g><g class="w" style="--dx:49px;--dy:-35px;--k:1"><g clip-path="url(#pw1)"><use href="#taartimg" transform="rotate(-109.0 340 340)"/></g></g><g class="w" style="--dx:60px;--dy:0px;--k:2"><g clip-path="url(#pw2)"><use href="#taartimg" transform="rotate(-108.5 340 340)"/></g></g><g class="w" style="--dx:49px;--dy:35px;--k:3"><g clip-path="url(#pw3)"><use href="#taartimg" transform="rotate(-107.0 340 340)"/></g></g><g class="w" style="--dx:19px;--dy:57px;--k:4"><g clip-path="url(#pw4)"><use href="#taartimg" transform="rotate(-108.5 340 340)"/></g></g><g class="w x" style="--dx:-19px;--dy:57px;--k:0"><g clip-path="url(#pw5)"><use href="#taartimg" transform="rotate(-110.0 340 340)"/></g></g><g class="w x" style="--dx:-49px;--dy:35px;--k:1"><g clip-path="url(#pw6)"><use href="#taartimg" transform="rotate(-110.0 340 340)"/></g></g><g class="w x" style="--dx:-60px;--dy:0px;--k:2"><g clip-path="url(#pw7)"><use href="#taartimg" transform="rotate(-104.0 340 340)"/></g></g><g class="w x" style="--dx:-49px;--dy:-35px;--k:3"><g clip-path="url(#pw8)"><use href="#taartimg" transform="rotate(-104.0 340 340)"/></g></g><g class="w x" style="--dx:-19px;--dy:-57px;--k:4"><g clip-path="url(#pw9)"><use href="#taartimg" transform="rotate(-89.0 340 340)"/></g></g></g></svg>
+          <div class="deksel" aria-hidden="true"><div class="lint"></div><div class="merk"><b>Taartlab</b><span>Appeltaart &middot; bevroren</span></div></div>
+          <div class="gewicht"><span class="v-hele">10 &times; 185 g</span><span class="v-halve">5 &times; 185 g</span></div>
         </div>
-        <div class="batch-copy">
-          <span class="eyebrow mono">Volgende levering</span>
-          <h2>Vul je vriezer</h2>
-          <p>De volgende leverdag is <strong data-levering="datum">de tweede zaterdag van de maand</strong><span data-levering="ook"></span>. Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>.</p>
-          <span class="countdown-label">Bestellen kan nog</span>
-          <div class="countdown">
-            <div class="unit"><span class="val" data-levering="d">–</span><span class="lbl">dagen</span></div>
-            <div class="unit"><span class="val" data-levering="u">–</span><span class="lbl">uur</span></div>
-            <div class="unit"><span class="val" data-levering="m">–</span><span class="lbl">min</span></div>
+
+        <div class="paneel">
+          <div class="keuze" role="group" aria-label="Kies een formaat">
+            <label for="m-halve"><span class="naam">Halve taart</span><span class="sub">5 punten &middot; 925 g</span></label>
+            <label for="m-hele"><span class="badge">Slimste keuze</span><span class="naam">Hele taart</span><span class="sub">10 punten &middot; 1.850 g</span></label>
+          </div>
+          <div class="info" aria-live="polite">
+            <div class="prijs">
+              <span class="bedrag v-hele"><span class="count">&euro;36<sup>,50</sup></span></span>
+              <span class="bedrag v-halve"><span class="count">&euro;19<sup>,50</sup></span></span>
+              <span class="pp v-hele">&euro;3,65 per punt</span>
+              <span class="pp v-halve">&euro;3,90 per punt</span>
+            </div>
+            <div class="specs">
+              <div><b class="v-hele">10</b><b class="v-halve">5</b><span>royale punten</span></div>
+              <div><b class="v-hele">1.850 g</b><b class="v-halve">925 g</b><span>appeltaart</span></div>
+              <div><b>12 mnd</b><span>houdbaar bevroren</span></div>
+            </div>
+            <p class="tip v-hele"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9.5 7 13.5 15 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>5 extra royale punten voor maar &euro;17 extra.</b> De laagste prijs per punt, en de rest blijft gewoon goed in je vriezer.</span></p>
+            <p class="tip v-halve"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M9 5.5v4M9 12.3v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Goed voor een weekend. <b>Voor &euro;17 meer heb je er 5 punten bij</b>, met de hele taart. <label for="m-hele" style="text-decoration:underline;cursor:pointer">Bekijk de hele</label></span></p>
+            <a class="btn light v-hele" href="bestellen.html?v=2&amp;product=hele">Bestel de hele taart <span class="arr">&rarr;</span></a>
+            <a class="btn light v-halve" href="bestellen.html?v=2&amp;product=halve">Bestel de halve taart <span class="arr">&rarr;</span></a>
+            <p class="klein">Betalen via een betaalverzoek. Ophalen in Eindhoven of bezorgd in Eindhoven en Oosterhout (&euro;3,50).</p>
           </div>
         </div>
-        <div class="batch-cta">
-          <a href="bestellen.html?v=2" class="btn-primary">Bestel een taart</a>
-          <span class="note">Ophalen in Eindhoven of bezorgd in Eindhoven en Oosterhout.</span>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- VERHAAL -->
-  <section class="verhaal" id="verhaal">
-    <div class="wrap">
+  <!-- 04 KWALITEIT -->
+  <section class="kwaliteit" id="kwaliteit">
+    <div class="wrap kw-grid">
+      <div class="kw-media">
+        <div class="a" data-mask><img src="assets/foto-taart-dichtbij.jpg" width="900" height="1350" alt="Close-up van het kruimeldeeg en de appelstukken" loading="lazy"></div>
+        <div class="b" data-mask style="transition-delay:.15s"><img src="assets/foto-taart-punt.jpg" width="900" height="1350" alt="Een losse punt appeltaart in de hand" loading="lazy"></div>
+      </div>
       <div>
-        <span class="eyebrow mono">Het verhaal</span>
-        <h2>Duizenden kilometers, &eacute;&eacute;n winnaar</h2>
-        <p>Als wielrenner en mountainbiker stop ik al jaren onderweg bij fietscaf&eacute;s en theetuinen &mdash; en appeltaart is daarbij altijd de test. Na ontelbare stukken, in ontelbare tentjes, is dit de taart die er telkens bovenuit stak: kruimeldeeg met roomboter dat knapt, en 50% appel die niet verdrinkt in stroop.</p>
-      </div>
-      <div class="route">
-        <div class="route-line"></div>
-        <div class="route-item">
-          <span class="num mono">01</span>
-          <h3>Onderweg geproefd</h3>
-          <p>Jarenlang appeltaart getest tijdens fietstochten, van lokale theetuinen tot bergpasses.</p>
-        </div>
-        <div class="route-item">
-          <span class="num mono">02</span>
-          <h3>Dit was de winnaar</h3>
-          <p>Kruimeldeeg met roomboter, 50% appel &mdash; de smaak die alle anderen versloeg.</p>
-        </div>
-        <div class="route-item">
-          <span class="num mono">03</span>
-          <h3>Nu in jouw vriezer</h3>
-          <p>Ik koop de taart in en bewaar hem bevroren. Jij kiest zelf wanneer je hem ontdooit.</p>
+        <span class="eyebrow mono" data-reveal>De kwaliteit</span>
+        <h2 data-reveal>Kruimeldeeg dat knapt. Appel die <em>niet verdrinkt</em>.</h2>
+        <p class="lead" data-reveal>Kruimeldeeg met roomboter, gevuld met grote stukken appel in plaats van stroop. Zo gemaakt om ingevroren te bewaren, zodat hij na het ontdooien smaakt zoals hij hoort.</p>
+        <div class="cijfers" data-reveal>
+          <div><b>50%</b><span>appel</span></div>
+          <div><b>185 g</b><span>per punt</span></div>
+          <div><b>12</b><span>maanden houdbaar in de vriezer</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- OPRICHTER -->
-  <section class="oprichter">
-    <div class="wrap oprichter-grid">
-      <div class="founder-photo">
-        <img src="assets/rik-founder.jpg" alt="Rik, oprichter van Taartlab, onderweg op de mountainbike in de bergen" loading="lazy">
-        <div class="founder-caption">Ergens onderweg &middot; nog steeds op zoek naar het volgende fietscaf&eacute;</div>
-      </div>
-      <div class="oprichter-copy">
-        <span class="eyebrow mono">Over de oprichter</span>
-        <h2>Hoi, ik ben Rik</h2>
-        <p>Van beroep video- en fotograaf bij De Loor Studio &mdash; van passie wielrenner, mountainbiker en, blijkbaar, appeltaart-kenner. Onderweg stop ik altijd bij een fietscaf&eacute; of theetuin, en appeltaart is daarbij de vaste test.</p>
-        <p>Na jaren en ontelbare stukken taart dacht ik: waarom houd ik dit voor mezelf? Taartlab is het resultaat &mdash; de taart die er bij mij telkens bovenuit stak, nu ook bij jou op tafel.</p>
-        <span class="signature">&mdash; Rik</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ASSORTIMENT -->
-  <section class="assortiment" id="assortiment">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow mono" style="justify-content:center; display:inline-flex;">Assortiment</span>
-        <h2>Kies je moment</h2>
-        <p>Een halve voor thuis, of een hele als voorraad. Bevroren en voorgesneden, dus je pakt er ook gewoon één punt uit.</p>
-      </div>
-      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px;margin-left:auto;margin-right:auto">
-        <div class="card">
-          <span class="tag mono">Voor thuis</span>
-          <h3>Halve taart</h3>
-          <div class="price">&euro;19<sup>,50</sup></div>
-          <ul>
-            <li>5 punten van ca. 185 gram (925 gram)</li>
-            <li>&euro;3,90 per punt</li>
-            <li>Voor een weekend of bij visite</li>
-            <li>Maandenlang houdbaar in de vriezer</li>
-          </ul>
-          <a href="bestellen.html?v=2&product=halve" class="btn-secondary">Bestel dit</a>
-        </div>
-        <div class="card">
-          <span class="tag mono">Voor de groep</span>
-          <h3>Hele taart</h3>
-          <div class="price">&euro;36<sup>,50</sup></div>
-          <ul>
-            <li>10 punten van ca. 185 gram (1850 gram)</li>
-            <li><strong>&euro;3,65 per punt</strong>, de beste prijs</li>
-            <li>Voor een verjaardag, etentje of voorraad</li>
-            <li>Tot 12 maanden houdbaar in de vriezer</li>
-          </ul>
-          <a href="bestellen.html?v=2&product=hele" class="btn-secondary">Bestel dit</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- IN HET ECHT -->
-  <section class="echt" id="echt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow mono" style="justify-content:center; display:inline-flex;">Zo ziet 'm eruit</span>
-        <h2>Recht uit de doos, geen stockfoto</h2>
-      </div>
-      <div class="echt-gallery">
-        <figure class="echt-photo r1"><img src="assets/foto-taart-boven.jpg" alt="Taartlab appeltaart van bovenaf, in de doos" loading="lazy"></figure>
-        <figure class="echt-photo r2"><img src="assets/foto-taart-punt.jpg" alt="Los stuk Taartlab appeltaart met zichtbare appelvulling" loading="lazy"></figure>
-        <figure class="echt-photo r3"><img src="assets/foto-taart-dichtbij.jpg" alt="Taartlab appeltaart close-up met krokante korst" loading="lazy"></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOE HET WERKT -->
+  <!-- 05 HOE HET WERKT -->
   <section class="werkt" id="werkt">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow mono" style="justify-content:center; display:inline-flex;">Hoe het werkt</span>
-        <h2>Van bestelling tot bord</h2>
+      <div class="sec-head">
+        <div><span class="eyebrow mono">Hoe het werkt</span><h2>Van bestelling <em>tot bord</em></h2></div>
+        <a class="btn" href="bestellen.html?v=2">Bestel een taart <span class="arr">&rarr;</span></a>
       </div>
-      <div class="steps">
-        <div class="step">
-          <span class="stepnum">01</span>
-          <h3>Bestel</h3>
-          <p>Kies een halve of hele taart. Bestellen kan tot <span data-levering="deadline">de woensdag voor de leverdag, 23:59</span>.</p>
+      <div class="stappen">
+        <div class="stap" data-reveal><span class="nr">01 &mdash; Bestel</span><h3>Kies je taart</h3><p>Een halve of hele. Bestellen kan tot <span data-levering="deadline">de woensdag voor de leverdag, 23:59</span>.</p><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9.5 7 13.5 15 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="stap" data-reveal style="--d:.08s"><span class="nr">02 &mdash; Betaal</span><h3>Betaalverzoek</h3><p>Je krijgt van mij een betaalverzoek op je telefoon. Daarna is je bestelling definitief.</p><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2.5" y="4.5" width="13" height="9" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7.5h13" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
+        <div class="stap" data-reveal style="--d:.16s"><span class="nr">03 &mdash; Ontvang</span><h3>Ophalen of bezorgd</h3><p>Op <span data-levering="datum">de tweede zaterdag van de maand</span>. Ophalen in Eindhoven, bezorgd in Eindhoven en Oosterhout.</p><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 16s5-4.6 5-8.5a5 5 0 1 0-10 0C4 11.4 9 16 9 16Z" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="7.5" r="1.7" stroke="currentColor" stroke-width="1.5"/></svg></div></div>
+        <div class="stap" data-reveal style="--d:.24s"><span class="nr">04 &mdash; Bewaar &amp; geniet</span><h3>In de vriezer</h3><p>Tot 12 maanden houdbaar. Nacht in de koelkast, of een punt 15 minuten in de oven op 180&deg;C.</p><div class="ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1.8v14.4M2.8 5.4l12.4 7.2M2.8 12.6l12.4-7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div>
+      </div>
+      <div class="band" data-reveal>
+        <div>
+          <h3>Volgende levering: <strong data-levering="datum">de tweede zaterdag van de maand</strong><span data-levering="ook"></span></h3>
+          <p>Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>. E&eacute;n leverdag per maand, zodat je taart vers uit de diepvries komt.</p>
         </div>
-        <div class="step">
-          <span class="stepnum">02</span>
-          <h3>Betaal</h3>
-          <p>Je krijgt van mij een betaalverzoek op je telefoon. Daarna is je bestelling definitief.</p>
-        </div>
-        <div class="step">
-          <span class="stepnum">03</span>
-          <h3>Ophalen of bezorgd</h3>
-          <p>De volgende leverdag is <span data-levering="datum">de tweede zaterdag van de maand</span>. Ophalen kan in Eindhoven, bezorgen in Eindhoven en Oosterhout.</p>
-        </div>
-        <div class="step">
-          <span class="stepnum">04</span>
-          <h3>Ontdooien</h3>
-          <p>Leg hem minimaal 12 uur in de koelkast. Daarna blijft hij gekoeld nog 3 dagen goed.</p>
+        <div class="teller" aria-label="Tijd tot de besteldeadline">
+          <div><b data-levering="d">&ndash;</b><span>dagen</span></div>
+          <div><b data-levering="u">&ndash;</b><span>uur</span></div>
+          <div><b data-levering="m">&ndash;</b><span>min</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- WAAROM -->
-  <section class="waarom">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow mono" style="justify-content:center; display:inline-flex;">Waarom Taartlab</span>
-        <h2>De taart die altijd klaarligt</h2>
-      </div>
-      <div class="waarom-grid">
-        <div class="waarom-item">
-          <div class="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="2"/><path d="M10 6V10L13 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-          <h3>Gemaakt voor de vriezer</h3>
-          <p>Een taart van de bakker kun je thuis invriezen, maar dan vriest hij langzaam in en wordt de bodem zacht. Deze komt bevroren van de patisserie en is gemaakt om in de vriezer te bewaren.</p>
+  <!-- 06 VERHAAL -->
+  <section class="verhaal" id="verhaal">
+    <div class="wrap vh-grid">
+      <figure class="vh-foto">
+        <div class="frame" data-mask><img src="assets/rik-founder.jpg" width="900" height="1200" alt="Rik, oprichter van Taartlab, onderweg op de mountainbike in de bergen" loading="lazy"></div>
+        <figcaption class="mono">Ergens onderweg &middot; op zoek naar het volgende fietscaf&eacute;</figcaption>
+      </figure>
+      <div>
+        <span class="eyebrow mono" data-reveal>Het verhaal</span>
+        <h2 data-reveal>Ik bak niet. <em>Ik zoek.</em></h2>
+        <p data-reveal>Hoi, ik ben Rik. Van beroep video- en fotograaf bij De Loor Studio, van passie wielrenner en mountainbiker. Onderweg stop ik altijd bij een fietscaf&eacute; of theetuin, en appeltaart is daarbij de vaste test.</p>
+        <p data-reveal>Na jaren en ontelbare stukken taart stak er &eacute;&eacute;n telkens bovenuit: kruimeldeeg met roomboter dat knapt, en 50% appel die niet verdrinkt in stroop. Waarom zou ik die voor mezelf houden? Taartlab is het resultaat.</p>
+        <div class="route" data-reveal>
+          <div><b>Onderweg geproefd</b><span>Van lokale theetuinen tot bergpassen.</span></div>
+          <div><b>De winnaar</b><span>De smaak die alle andere versloeg.</span></div>
+          <div><b>Nu in jouw vriezer</b><span>Klaar voor jouw moment.</span></div>
         </div>
-        <div class="waarom-item">
-          <div class="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10L8 15L17 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <h3>Zelf geproefd</h3>
-          <p>Ik verkoop alleen wat ik zelf lekker genoeg vind. Nu is dat deze ene appeltaart.</p>
-        </div>
-        <div class="waarom-item">
-          <div class="icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.2 7.4L18 8.1L13.8 11.9L15 17.6L10 14.6L5 17.6L6.2 11.9L2 8.1L7.8 7.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-          <h3>Gewoon met Rik</h3>
-          <p>Je bestelt bij mij, niet bij een callcenter. Vragen? Dan krijg je mij.</p>
-        </div>
+        <span class="sig" data-reveal>&mdash; Rik</span>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="faq" id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow mono" style="justify-content:center; display:inline-flex; color:var(--gold);">Vragen</span>
-        <h2>Wat je waarschijnlijk wilt weten</h2>
+  <!-- 07 VRAGEN -->
+  <section class="faq" id="vragen">
+    <div class="wrap faq-grid">
+      <div class="faq-intro">
+        <span class="eyebrow mono">Vragen</span>
+        <h2>Wat je waarschijnlijk <em>wilt weten</em></h2>
+        <p>Staat je vraag er niet bij? Mail naar <a href="mailto:info@taartlab.nl">info@taartlab.nl</a>, dan krijg je antwoord van mij.</p>
       </div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-q">Waarom niet gewoon een taart van de bakker?<span class="plus">+</span></button>
-          <div class="faq-a"><p>Een verse taart van de bakker is heerlijk, maar dan moet je op tijd gaan en hem binnen een paar dagen opeten. Invriezen kan, maar een thuisvriezer vriest langzaam in. Daardoor ontstaan grote ijskristallen en wordt de bodem na het ontdooien vaak zacht. Deze taart komt al bevroren van de patisserie en is gemaakt om zo bewaard te worden. Je hebt dus altijd een goede taart in huis, ook als er onverwacht visite komt.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Waarom bevroren?<span class="plus">+</span></button>
-          <div class="faq-a"><p>Dan bepaal jij wanneer je taart eet. Bevroren is hij tot 12 maanden na het bakken houdbaar, en je hoeft niet op tijd naar de bakker.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Hoe ontdooi ik de taart?<span class="plus">+</span></button>
-          <div class="faq-a"><p>Leg hem met de doos open minimaal 12 uur in de koelkast, bijvoorbeeld een nacht. Daarna blijft hij nog 3 dagen goed bij maximaal 7&deg;C. Sneller kan ook: zet de taart of een losse punt bevroren in de oven, ongeveer 15 minuten op 180&deg;C. Laat hem daarna 30 minuten rusten. <strong>Vries hem niet opnieuw in.</strong></p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Bak je de taart zelf?<span class="plus">+</span></button>
-          <div class="faq-a"><p>Nee. Ik ben fotograaf en fietser, geen bakker. Ik koop de taart bevroren in bij een leverancier van diepvriesgebak. Ik heb heel wat appeltaart geproefd, en deze stak erbovenuit.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Wanneer en waar krijg ik hem?<span class="plus">+</span></button>
-          <div class="faq-a"><p>Elke tweede zaterdag van de maand. De volgende leverdag is <span data-levering="datum">de eerstvolgende tweede zaterdag</span>. Ophalen kan aan de Vrijstraat 48 in Eindhoven. Bezorgen kan in Oosterhout en tot 5 km van Eindhoven-centrum, voor &euro;3,50.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Wat zit erin? (ingredi&euml;nten en allergenen)<span class="plus">+</span></button>
-          <div class="faq-a"><p><strong>Bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten.</strong><br><br>Ingredi&euml;nten: appel 50%, <b>tarwe</b>bloem, suiker, roomboter (<b>melk</b>) 7%, plantaardige olie (palm, raapzaad), water, boterconcentraat (<b>melk</b>), <b>tarwe</b>zetmeel, dextrose, scharrel<b>ei</b>, slagroom (<b>melk</b>), invertsuikerstroop, kaneel, <b>ei</b>poeder, glucosestroop, zuurteregelaars (citroenzuur, E500), rijsmiddelen (E450, natriumcarbonaat, E336), aardappelzetmeel, citroenschil, zout, emulgatoren (E471, E472b, E477, E322), <b>melk</b>eiwit, natuurlijk aroma, natuurlijke aroma's (vanille, citroen), verdikkingsmiddelen (E466, E415), voedingszuur (citroenzuur), kleurstof (caroteen), eiwitpoeder (scharrel<b>ei</b>), fructose, magere <b>melk</b>poeder, kaliumchloride, stabilisator (E407).<br><br>Per 100 gram: energie 1247 kJ / 298 kcal, vetten 11,7 g (waarvan verzadigd 7,1 g), koolhydraten 44,5 g (waarvan suikers 27,3 g), vezels 1,7 g, eiwitten 3 g, zout 0,37 g.</p></div>
-        </div>
+      <div>
+        <details><summary>Waarom niet gewoon een taart van de bakker?<i></i></summary><div class="a"><p>Een verse taart van de bakker is heerlijk, maar dan moet je op tijd gaan en hem binnen een paar dagen opeten. Invriezen kan, maar een thuisvriezer vriest langzaam in. Daardoor ontstaan grote ijskristallen en wordt de bodem na het ontdooien vaak zacht. Deze taart komt al bevroren van de patisserie en is gemaakt om zo bewaard te worden. Je hebt dus altijd een goede taart in huis, ook als er onverwacht visite komt.</p></div></details>
+        <details><summary>Waarom bevroren?<i></i></summary><div class="a"><p>Dan bepaal jij wanneer je taart eet. Bevroren is hij tot 12 maanden na het bakken houdbaar, en je hoeft niet op tijd naar de bakker.</p></div></details>
+        <details><summary>Hoe ontdooi ik de taart?<i></i></summary><div class="a"><p>Leg hem met de doos open minimaal 12 uur in de koelkast, bijvoorbeeld een nacht. Daarna blijft hij nog 3 dagen goed bij maximaal 7&deg;C. Sneller kan ook: zet de taart of een losse punt bevroren in de oven, ongeveer 15 minuten op 180&deg;C. Laat hem daarna 30 minuten rusten. <strong>Vries hem niet opnieuw in.</strong></p></div></details>
+        <details><summary>Bak je de taart zelf?<i></i></summary><div class="a"><p>Nee. Ik ben fotograaf en fietser, geen bakker. Ik koop de taart bevroren in bij een leverancier van diepvriesgebak. Ik heb heel wat appeltaart geproefd, en deze stak erbovenuit.</p></div></details>
+        <details><summary>Wanneer en waar krijg ik hem?<i></i></summary><div class="a"><p>Elke tweede zaterdag van de maand. De volgende leverdag is <span data-levering="datum">de eerstvolgende tweede zaterdag</span>. Ophalen kan aan de Vrijstraat 48 in Eindhoven. Bezorgen kan in Oosterhout en tot 5 km van Eindhoven-centrum, voor &euro;3,50.</p></div></details>
+        <details><summary>Kan ik ook voor mijn werk bestellen?<i></i></summary><div class="a"><p>Zeker. Laat via <a href="kantoor/">taartlab.nl/kantoor</a> weten voor wanneer en voor hoeveel mensen, dan krijg je een voorstel van mij.</p></div></details>
+        <details><summary>Wat zit erin? (ingredi&euml;nten en allergenen)<i></i></summary><div class="a"><p><strong>Bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten.</strong><br><br>Ingredi&euml;nten: appel 50%, <b>tarwe</b>bloem, suiker, roomboter (<b>melk</b>) 7%, plantaardige olie (palm, raapzaad), water, boterconcentraat (<b>melk</b>), <b>tarwe</b>zetmeel, dextrose, scharrel<b>ei</b>, slagroom (<b>melk</b>), invertsuikerstroop, kaneel, <b>ei</b>poeder, glucosestroop, zuurteregelaars (citroenzuur, E500), rijsmiddelen (E450, natriumcarbonaat, E336), aardappelzetmeel, citroenschil, zout, emulgatoren (E471, E472b, E477, E322), <b>melk</b>eiwit, natuurlijk aroma, natuurlijke aroma's (vanille, citroen), verdikkingsmiddelen (E466, E415), voedingszuur (citroenzuur), kleurstof (caroteen), eiwitpoeder (scharrel<b>ei</b>), fructose, magere <b>melk</b>poeder, kaliumchloride, stabilisator (E407).<br><br>Per 100 gram: energie 1247 kJ / 298 kcal, vetten 11,7 g (waarvan verzadigd 7,1 g), koolhydraten 44,5 g (waarvan suikers 27,3 g), vezels 1,7 g, eiwitten 3 g, zout 0,37 g.</p></div></details>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER CTA -->
-  <section class="footer-cta">
-    <div class="wrap">
-      <h2>Klaar om te proeven wat de zoektocht waard was?</h2>
-      <a href="bestellen.html?v=2" class="btn-primary">Bestel een taart</a>
+  <!-- 08 SLOT -->
+  <section class="slot">
+    <div class="ring" aria-hidden="true"></div><div class="ring b" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow mono" style="color:var(--gold-soft)">Klaar voor elk moment</span>
+      <h2 data-reveal style="margin-top:20px">Leg er alvast <em>eentje</em> in de vriezer.</h2>
+      <p data-reveal>Volgende levering <strong data-levering="datum">de tweede zaterdag van de maand</strong>. Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>.</p>
+      <a class="btn light" data-reveal href="bestellen.html?v=2&amp;product=hele">Bestel een taart <span class="arr">&rarr;</span></a>
     </div>
   </section>
-
 </main>
 
 <footer>
-  <div class="wrap footer-row">
+  <div class="wrap">
     <span>&copy; 2026 Taartlab &mdash; een project van De Loor Studio<br>Vrachelsedijk 81, 4904 TA Oosterhout &middot; KvK 89193423 &middot; Btw-nummer NL004706414B16</span>
-    <div class="footer-links">
+    <nav aria-label="Voettekst">
       <a href="https://instagram.com/taartlab.nl" target="_blank" rel="noopener">Instagram</a>
       <a href="mailto:info@taartlab.nl">info@taartlab.nl</a>
+      <a href="kantoor/">Zakelijk</a>
       <a href="privacy.html">Privacy</a>
-    </div>
+    </nav>
   </div>
 </footer>
 
-<script src="levering.js?v=9"></script>
+<div class="balk" id="balk" aria-hidden="true">
+  <span class="t"><b class="v-hele">Hele taart &middot; &euro;36,50</b><b class="v-halve">Halve taart &middot; &euro;19,50</b><span data-levering="datum">volgende leverdag</span></span>
+  <a class="btn light v-hele" href="bestellen.html?v=2&amp;product=hele" tabindex="-1">Bestel</a>
+  <a class="btn light v-halve" href="bestellen.html?v=2&amp;product=halve" tabindex="-1">Bestel</a>
+</div>
 
+<script src="levering.js?v=9"></script>
 <script>
-  document.querySelectorAll('.faq-q').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var item = btn.closest('.faq-item');
-      var wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(function(i){ i.classList.remove('open'); });
-      if(!wasOpen){ item.classList.add('open'); }
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(function(){ document.documentElement.classList.add('loaded'); });
+
+  // Elementen laten binnenkomen tijdens het scrollen
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('[data-reveal],[data-mask]').forEach(function(el){ io.observe(el); });
+
+  // De doos gaat open als hij in beeld komt; daarna vallen de punten op hun plek
+  var doos = document.getElementById('doos');
+  doos.querySelectorAll('.w').forEach(function(w,i){ w.style.setProperty('--i', i); });
+  var dio = new IntersectionObserver(function(es){
+    if(!es[0].isIntersecting) return;
+    doos.classList.add('open'); dio.disconnect();
+    setTimeout(function(){ doos.classList.add('settled'); }, reduce ? 0 : 2200);
+  }, {threshold:.35});
+  dio.observe(doos);
+
+  // Prijs opnieuw laten verschijnen bij wisselen
+  document.querySelectorAll('.maat').forEach(function(r){
+    r.addEventListener('change', function(){
+      document.querySelectorAll('.count').forEach(function(c){ c.style.animation='none'; void c.offsetWidth; c.style.animation=''; });
     });
   });
-</script>
 
+  // Subtiele parallax op de hero-foto
+  var img = document.querySelector('[data-parallax]');
+  if(img && !reduce){
+    var tick=false;
+    window.addEventListener('scroll', function(){
+      if(tick) return; tick=true;
+      requestAnimationFrame(function(){ var y=Math.min(window.scrollY, 900); img.style.transform='translateY('+(-y*0.06)+'px)'; tick=false; });
+    }, {passive:true});
+  }
+
+  // Vaste bestelbalk op mobiel, tussen de hero en het einde
+  var balk = document.getElementById('balk'), hero = document.querySelector('.hero'), slot = document.querySelector('.slot');
+  var zicht = {hero:true, slot:false};
+  function upd(){ var on = !zicht.hero && !zicht.slot; balk.classList.toggle('show', on); balk.setAttribute('aria-hidden', on?'false':'true'); balk.querySelectorAll('a').forEach(function(a){ a.tabIndex = on?0:-1; }); }
+  new IntersectionObserver(function(es){ zicht.hero = es[0].isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(function(es){ zicht.slot = es[0].isIntersecting; upd(); }).observe(slot);
+})();
+</script>
 </body>
 </html>
