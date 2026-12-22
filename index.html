@@ -99,6 +99,9 @@ em{font-style:italic;font-weight:400;color:var(--wine)}
 .concept{padding:clamp(80px,11vw,150px) 0;background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .concept .big{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.9rem);line-height:1.08;letter-spacing:-.02em;max-width:17em;font-weight:400}
 .concept .big b{font-weight:600}
+.vriesbeeld{margin-top:clamp(40px,6vw,72px)}
+.vriesbeeld img{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:4px}
+.vriesbeeld figcaption{margin-top:12px;color:var(--cocoa)}
 .moments{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,7vw,90px);border-top:1px solid var(--line)}
 .moment{padding:28px 24px 0 0}
 .moment+.moment{padding-left:24px;border-left:1px solid var(--line)}
@@ -127,7 +130,10 @@ em{font-style:italic;font-weight:400;color:var(--wine)}
 .w{transform:translate(0,0);opacity:1;transition:transform .8s var(--ease),opacity .55s var(--ease);transition-delay:calc(var(--k)*70ms)}
 .deksel{position:absolute;inset:0;transform-origin:50% 0;border-radius:6px;background:linear-gradient(170deg,#FBF4E6,#EBDBC0);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 60px -30px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform 1.4s var(--ease),opacity .9s ease .5s;z-index:3;backface-visibility:hidden}
 .deksel .merk{text-align:center;color:var(--espresso)}
-.deksel{border:0;cursor:pointer;font:inherit;width:100%;height:100%}
+.deksel{border:0;cursor:pointer;font:inherit;width:100%;height:100%;background:#e9e2d8 url(assets/doos-dicht.webp) center/cover no-repeat!important}
+.deksel .sticker{position:absolute;right:13%;top:14%;width:28%;aspect-ratio:1;border-radius:50%;background:var(--wine);color:var(--ivory);display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 4px 12px rgba(43,27,20,.25)}
+.deksel .sticker b{font-family:var(--serif);font-weight:800;font-size:clamp(1rem,2.6vw,1.6rem);letter-spacing:-.02em;line-height:1}
+.deksel .sticker small{font-family:var(--mono);font-size:clamp(.5rem,1vw,.62rem);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-top:4px}
 .deksel .tik{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cocoa);background:rgba(251,242,226,.9);padding:7px 12px;border-radius:999px;animation:wiebel 2.4s ease-in-out infinite}
 @keyframes wiebel{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
 .deksel .merk b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em}
@@ -185,7 +191,7 @@ em{font-style:italic;font-weight:400;color:var(--wine)}
 .kwaliteit{padding:clamp(80px,11vw,150px) 0}
 .kw-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
 .kw-media{position:relative;display:grid;grid-template-columns:1fr .62fr;gap:14px;align-items:end}
-.kw-media .a{aspect-ratio:2/3;overflow:hidden;border-radius:4px}
+.kw-media .a{aspect-ratio:4/5;overflow:hidden;border-radius:4px}
 .kw-media .b{aspect-ratio:3/4;overflow:hidden;border-radius:4px;margin-bottom:-40px}
 .kw-media img{width:100%;height:100%;object-fit:cover}
 .kwaliteit h2{font-size:clamp(2.2rem,4.6vw,3.8rem);margin:18px 0 22px}
@@ -338,6 +344,7 @@ footer a:hover{color:var(--ivory)}
     <div class="wrap">
       <span class="eyebrow mono" data-reveal>Het idee</span>
       <p class="big" data-reveal style="margin-top:22px">Een verse taart moet je op tijd halen en snel opeten. Deze ligt gewoon <b>klaar in je vriezer</b>, tot twaalf maanden lang. <em>Jij bepaalt wanneer.</em></p>
+      <figure class="vriesbeeld" data-mask><img src="assets/doos-vriezer.webp" width="1400" height="870" alt="Dichte taartdoos met een venster waardoor je de bevroren, voorgesneden appeltaart met ijskristallen ziet" loading="lazy"><figcaption class="mono">Recht uit de vriezer &middot; voorgesneden en klaar</figcaption></figure>
       <div class="moments">
         <div class="moment" data-reveal><span class="mono">Onverwacht</span><h3>Visite aan de deur</h3><p>Leg een paar punten in de oven en binnen een half uur staat er appeltaart op tafel.</p></div>
         <div class="moment" data-reveal style="--d:.1s"><span class="mono">Gepland</span><h3>Een verjaardag</h3><p>Avond van tevoren in de koelkast, de volgende dag een complete taart voor tien.</p></div>
@@ -356,8 +363,8 @@ footer a:hover{color:var(--ivory)}
         <div class="doos" id="doos">
           <div class="bodem"></div>
           <div class="tray"></div>
-          <svg class="pie" viewBox="0 0 680 680" role="img" aria-labelledby="pie-t"><title id="pie-t">Bovenaanzicht van de appeltaart, voorgesneden in punten</title><defs><image id="taartimg" href="assets/taart-boven.webp" width="680" height="680"/><clipPath id="pw0"><path d="M340 340L347.1 2.1A338 338 0 0 1 532.9 62.5Z"/></clipPath><clipPath id="pw1"><path d="M340 340L544.4 70.8A338 338 0 0 1 659.2 228.8Z"/></clipPath><clipPath id="pw2"><path d="M340 340L663.6 242.3A338 338 0 0 1 663.6 437.7Z"/></clipPath><clipPath id="pw3"><path d="M340 340L659.2 451.2A338 338 0 0 1 544.4 609.2Z"/></clipPath><clipPath id="pw4"><path d="M340 340L532.9 617.5A338 338 0 0 1 347.1 677.9Z"/></clipPath><clipPath id="pw5"><path d="M340 340L332.9 677.9A338 338 0 0 1 147.1 617.5Z"/></clipPath><clipPath id="pw6"><path d="M340 340L135.6 609.2A338 338 0 0 1 20.8 451.2Z"/></clipPath><clipPath id="pw7"><path d="M340 340L16.4 437.7A338 338 0 0 1 16.4 242.3Z"/></clipPath><clipPath id="pw8"><path d="M340 340L20.8 228.8A338 338 0 0 1 135.6 70.8Z"/></clipPath><clipPath id="pw9"><path d="M340 340L147.1 62.5A338 338 0 0 1 332.9 2.1Z"/></clipPath></defs><g class="pie-in"><g class="w" style="--dx:19px;--dy:-57px;--k:0"><g clip-path="url(#pw0)"><use href="#taartimg" transform="rotate(-106.5 340 340)"/></g></g><g class="w" style="--dx:49px;--dy:-35px;--k:1"><g clip-path="url(#pw1)"><use href="#taartimg" transform="rotate(-109.0 340 340)"/></g></g><g class="w" style="--dx:60px;--dy:0px;--k:2"><g clip-path="url(#pw2)"><use href="#taartimg" transform="rotate(-108.5 340 340)"/></g></g><g class="w" style="--dx:49px;--dy:35px;--k:3"><g clip-path="url(#pw3)"><use href="#taartimg" transform="rotate(-107.0 340 340)"/></g></g><g class="w" style="--dx:19px;--dy:57px;--k:4"><g clip-path="url(#pw4)"><use href="#taartimg" transform="rotate(-108.5 340 340)"/></g></g><g class="w x" style="--dx:-19px;--dy:57px;--k:0"><g clip-path="url(#pw5)"><use href="#taartimg" transform="rotate(-110.0 340 340)"/></g></g><g class="w x" style="--dx:-49px;--dy:35px;--k:1"><g clip-path="url(#pw6)"><use href="#taartimg" transform="rotate(-110.0 340 340)"/></g></g><g class="w x" style="--dx:-60px;--dy:0px;--k:2"><g clip-path="url(#pw7)"><use href="#taartimg" transform="rotate(-104.0 340 340)"/></g></g><g class="w x" style="--dx:-49px;--dy:-35px;--k:3"><g clip-path="url(#pw8)"><use href="#taartimg" transform="rotate(-104.0 340 340)"/></g></g><g class="w x" style="--dx:-19px;--dy:-57px;--k:4"><g clip-path="url(#pw9)"><use href="#taartimg" transform="rotate(-89.0 340 340)"/></g></g></g></svg>
-          <button type="button" class="deksel" id="deksel" aria-label="Open de doos"><div class="lint"></div><div class="merk"><b>Taartlab</b><span>Appeltaart &middot; bevroren</span></div><span class="tik">Tik om te openen</span></button>
+          <svg class="pie" viewBox="0 0 680 680" role="img" aria-labelledby="pie-t"><title id="pie-t">Bovenaanzicht van de appeltaart, voorgesneden in punten</title><defs><image id="taartimg" href="assets/taart-boven.webp" width="680" height="680"/><clipPath id="pw0"><path d="M340 340L347.1 2.1A338 338 0 0 1 532.9 62.5Z"/></clipPath><clipPath id="pw1"><path d="M340 340L544.4 70.8A338 338 0 0 1 659.2 228.8Z"/></clipPath><clipPath id="pw2"><path d="M340 340L663.6 242.3A338 338 0 0 1 663.6 437.7Z"/></clipPath><clipPath id="pw3"><path d="M340 340L659.2 451.2A338 338 0 0 1 544.4 609.2Z"/></clipPath><clipPath id="pw4"><path d="M340 340L532.9 617.5A338 338 0 0 1 347.1 677.9Z"/></clipPath><clipPath id="pw5"><path d="M340 340L332.9 677.9A338 338 0 0 1 147.1 617.5Z"/></clipPath><clipPath id="pw6"><path d="M340 340L135.6 609.2A338 338 0 0 1 20.8 451.2Z"/></clipPath><clipPath id="pw7"><path d="M340 340L16.4 437.7A338 338 0 0 1 16.4 242.3Z"/></clipPath><clipPath id="pw8"><path d="M340 340L20.8 228.8A338 338 0 0 1 135.6 70.8Z"/></clipPath><clipPath id="pw9"><path d="M340 340L147.1 62.5A338 338 0 0 1 332.9 2.1Z"/></clipPath></defs><g class="pie-in"><g class="w" style="--dx:19px;--dy:-57px;--k:0"><g clip-path="url(#pw0)"><use href="#taartimg" transform="rotate(-91.0 340 340)"/></g></g><g class="w" style="--dx:49px;--dy:-35px;--k:1"><g clip-path="url(#pw1)"><use href="#taartimg" transform="rotate(-89.5 340 340)"/></g></g><g class="w" style="--dx:60px;--dy:0px;--k:2"><g clip-path="url(#pw2)"><use href="#taartimg" transform="rotate(-91.0 340 340)"/></g></g><g class="w" style="--dx:49px;--dy:35px;--k:3"><g clip-path="url(#pw3)"><use href="#taartimg" transform="rotate(-92.0 340 340)"/></g></g><g class="w" style="--dx:19px;--dy:57px;--k:4"><g clip-path="url(#pw4)"><use href="#taartimg" transform="rotate(-90.0 340 340)"/></g></g><g class="w x" style="--dx:-19px;--dy:57px;--k:0"><g clip-path="url(#pw5)"><use href="#taartimg" transform="rotate(-86.0 340 340)"/></g></g><g class="w x" style="--dx:-49px;--dy:35px;--k:1"><g clip-path="url(#pw6)"><use href="#taartimg" transform="rotate(-85.0 340 340)"/></g></g><g class="w x" style="--dx:-60px;--dy:0px;--k:2"><g clip-path="url(#pw7)"><use href="#taartimg" transform="rotate(-70.0 340 340)"/></g></g><g class="w x" style="--dx:-49px;--dy:-35px;--k:3"><g clip-path="url(#pw8)"><use href="#taartimg" transform="rotate(-89.5 340 340)"/></g></g><g class="w x" style="--dx:-19px;--dy:-57px;--k:4"><g clip-path="url(#pw9)"><use href="#taartimg" transform="rotate(-92.0 340 340)"/></g></g></g></svg>
+          <button type="button" class="deksel" id="deksel" aria-label="Open de doos"><span class="sticker"><b>Taartlab</b><small>appeltaart</small></span><span class="tik">Tik om te openen</span></button>
           <div class="gewicht"><span class="v-hele">10 &times; 185 g</span><span class="v-halve">5 &times; 185 g</span></div>
         </div>
 
@@ -394,8 +401,8 @@ footer a:hover{color:var(--ivory)}
   <section class="kwaliteit" id="kwaliteit">
     <div class="wrap kw-grid">
       <div class="kw-media">
-        <div class="a" data-mask><img src="assets/foto-taart-dichtbij.jpg" width="900" height="1350" alt="Close-up van het kruimeldeeg en de appelstukken" loading="lazy"></div>
-        <div class="b" data-mask style="transition-delay:.15s"><img src="assets/foto-taart-punt.jpg" width="900" height="1350" alt="Een losse punt appeltaart in de hand" loading="lazy"></div>
+        <div class="a" data-mask><img src="assets/punt-bord.webp" width="900" height="982" alt="Een punt Taartlab-appeltaart op een bord, met lagen appel en kruimeldeeg" loading="lazy"></div>
+        <div class="b" data-mask style="transition-delay:.15s"><img src="assets/foto-taart-dichtbij.jpg" width="900" height="1350" alt="Close-up van het kruimeldeeg en de appelstukken" loading="lazy"></div>
       </div>
       <div>
         <span class="eyebrow mono" data-reveal>De kwaliteit</span>
