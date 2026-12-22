@@ -127,6 +127,9 @@ em{font-style:italic;font-weight:400;color:var(--wine)}
 .w{transform:translate(0,0);opacity:1;transition:transform .8s var(--ease),opacity .55s var(--ease);transition-delay:calc(var(--k)*70ms)}
 .deksel{position:absolute;inset:0;transform-origin:50% 0;border-radius:6px;background:linear-gradient(170deg,#FBF4E6,#EBDBC0);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 60px -30px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform 1.4s var(--ease),opacity .9s ease .5s;z-index:3;backface-visibility:hidden}
 .deksel .merk{text-align:center;color:var(--espresso)}
+.deksel{border:0;cursor:pointer;font:inherit;width:100%;height:100%}
+.deksel .tik{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cocoa);background:rgba(251,242,226,.9);padding:7px 12px;border-radius:999px;animation:wiebel 2.4s ease-in-out infinite}
+@keyframes wiebel{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
 .deksel .merk b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em}
 .deksel .merk span{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--wine)}
 .deksel .lint{position:absolute;inset:0 auto 0 50%;width:7%;transform:translateX(-50%);background:linear-gradient(90deg,var(--wine-dark),var(--wine),var(--wine-dark));opacity:.92}
@@ -135,7 +138,8 @@ em{font-style:italic;font-weight:400;color:var(--wine)}
 .doos.open .deksel,.no-js .deksel{transform:rotateX(-104deg) translateY(-6%);opacity:0;pointer-events:none}
 .doos.open .deksel{transition:transform 1.5s cubic-bezier(.55,.05,.25,1) .35s,opacity .8s ease 1.2s}
 .no-js .deksel{display:none}
-.doos .gewicht{position:absolute;right:-4%;bottom:10%;z-index:4;background:var(--ivory);color:var(--espresso);border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.js .doos:not(.open) .gewicht{opacity:0;transform:translateY(8px)}
+.doos .gewicht{transition:opacity .6s ease 2s,transform .6s var(--ease) 2s;position:absolute;right:-4%;bottom:10%;z-index:4;background:var(--ivory);color:var(--espresso);border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 
 /* intro: punten vallen op hun plek */
 .js .doos:not(.open) .w{opacity:0;transform:translate(calc(var(--dx)*1.6),calc(var(--dy)*1.6 - 40px))}
@@ -159,7 +163,10 @@ em{font-style:italic;font-weight:400;color:var(--wine)}
 .prijs{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .prijs .bedrag{font-family:var(--serif);font-size:clamp(3.4rem,7vw,5rem);font-weight:600;line-height:1;letter-spacing:-.03em}
 .prijs .bedrag sup{font-size:.42em;vertical-align:.95em;margin-left:2px}
-.prijs .pp{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--gold-soft)}
+.prijs .pp{font-family:var(--serif);font-style:italic;font-size:1.6rem;color:var(--gold-soft)}
+.voor{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:6px}
+.totaal{margin-top:10px;font-size:1rem;opacity:.85}
+.totaal b{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--ivory)}
 .specs{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light)}
 .specs div{padding:14px 0}
 .specs div+div{padding-left:16px;border-left:1px solid var(--line-light)}
@@ -350,22 +357,23 @@ footer a:hover{color:var(--ivory)}
           <div class="bodem"></div>
           <div class="tray"></div>
           <svg class="pie" viewBox="0 0 680 680" role="img" aria-labelledby="pie-t"><title id="pie-t">Bovenaanzicht van de appeltaart, voorgesneden in punten</title><defs><image id="taartimg" href="assets/taart-boven.webp" width="680" height="680"/><clipPath id="pw0"><path d="M340 340L347.1 2.1A338 338 0 0 1 532.9 62.5Z"/></clipPath><clipPath id="pw1"><path d="M340 340L544.4 70.8A338 338 0 0 1 659.2 228.8Z"/></clipPath><clipPath id="pw2"><path d="M340 340L663.6 242.3A338 338 0 0 1 663.6 437.7Z"/></clipPath><clipPath id="pw3"><path d="M340 340L659.2 451.2A338 338 0 0 1 544.4 609.2Z"/></clipPath><clipPath id="pw4"><path d="M340 340L532.9 617.5A338 338 0 0 1 347.1 677.9Z"/></clipPath><clipPath id="pw5"><path d="M340 340L332.9 677.9A338 338 0 0 1 147.1 617.5Z"/></clipPath><clipPath id="pw6"><path d="M340 340L135.6 609.2A338 338 0 0 1 20.8 451.2Z"/></clipPath><clipPath id="pw7"><path d="M340 340L16.4 437.7A338 338 0 0 1 16.4 242.3Z"/></clipPath><clipPath id="pw8"><path d="M340 340L20.8 228.8A338 338 0 0 1 135.6 70.8Z"/></clipPath><clipPath id="pw9"><path d="M340 340L147.1 62.5A338 338 0 0 1 332.9 2.1Z"/></clipPath></defs><g class="pie-in"><g class="w" style="--dx:19px;--dy:-57px;--k:0"><g clip-path="url(#pw0)"><use href="#taartimg" transform="rotate(-106.5 340 340)"/></g></g><g class="w" style="--dx:49px;--dy:-35px;--k:1"><g clip-path="url(#pw1)"><use href="#taartimg" transform="rotate(-109.0 340 340)"/></g></g><g class="w" style="--dx:60px;--dy:0px;--k:2"><g clip-path="url(#pw2)"><use href="#taartimg" transform="rotate(-108.5 340 340)"/></g></g><g class="w" style="--dx:49px;--dy:35px;--k:3"><g clip-path="url(#pw3)"><use href="#taartimg" transform="rotate(-107.0 340 340)"/></g></g><g class="w" style="--dx:19px;--dy:57px;--k:4"><g clip-path="url(#pw4)"><use href="#taartimg" transform="rotate(-108.5 340 340)"/></g></g><g class="w x" style="--dx:-19px;--dy:57px;--k:0"><g clip-path="url(#pw5)"><use href="#taartimg" transform="rotate(-110.0 340 340)"/></g></g><g class="w x" style="--dx:-49px;--dy:35px;--k:1"><g clip-path="url(#pw6)"><use href="#taartimg" transform="rotate(-110.0 340 340)"/></g></g><g class="w x" style="--dx:-60px;--dy:0px;--k:2"><g clip-path="url(#pw7)"><use href="#taartimg" transform="rotate(-104.0 340 340)"/></g></g><g class="w x" style="--dx:-49px;--dy:-35px;--k:3"><g clip-path="url(#pw8)"><use href="#taartimg" transform="rotate(-104.0 340 340)"/></g></g><g class="w x" style="--dx:-19px;--dy:-57px;--k:4"><g clip-path="url(#pw9)"><use href="#taartimg" transform="rotate(-89.0 340 340)"/></g></g></g></svg>
-          <div class="deksel" aria-hidden="true"><div class="lint"></div><div class="merk"><b>Taartlab</b><span>Appeltaart &middot; bevroren</span></div></div>
+          <button type="button" class="deksel" id="deksel" aria-label="Open de doos"><div class="lint"></div><div class="merk"><b>Taartlab</b><span>Appeltaart &middot; bevroren</span></div><span class="tik">Tik om te openen</span></button>
           <div class="gewicht"><span class="v-hele">10 &times; 185 g</span><span class="v-halve">5 &times; 185 g</span></div>
         </div>
 
         <div class="paneel">
           <div class="keuze" role="group" aria-label="Kies een formaat">
-            <label for="m-halve"><span class="naam">Halve taart</span><span class="sub">5 punten &middot; 925 g</span></label>
-            <label for="m-hele"><span class="badge">Slimste keuze</span><span class="naam">Hele taart</span><span class="sub">10 punten &middot; 1.850 g</span></label>
+            <label for="m-halve"><span class="naam">Halve taart</span><span class="sub">5 punten &middot; &euro;3,90 per punt</span></label>
+            <label for="m-hele"><span class="badge">Slimste keuze</span><span class="naam">Hele taart</span><span class="sub">10 punten &middot; &euro;3,65 per punt</span></label>
           </div>
           <div class="info" aria-live="polite">
+            <p class="voor"><span class="v-hele">10 royale punten voor</span><span class="v-halve">5 royale punten voor</span></p>
             <div class="prijs">
-              <span class="bedrag v-hele"><span class="count">&euro;36<sup>,50</sup></span></span>
-              <span class="bedrag v-halve"><span class="count">&euro;19<sup>,50</sup></span></span>
-              <span class="pp v-hele">&euro;3,65 per punt</span>
-              <span class="pp v-halve">&euro;3,90 per punt</span>
+              <span class="bedrag v-hele"><span class="count">&euro;3<sup>,65</sup></span></span>
+              <span class="bedrag v-halve"><span class="count">&euro;3<sup>,90</sup></span></span>
+              <span class="pp">per punt</span>
             </div>
+            <p class="totaal"><span class="v-hele">Hele taart, samen <b>&euro;36,50</b></span><span class="v-halve">Halve taart, samen <b>&euro;19,50</b></span> &middot; inclusief btw</p>
             <div class="specs">
               <div><b class="v-hele">10</b><b class="v-halve">5</b><span>royale punten</span></div>
               <div><b class="v-hele">1.850 g</b><b class="v-halve">925 g</b><span>appeltaart</span></div>
@@ -439,7 +447,7 @@ footer a:hover{color:var(--ivory)}
       <div>
         <span class="eyebrow mono" data-reveal>Het verhaal</span>
         <h2 data-reveal>Ik bak niet. <em>Ik zoek.</em></h2>
-        <p data-reveal>Hoi, ik ben Rik. Van beroep video- en fotograaf bij De Loor Studio, van passie wielrenner en mountainbiker. Onderweg stop ik altijd bij een fietscaf&eacute; of theetuin, en appeltaart is daarbij de vaste test.</p>
+        <p data-reveal>Hoi, ik ben Rik. Ik heb een creative studio, <a href="https://deloor.studio" target="_blank" rel="noopener">De Loor Studio</a>: ik fotografeer, film, bouw websites en apps, en ontwikkel systemen zoals het spaarsysteem van Taartlab. Dat werk kan overal, dus ik werk vaak onderweg, met de laptop in een fietscaf&eacute; in de Alpen. En onderweg is appeltaart altijd de vaste test.</p>
         <p data-reveal>Na jaren en ontelbare stukken taart stak er &eacute;&eacute;n telkens bovenuit: kruimeldeeg met roomboter dat knapt, en 50% appel die niet verdrinkt in stroop. Waarom zou ik die voor mezelf houden? Taartlab is het resultaat.</p>
         <div class="route" data-reveal>
           <div><b>Onderweg geproefd</b><span>Van lokale theetuinen tot bergpassen.</span></div>
@@ -447,6 +455,7 @@ footer a:hover{color:var(--ivory)}
           <div><b>Nu in jouw vriezer</b><span>Klaar voor jouw moment.</span></div>
         </div>
         <span class="sig" data-reveal>&mdash; Rik</span>
+        <p class="mono" data-reveal style="margin-top:22px;color:var(--cocoa);font-size:.68rem">Deze website, het bestelsysteem en de stempelkaart: ontworpen en gebouwd door <a href="https://deloor.studio" target="_blank" rel="noopener">De Loor Studio</a></p>
       </div>
     </div>
   </section>
@@ -463,7 +472,7 @@ footer a:hover{color:var(--ivory)}
         <details><summary>Waarom niet gewoon een taart van de bakker?<i></i></summary><div class="a"><p>Een verse taart van de bakker is heerlijk, maar dan moet je op tijd gaan en hem binnen een paar dagen opeten. Invriezen kan, maar een thuisvriezer vriest langzaam in. Daardoor ontstaan grote ijskristallen en wordt de bodem na het ontdooien vaak zacht. Deze taart komt al bevroren van de patisserie en is gemaakt om zo bewaard te worden. Je hebt dus altijd een goede taart in huis, ook als er onverwacht visite komt.</p></div></details>
         <details><summary>Waarom bevroren?<i></i></summary><div class="a"><p>Dan bepaal jij wanneer je taart eet. Bevroren is hij tot 12 maanden na het bakken houdbaar, en je hoeft niet op tijd naar de bakker.</p></div></details>
         <details><summary>Hoe ontdooi ik de taart?<i></i></summary><div class="a"><p>Leg hem met de doos open minimaal 12 uur in de koelkast, bijvoorbeeld een nacht. Daarna blijft hij nog 3 dagen goed bij maximaal 7&deg;C. Sneller kan ook: zet de taart of een losse punt bevroren in de oven, ongeveer 15 minuten op 180&deg;C. Laat hem daarna 30 minuten rusten. <strong>Vries hem niet opnieuw in.</strong></p></div></details>
-        <details><summary>Bak je de taart zelf?<i></i></summary><div class="a"><p>Nee. Ik ben fotograaf en fietser, geen bakker. Ik koop de taart bevroren in bij een leverancier van diepvriesgebak. Ik heb heel wat appeltaart geproefd, en deze stak erbovenuit.</p></div></details>
+        <details><summary>Bak je de taart zelf?<i></i></summary><div class="a"><p>Nee, ik ben geen bakker. Ik ben een zoeker. Deze taart ontdekte ik onderweg bij een banketbakker in Duitsland. Ik heb de bakker opgezocht, en sindsdien koop ik de taart rechtstreeks bij hen in. Hij wordt gebakken met roomboter en 50% appel, en komt diepgevroren bij mij aan, precies zoals hij bedoeld is. Ik heb heel wat appeltaart geproefd, en deze stak er telkens bovenuit.</p></div></details>
         <details><summary>Wanneer en waar krijg ik hem?<i></i></summary><div class="a"><p>Elke tweede zaterdag van de maand. De volgende leverdag is <span data-levering="datum">de eerstvolgende tweede zaterdag</span>. Ophalen kan aan de Vrijstraat 48 in Eindhoven. Bezorgen kan in Oosterhout en tot 5 km van Eindhoven-centrum, voor &euro;3,50.</p></div></details>
         <details><summary>Kan ik ook voor mijn werk bestellen?<i></i></summary><div class="a"><p>Zeker. Laat via <a href="kantoor/">taartlab.nl/kantoor</a> weten voor wanneer en voor hoeveel mensen, dan krijg je een voorstel van mij.</p></div></details>
         <details><summary>Wat zit erin? (ingredi&euml;nten en allergenen)<i></i></summary><div class="a"><p><strong>Bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten.</strong><br><br>Ingredi&euml;nten: appel 50%, <b>tarwe</b>bloem, suiker, roomboter (<b>melk</b>) 7%, plantaardige olie (palm, raapzaad), water, boterconcentraat (<b>melk</b>), <b>tarwe</b>zetmeel, dextrose, scharrel<b>ei</b>, slagroom (<b>melk</b>), invertsuikerstroop, kaneel, <b>ei</b>poeder, glucosestroop, zuurteregelaars (citroenzuur, E500), rijsmiddelen (E450, natriumcarbonaat, E336), aardappelzetmeel, citroenschil, zout, emulgatoren (E471, E472b, E477, E322), <b>melk</b>eiwit, natuurlijk aroma, natuurlijke aroma's (vanille, citroen), verdikkingsmiddelen (E466, E415), voedingszuur (citroenzuur), kleurstof (caroteen), eiwitpoeder (scharrel<b>ei</b>), fructose, magere <b>melk</b>poeder, kaliumchloride, stabilisator (E407).<br><br>Per 100 gram: energie 1247 kJ / 298 kcal, vetten 11,7 g (waarvan verzadigd 7,1 g), koolhydraten 44,5 g (waarvan suikers 27,3 g), vezels 1,7 g, eiwitten 3 g, zout 0,37 g.</p></div></details>
@@ -496,7 +505,7 @@ footer a:hover{color:var(--ivory)}
 </footer>
 
 <div class="balk" id="balk" aria-hidden="true">
-  <span class="t"><b class="v-hele">Hele taart &middot; &euro;36,50</b><b class="v-halve">Halve taart &middot; &euro;19,50</b><span data-levering="datum">volgende leverdag</span></span>
+  <span class="t"><b class="v-hele">10 punten &agrave; &euro;3,65</b><b class="v-halve">5 punten &agrave; &euro;3,90</b><span class="v-hele">hele taart &euro;36,50</span><span class="v-halve">halve taart &euro;19,50</span></span>
   <a class="btn light v-hele" href="bestellen.html?v=2&amp;product=hele" tabindex="-1">Bestel</a>
   <a class="btn light v-halve" href="bestellen.html?v=2&amp;product=halve" tabindex="-1">Bestel</a>
 </div>
@@ -514,11 +523,15 @@ footer a:hover{color:var(--ivory)}
   // De doos gaat open als hij in beeld komt; daarna vallen de punten op hun plek
   var doos = document.getElementById('doos');
   doos.querySelectorAll('.w').forEach(function(w,i){ w.style.setProperty('--i', i); });
+  var timer;
+  function open(){ if(doos.classList.contains('open')) return; clearTimeout(timer); doos.classList.add('open'); document.getElementById('deksel').tabIndex=-1; setTimeout(function(){ doos.classList.add('settled'); }, reduce ? 0 : 2600); }
+  document.getElementById('deksel').addEventListener('click', open);
+  document.querySelectorAll('.maat').forEach(function(r){ r.addEventListener('change', open); });
+  // Zonder tikken gaat hij vanzelf open, als de doos even goed in beeld is
   var dio = new IntersectionObserver(function(es){
-    if(!es[0].isIntersecting) return;
-    doos.classList.add('open'); dio.disconnect();
-    setTimeout(function(){ doos.classList.add('settled'); }, reduce ? 0 : 2200);
-  }, {threshold:.35});
+    clearTimeout(timer);
+    if(es[0].isIntersecting) timer = setTimeout(function(){ open(); dio.disconnect(); }, reduce ? 0 : 1600);
+  }, {threshold:.6});
   dio.observe(doos);
 
   // Prijs opnieuw laten verschijnen bij wisselen
