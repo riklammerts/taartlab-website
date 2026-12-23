@@ -52,15 +52,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         tl_audit($admin, 'klant_gewijzigd', 'customers', $id);
         admin_back('Gegevens opgeslagen.', $self);
     }
+    if ($do === 'verwijderen') {
+        if (trim((string) ($_POST['bevestig_naam'] ?? '')) !== trim($c['name'])) admin_back('Typ de naam precies zoals hij hier staat om de klant te verwijderen.', $self);
+        $n = tl_customer_delete($admin, $id);
+        admin_back('Klant ' . $c['name'] . ' is verwijderd' . ($n ? ', samen met ' . $n . ' bestelling' . ($n === 1 ? '' : 'en') : '') . '.', '/beheer/klanten.php');
+    }
     if ($do === 'bestelling') {
         $product = (string) ($_POST['product'] ?? '');
         $type = (string) ($_POST['prijs'] ?? '');
         $qty = (int) ($_POST['aantal'] ?? 0);
-        $amount = tl_cents((string) ($_POST['bedrag'] ?? ''));
+        $unitRaw = trim((string) ($_POST['prijs_stuk'] ?? ''));
+        $unit = $unitRaw === '' ? null : tl_cents($unitRaw);
+        $amount = $unit === null ? null : $unit * max(1, $qty);
         $deliv = tl_cents((string) ($_POST['bezorging'] ?? ''));
         $date = (string) ($_POST['leverdatum'] ?? '');
         if (!isset(TL_PRODUCTS[$product]) || !isset(TL_PRICE_TYPES[$type]) || $qty < 1 || $qty > 50) admin_back('Kies product, aantal en prijs.', $self);
-        if ($amount === null || $deliv === null) admin_back('Vul bedragen in als 36,50.', $self);
+        if ($amount === null || $deliv === null) admin_back('Vul de prijs per taart in als 36,50.', $self);
         if ($date !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) $date = '';
         $no = tl_order_create($admin, ['customer_id' => $id, 'delivery_date' => $date, 'product' => $product, 'quantity' => $qty, 'amount_cents' => $amount,
             'delivery_cents' => $deliv, 'price_type' => $type, 'customer_name' => $c['name'], 'customer_email' => $c['email']]);
@@ -167,6 +174,12 @@ foreach (TL_REWARD_TYPES as $k => $l) if ($k !== 'stempelkaart') $typeOpts .= '<
 $priceOpts = ''; foreach (TL_PRICE_TYPES as $k => $l) $priceOpts .= '<option value="' . $k . '">' . e($l) . '</option>';
 $prodOpts = ''; foreach (TL_PRODUCTS as $k => $l) $prodOpts .= '<option value="' . $k . '">' . e($l) . '</option>';
 
+$cnt = static function (string $sql) use ($db, $id): int { $q = $db->prepare($sql); $q->execute([$id]); return (int) $q->fetchColumn(); };
+$delOrders = $cnt("SELECT COUNT(*) FROM orders WHERE customer_id = ?");
+$delPaid = $cnt("SELECT COUNT(*) FROM orders WHERE customer_id = ? AND status = 'betaald'");
+$delStamps = $cnt("SELECT COUNT(*) FROM stamps WHERE customer_id = ? AND voided_at IS NULL");
+$delRewards = $cnt("SELECT COUNT(*) FROM rewards WHERE customer_id = ?");
+$delInfo = $delOrders . ' bestelling' . ($delOrders === 1 ? '' : 'en') . ($delPaid ? ' (waarvan ' . $delPaid . ' betaald)' : '') . ', ' . $delStamps . ' stempel' . ($delStamps === 1 ? '' : 's') . ' en ' . $delRewards . ' beloning' . ($delRewards === 1 ? '' : 'en');
 admin_page($c['name'], admin_flash()
     . '<div class="card"><div class="dots" aria-label="' . $open . ' van ' . $n . ' stempels">' . $dots . '</div><p style="margin:4px 0 0">' . $open . ' van ' . $n . ' stempels'
     . ($c['customer_code'] ? ' · kaart ' . e($c['customer_code']) : '') . '</p>'
@@ -180,10 +193,11 @@ admin_page($c['name'], admin_flash()
     . '<p><small>Geldig voor ' . (int) tl_setting('reward_valid_days', '183') . ' dagen.</small></p><button>Toevoegen</button></form></details></div>'
 
     . '<h2>Bestellingen</h2><div class="card">' . ($or ? '<table class="stack">' . $or . '</table>' : '<p>Nog geen bestellingen.</p>')
-    . '<details><summary>Bestelling toevoegen</summary><form method="post">' . csrf_field() . '<input type="hidden" name="do" value="bestelling">'
+    . '<details><summary>Bestelling toevoegen</summary><form method="post" id="nieuwe-bestelling">' . csrf_field() . '<input type="hidden" name="do" value="bestelling">'
     . '<div class="row"><div><label for="p">Product</label><select id="p" name="product">' . $prodOpts . '</select></div><div><label for="a">Aantal</label><input id="a" name="aantal" type="number" min="1" max="50" value="1" required></div></div>'
     . '<div class="row"><div><label for="pt">Prijs</label><select id="pt" name="prijs">' . $priceOpts . '</select></div><div><label for="ld">Leverdatum</label><input id="ld" name="leverdatum" type="date"></div></div>'
-    . '<div class="row"><div><label for="bd">Bedrag taart</label><input id="bd" name="bedrag" inputmode="decimal" placeholder="36,50" required></div><div><label for="bz">Bezorging</label><input id="bz" name="bezorging" inputmode="decimal" value="0"></div></div>'
+    . '<div class="row"><div><label for="bd">Prijs per taart</label><input id="bd" name="prijs_stuk" inputmode="decimal" value="36,50" required></div><div><label for="bz">Bezorging</label><input id="bz" name="bezorging" inputmode="decimal" value="0"></div></div>'
+    . '<p class="totaal" id="tot"></p>'
     . '<p><small>Een nieuwe bestelling staat op <i>aangemaakt</i>. De stempel komt pas als jij hem op betaald zet. Promo geeft geen stempel.</small></p><button>Toevoegen</button></form></details></div>'
 
     . '<h2>Stempels</h2><div class="card">' . ($st ? '<table>' . $st . '</table>' : '<p>Nog geen stempels.</p>')
@@ -198,4 +212,9 @@ admin_page($c['name'], admin_flash()
     . '<label for="o">Notitie</label><input id="o" name="notitie" value="' . e($c['note']) . '" maxlength="255">'
     . '<label for="k">Kaartcode proefpanel</label><input id="k" name="kaartcode" value="' . e($c['customer_code']) . '" maxlength="8" autocapitalize="characters" placeholder="001-ABCD">'
     . '<label style="font-weight:400"><input type="checkbox" name="panel" value="1" style="width:auto"' . ($c['panel'] ? ' checked' : '') . '> Lid van het proefpanel: krijgt een gratis taartpunt na het cijfer</label>'
-    . '<button>Opslaan</button></form></details></div>');
+    . '<button>Opslaan</button></form></details></div>'
+
+    . '<h2>Klant verwijderen</h2><div class="card"><details><summary>Verwijderen</summary><form method="post">' . csrf_field() . '<input type="hidden" name="do" value="verwijderen">'
+    . '<p>Hiermee verdwijnt ' . e($c['name']) . ' helemaal, met ' . e($delInfo) . '. Een cijfer uit het proefpanel blijft staan, zonder naam. <b>Dit kun je niet terugdraaien.</b></p>'
+    . '<label for="vn">Typ ter bevestiging de naam: <b>' . e($c['name']) . '</b></label><input id="vn" name="bevestig_naam" autocomplete="off" required>'
+    . '<button class="gevaar">Klant definitief verwijderen</button></form></details></div>');

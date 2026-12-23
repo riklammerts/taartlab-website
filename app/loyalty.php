@@ -348,3 +348,38 @@ function tl_reward_revoke(int $admin, int $reward, string $reason): string {
     tl_audit($admin, 'beloning_ingetrokken', 'rewards', $reward, $reason);
     return 'Beloning ingetrokken.';
 }
+
+// Verwijdert een klant definitief, met al zijn bestellingen, stempels, beloningen en inloglinks.
+// Een cijfer uit het proefpanel blijft staan, maar zonder naam en e-mailadres. Geeft het aantal bestellingen terug.
+function tl_customer_delete(?int $admin, int $customer): int {
+    $db = tl_db();
+    $db->beginTransaction();
+    try {
+        $ids = static function (string $sql) use ($db, $customer): array {
+            $q = $db->prepare($sql); $q->execute([$customer]); return array_map('intval', $q->fetchAll(PDO::FETCH_COLUMN));
+        };
+        $orders = $ids('SELECT id FROM orders WHERE customer_id = ?');
+        $rewards = $ids('SELECT id FROM rewards WHERE customer_id = ?');
+        $refs = $ids('SELECT id FROM referrals WHERE referrer_id = ? OR referred_id = ' . $customer);
+        $in = static fn (array $a): string => $a ? implode(',', $a) : '0';
+        $o = $in($orders); $r = $in($rewards); $f = $in($refs);
+        $db->exec("DELETE FROM reward_redemptions WHERE reward_id IN ($r) OR order_id IN ($o)");
+        $db->exec("UPDATE stamps SET reward_id = NULL WHERE reward_id IN ($r)");
+        $db->exec("DELETE FROM stamps WHERE customer_id = $customer OR order_id IN ($o)");
+        $db->exec("UPDATE rewards SET reserved_order_id = NULL WHERE reserved_order_id IN ($o)");
+        $db->exec("UPDATE rewards SET source_order_id = NULL WHERE source_order_id IN ($o)");
+        $db->exec("UPDATE rewards SET source_referral_id = NULL WHERE source_referral_id IN ($f) AND customer_id <> $customer");
+        $db->exec("DELETE FROM rewards WHERE customer_id = $customer");
+        $db->exec("DELETE FROM referrals WHERE id IN ($f)");
+        $db->exec("DELETE FROM orders WHERE customer_id = $customer");
+        foreach (['marketing_consents', 'login_tokens', 'wallet_passes', 'customer_sessions'] as $t) $db->exec("DELETE FROM $t WHERE customer_id = $customer");
+        $db->exec("UPDATE panel_reviews SET customer_id = NULL, name = NULL, email = NULL WHERE customer_id = $customer");
+        $db->exec("DELETE FROM customers WHERE id = $customer");
+        tl_audit($admin, 'klant_verwijderd', 'customers', $customer, count($orders) . ' bestelling(en) mee verwijderd');
+        $db->commit();
+        return count($orders);
+    } catch (Throwable $e) {
+        $db->rollBack();
+        throw $e;
+    }
+}
