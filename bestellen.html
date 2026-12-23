@@ -74,6 +74,10 @@
   .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   #thanks .hl{color:var(--wine);font-weight:600}
   #thanks em.hl{font-style:italic;font-weight:inherit}
+  .knop-nieuws{display:inline-block;width:auto;background:var(--wine);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;border:0;font-size:1rem;cursor:pointer;margin:0}
+  .knop-nieuws:disabled{opacity:.6}
+  .nieuws-klaar[hidden]{display:none}
+  .nieuws-klaar{font-weight:600;color:var(--wine);margin:4px 0 0!important}
   .deel-blok{background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:18px 20px;margin:22px 0;text-align:left}
   .deel-blok h3{margin:0 0 6px;font-size:1.15rem}
   .deel-blok p{margin:0 0 12px}
@@ -304,6 +308,12 @@
     <p>Je krijgt binnen een dag een <span class="hl">betaalverzoek</span> op je telefoon. Na je betaling is je bestelling <span class="hl">definitief</span>.</p>
     <p id="thanks-mail" hidden>Ik heb je ook een <span class="hl">bevestiging gemaild</span>. Niets ontvangen? Kijk bij je spam.</p>
     <p><strong class="hl">Bewaartip:</strong> leg de taart meteen in de <span class="hl">vriezer</span>. Ontdooi hem minimaal <span class="hl">12 uur in de koelkast</span> en eet hem daarna binnen 3 dagen op.</p>
+    <div class="deel-blok" id="nieuws-blok">
+      <h3>Hoor als eerste wanneer er <em class="hl">weer taart</em> is</h3>
+      <p>Eén mailtje per levering, met de datum en tot wanneer je kunt bestellen. Geen spam, en je meldt je met één klik weer af.</p>
+      <button type="button" class="knop-nieuws" id="nieuws-ja">Ja, mail mij bij de volgende levering</button>
+      <p class="nieuws-klaar" id="nieuws-klaar" hidden>Top, je staat op de lijst. Je hoort het als er weer taart is.</p>
+    </div>
     <div class="deel-blok">
       <h3>Verdien een <em class="hl">extra taartpunt</em></h3>
       <p>Ken je iemand die ook gek is op appeltaart? Stuur Taartlab door. Bestelt diegene voor het eerst een hele taart en noemt jouw naam, dan krijgen jullie <span class="hl">allebei een taartpunt cadeau</span>.</p>
@@ -445,6 +455,22 @@
     veld.addEventListener('blur', check); veld.addEventListener('input', function(){ if (!tip.hidden) check(); });
   })();
 
+  // Aanmelden voor de levermail in Brevo: alleen als de klant daar zelf op tikt
+  var BREVO_URL = 'https://9a3a3b1a.sibforms.com/serve/MUIFAO3O3vVZO1gPEJtlWi6al4IEbAUig5-gzUf6Zrm5Js6VM_1_EVs5lRZaSxrlh4y7MrwnAqYI_nHJhskM81j8fIqyfb_LdHrQGWhbtvtOxn-oqxXKCYcYtiNkAMl0-O9QRHr3iT_pcDK6htzB1CPeXzxyGYwUTV_GadcTLLqG0_N570PenTa-au0yJmzlHEE728xxSDmjX_xuqQ==';
+  function nieuwsKnop(mail, voornaam){
+    var k = document.getElementById('nieuws-ja');
+    if (!mail) { document.getElementById('nieuws-blok').hidden = true; return; }
+    k.onclick = function(){
+      k.disabled = true; k.textContent = 'Even geduld…';
+      var b = new FormData();
+      b.append('EMAIL', mail); b.append('FIRSTNAME', voornaam || ''); b.append('CODE', '');
+      b.append('NIEUWS', 'ja'); b.append('HERINNERING', 'nee'); b.append('JARIGE', ''); b.append('VERJAARDAG', '');
+      b.append('email_address_check', ''); b.append('locale', 'en');
+      var klaar = function(){ k.style.display = 'none'; document.getElementById('nieuws-klaar').hidden = false; };
+      fetch(BREVO_URL, { method: 'POST', mode: 'no-cors', body: b }).then(klaar, klaar);
+    };
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (!controleer()) return;
@@ -468,6 +494,7 @@
       }).then(function(ok){
       if (!ok) return fout();
       document.getElementById('thanks-mail').hidden = !klantmail;
+      nieuwsKnop(form.email.value.trim(), (form.naam.value || '').trim().split(/\s+/)[0]);
       var voornaam = (form.naam.value || '').trim().split(/\s+/)[0];
       if (voornaam) document.getElementById('deel').href = 'https://wa.me/?text=' + encodeURIComponent('Ik heb appeltaart voor in de vriezer besteld bij Taartlab. Misschien iets voor jou? Bestel je voor het eerst een hele taart, vul dan bij "Getipt door" mijn naam in (' + voornaam + '). Dan krijgen we allebei een taartpunt cadeau. https://taartlab.nl');
       document.getElementById('form-view').style.display = 'none';
