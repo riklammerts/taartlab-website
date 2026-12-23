@@ -20,7 +20,7 @@ $levering = ['Afhalen bij Le Sorelline in Eindhoven (Vrijstraat 48)' => ['Afhale
 $p = $producten[veld('product', 80)] ?? null; $l = $levering[veld('delivery', 120)] ?? null;
 $n = filter_var($_POST['aantal'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 10]]);
 $email = filter_var(veld('email', 120), FILTER_VALIDATE_EMAIL);
-$naam = veld('naam', 60); $tel = veld('telefoon', 25); $adres = veld('bezorgadres', 120); $moment = veld('moment', 40); $code = veld('code', 12); $via = veld('code_via', 40);
+$naam = veld('naam', 60); $tel = veld('telefoon', 25); $adres = veld('bezorgadres', 120); $moment = veld('moment', 40); $code = veld('code', 60); $via = veld('code_via', 40);
 $dag = DateTime::createFromFormat('!Y-m-d', veld('leverdatum', 10));
 if (!$p || !$l || !$n || !$email || $naam === '' || !$dag || !preg_match('/^(Ochtend|Middag|Avond|Overdag) \(\d\d:\d\d–\d\d:\d\d\)$/u', $moment)) stop(422, false);
 if ($l[1] && $adres === '') stop(422, false);
@@ -42,7 +42,7 @@ if (is_file(__DIR__ . '/app/loyalty.php')) {
     if (tl_config()) ['no' => $bestelnr, 'rewards' => $punten] = tl_order_from_form([
       'naam' => $naam, 'email' => $email, 'telefoon' => $tel, 'product' => $p[1] === 3650 ? 'hele' : 'halve', 'aantal' => $n,
       'bedrag' => $n * $p[1], 'bezorging' => $l[1], 'levering' => $l[0], 'moment' => $moment, 'adres' => $l[1] ? $adres : '',
-      'leverdatum' => $dag->format('Y-m-d'), 'code' => preg_match('/^[A-Za-z0-9-]{1,12}$/', $code) ? $code : '', 'eigen' => $via === 'eigen code']);
+      'leverdatum' => $dag->format('Y-m-d'), 'code' => preg_match('/^\d{3}-[A-Za-z2-9]{4}$/', $code) ? $code : '', 'eigen' => $via === 'eigen code']);
   } catch (Throwable $e) {
     $dbfout = true;
     error_log('Taartlab: bestelling niet in de database gezet: ' . $e->getMessage());
@@ -56,11 +56,14 @@ $euro = function ($c) { return '€' . number_format($c / 100, 2, ',', '.'); };
 $regels = "{$n} x {$p[0]}: " . $euro($n * $p[1]) . "\n" . ($l[1] ? 'Bezorgen: ' . $euro($l[1]) . "\n" : '') . 'Totaal: ' . $euro($n * $p[1] + $l[1]) . " (inclusief btw)\n\n"
   . "{$datum}, " . strtolower($moment) . "\n{$l[0]}" . ($l[1] ? "\n{$adres}" : '') . "\n";
 $cadeau = $punten ? ($punten === 1 ? 'Je hebt 1 gratis taartpunt gespaard. Die krijg je bij deze bestelling erbij.' : "Je hebt {$punten} gratis taartpunten gespaard. Die krijg je bij deze bestelling erbij.") : '';
+$voornaam = preg_split('/\s+/', trim($naam))[0] ?? '';
+$deelLink = 'https://wa.me/?text=' . rawurlencode('Ik heb appeltaart voor in de vriezer besteld bij Taartlab. Misschien iets voor jou? Bestel je voor het eerst een hele taart, vul dan bij "Getipt door" mijn naam in (' . $voornaam . '). Dan krijgen we allebei een taartpunt cadeau. https://taartlab.nl');
 $tekst = "Hoi {$naam},\n\nDank je wel, ik heb je bestelling ontvangen.\n\n{$regels}\n" . ($cadeau ? "{$cadeau}\n\n" : '')
   . "Je krijgt van mij een betaalverzoek op {$tel}. Na je betaling is je bestelling definitief.\n\n"
   . "Je taart is bevroren. Leg hem thuis meteen in de vriezer, of ontdooi hem minimaal 12 uur in de koelkast, met de doos open. Daarna blijft hij gekoeld nog 3 dagen goed. Vries hem niet opnieuw in.\n"
   . "Haast? Zet hem bevroren ongeveer 15 minuten in de oven op 180 graden en laat hem daarna 30 minuten rusten.\n"
   . "Allergenen: bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten. Alle ingrediënten staan op taartlab.nl/bestellen.html\n\n"
+  . "Verdien een extra taartpunt: ken je iemand die ook gek is op appeltaart? Stuur Taartlab door. Bestelt diegene voor het eerst een hele taart en noemt jouw naam, dan krijgen jullie allebei een taartpunt cadeau. Doorsturen via WhatsApp: {$deelLink}\n\n"
   . "Klopt er iets niet? Antwoord dan op deze mail.\n\nGroet,\nRik van Taartlab\n\n"
   . "Taartlab is onderdeel van De Loor Studio\nVrachelsedijk 81, 4904 TA Oosterhout, KvK 89193423\nBtw-nummer NL004706414B16\ninfo@taartlab.nl\n";
 // Dezelfde mail in de huisstijl. Alles met tabellen en losse stijlen, omdat mailapps weinig anders begrijpen.
@@ -88,6 +91,9 @@ $html = '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="
   . "<p style=\"{$al}\">Je taart is bevroren. Leg hem thuis meteen in de vriezer, of ontdooi hem minimaal 12 uur in de koelkast, met de doos open. Daarna blijft hij gekoeld nog 3 dagen goed. Vries hem niet opnieuw in.</p>"
   . "<p style=\"{$al}\"><strong>Haast?</strong> Zet hem bevroren ongeveer 15 minuten in de oven op 180 graden en laat hem daarna 30 minuten rusten.</p>"
   . "<p style=\"{$al}\"><strong>Allergenen:</strong> bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten. <a href=\"https://taartlab.nl/bestellen.html\" style=\"color:#7A2333\">Bekijk alle ingrediënten</a></p>"
+  . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px"><tr><td style="border:1.5px solid #D9A544;border-radius:10px;padding:18px 20px;font-size:15px;line-height:1.6;color:#2B1B14">'
+  . '<strong style="font-family:Georgia,serif;font-size:18px">Verdien een extra taartpunt</strong><br>Ken je iemand die ook gek is op appeltaart? Stuur Taartlab door. Bestelt diegene voor het eerst een hele taart en noemt jouw naam, dan krijgen jullie allebei een taartpunt cadeau.<br>'
+  . '<a href="' . $h($deelLink) . '" style="display:inline-block;margin-top:10px;background:#25D366;color:#FFFFFF;font-weight:bold;padding:10px 16px;border-radius:999px;text-decoration:none">Stuur door via WhatsApp</a></td></tr></table>'
   . "<p style=\"{$al}\">Klopt er iets niet? Antwoord dan op deze mail.</p><p style=\"margin:0;font-size:15px;line-height:1.6;color:#2B1B14\">Groet,<br>Rik van Taartlab</p></td></tr>"
   . '<tr><td style="padding:18px 28px;background:#F6EAD4;font-size:12px;line-height:1.6;color:#5A483F">Taartlab is onderdeel van De Loor Studio<br>Vrachelsedijk 81, 4904 TA Oosterhout, KvK 89193423<br>Btw-nummer NL004706414B16<br>info@taartlab.nl</td></tr>'
   . '</table></td></tr></table></body></html>';
@@ -105,6 +111,6 @@ function verstuur($aan, $onderwerp, $tekst, $antwoord, $html = '') {
   }
   return mail($aan, '=?UTF-8?B?' . base64_encode($onderwerp) . '?=', $body, $kop, '-finfo@taartlab.nl');
 }
-$kopie = verstuur('info@taartlab.nl', 'Bestelling ' . ($bestelnr ? "{$bestelnr} " : '') . "{$naam}: {$n} x {$p[0]}", ($bestelnr ? "Bestelnummer: {$bestelnr} (staat in het beheer)\nBetaalverzoek: " . $euro($n * $p[1] + $l[1]) . ', omschrijving: Taartlab bestelling ' . (int) $dag->format('j') . ' ' . ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'][(int) $dag->format('n') - 1] . ' - ' . $n . ' ' . ($p[1] === 3650 ? ($n === 1 ? 'hele taart' : 'hele taarten') : ($n === 1 ? 'halve taart' : 'halve taarten')) . ' (TL-' . substr($bestelnr, -4) . ")\n" . ($punten ? "GEEF MEE: {$punten} gratis " . ($punten === 1 ? 'taartpunt' : 'taartpunten') . " van de stempelkaart\n" : '') . "\n" : ($dbfout ? "Let op: niet in het beheer gezet, voeg hem daar zelf toe.\n\n" : '')) . "{$naam}\n{$tel}\n{$email}\n\n{$regels}\nCode: " . ($code ?: 'geen') . " ({$via})\n", $email);
+$kopie = verstuur('info@taartlab.nl', 'Bestelling ' . ($bestelnr ? "{$bestelnr} " : '') . "{$naam}: {$n} x {$p[0]}", ($bestelnr ? "Bestelnummer: {$bestelnr} (staat in het beheer)\nBetaalverzoek: " . $euro($n * $p[1] + $l[1]) . ', omschrijving: Taartlab bestelling ' . (int) $dag->format('j') . ' ' . ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'][(int) $dag->format('n') - 1] . ' - ' . $n . ' ' . ($p[1] === 3650 ? ($n === 1 ? 'hele taart' : 'hele taarten') : ($n === 1 ? 'halve taart' : 'halve taarten')) . ' (TL-' . substr($bestelnr, -4) . ")\n" . ($punten ? "GEEF MEE: {$punten} gratis " . ($punten === 1 ? 'taartpunt' : 'taartpunten') . " van de stempelkaart\n" : '') . "\n" : ($dbfout ? "Let op: niet in het beheer gezet, voeg hem daar zelf toe.\n\n" : '')) . "{$naam}\n{$tel}\n{$email}\n\n{$regels}\nGetipt door / code: " . ($code ?: 'niemand ingevuld') . " ({$via})\n" . ($code !== '' && !preg_match('/^\d{3}-[A-Za-z2-9]{4}$/', $code) && $p[1] === 3650 ? "Tip: zoek de klant die getipt heeft en geef ze allebei een taartpunt via Beloning toevoegen, als het de eerste hele taart van deze klant is.\n" : ''), $email);
 $klant = verstuur($email, 'Je bestelling bij Taartlab', $tekst, 'info@taartlab.nl', $html);
 stop($kopie ? 200 : 500, $kopie, $klant);

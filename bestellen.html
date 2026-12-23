@@ -54,6 +54,18 @@
     display:block; width:100%;
   }
   .hint{font-size:0.84rem; opacity:0.6; margin-top:-8px; margin-bottom:12px;}
+  .stepper{display:flex;align-items:stretch;gap:0;max-width:260px;border:1.5px solid var(--gold);border-radius:14px;overflow:hidden;background:#fff}
+  .stepper .stap{flex:0 0 72px;align-self:stretch;min-height:64px;font-size:1.8rem;line-height:1;font-weight:600;border:0;background:var(--paper);color:var(--wine,#7A2333);cursor:pointer;padding:0;margin:0;width:auto;border-radius:0}
+  .stepper .stap:active{filter:brightness(.92)}
+  .stepper .stap:disabled{opacity:.35;cursor:default}
+  .stepper input[type="number"]{flex:1;min-width:0;width:auto;border:0;border-radius:0;box-shadow:none;text-align:center;font-size:1.7rem;font-weight:700;padding:14px 0;margin:0;background:#fff;-moz-appearance:textfield;appearance:textfield}
+  .stepper input[type="number"]:focus{border:0;box-shadow:inset 0 0 0 2px var(--wine)}
+  #aantal-hint{margin-top:10px}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .deel-blok{background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:18px 20px;margin:22px 0;text-align:left}
+  .deel-blok h3{margin:0 0 6px;font-size:1.15rem}
+  .deel-blok p{margin:0 0 12px}
+  .deel-blok a.knop{display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none}
   label.field-label{display:block; font-weight:600; font-size:0.95rem; margin-bottom:8px;}
   input[type="text"], input[type="tel"], input[type="email"], input[type="number"]{
     width:100%;
@@ -196,8 +208,15 @@
         </div>
       </fieldset>
 
-      <label class="field-label" for="aantal">Aantal</label>
-      <input type="number" id="aantal" name="aantal" min="1" max="10" value="1" required>
+      <fieldset>
+        <legend>Hoeveel taarten?</legend>
+        <div class="stepper">
+          <button type="button" class="stap" data-stap="-1" aria-label="Een taart minder">&minus;</button>
+          <input type="number" id="aantal" name="aantal" min="1" max="10" value="1" inputmode="numeric" aria-label="Aantal taarten" required>
+          <button type="button" class="stap" data-stap="1" aria-label="Een taart meer">+</button>
+        </div>
+        <div class="hint" id="aantal-hint">Handig voor familie, buren of je werk: bestel er gerust meer tegelijk.</div>
+      </fieldset>
 
       <fieldset>
         <legend>Ophalen of bezorgen?</legend>
@@ -248,9 +267,9 @@
       <label class="field-label" for="email">E-mailadres</label>
       <input type="email" id="email" name="email" placeholder="Voor bevestiging" required>
 
-      <label class="field-label" for="code">Persoonlijke code (optioneel)</label>
-      <input type="text" id="code" name="code" placeholder="Van je kaartje, of van wie je tipte" autocomplete="off" autocapitalize="characters">
-      <p class="hint">Bestel je via iemand anders voor het eerst een hele taart? Met diens code krijgen jullie allebei een stuk cadeau.</p>
+      <label class="field-label" for="code">Getipt door iemand? (optioneel)</label>
+      <input type="text" id="code" name="code" maxlength="60" placeholder="Naam van wie je tipte, of je code" autocomplete="off">
+      <p class="hint">Bestel je voor het eerst een hele taart en vul je in wie je tipte? Dan krijgen jullie allebei een taartpunt cadeau.</p>
       <input type="hidden" id="code-via" name="code_via" value="zelf ingevuld of geen">
 
       <div id="totaal" hidden style="background:var(--paper);border-radius:14px;padding:16px 18px;margin:8px 0 16px">
@@ -271,7 +290,11 @@
     <p>Je krijgt binnen een dag een betaalverzoek op je telefoon. Na je betaling is je bestelling definitief.</p>
     <p id="thanks-mail" hidden>Ik heb je ook een bevestiging gemaild. Niets ontvangen? Kijk bij je spam.</p>
     <p><strong>Bewaartip:</strong> leg de taart meteen in de vriezer. Ontdooi hem minimaal 12 uur in de koelkast en eet hem daarna binnen 3 dagen op.</p>
-    <p><strong>Ken je iemand die ook wel een taart in de vriezer wil?</strong> <a id="deel" href="https://wa.me/?text=Ik%20heb%20net%20een%20appeltaart%20voor%20in%20de%20vriezer%20besteld%20bij%20Taartlab.%20Misschien%20iets%20voor%20jou%3F%20https%3A%2F%2Ftaartlab.nl" target="_blank" rel="noopener">Stuur Taartlab door via WhatsApp</a></p>
+    <div class="deel-blok">
+      <h3>Verdien een extra taartpunt</h3>
+      <p>Ken je iemand die ook gek is op appeltaart? Stuur Taartlab door. Bestelt diegene voor het eerst een hele taart en noemt jouw naam, dan krijgen jullie allebei een taartpunt cadeau.</p>
+      <a id="deel" class="knop" href="https://wa.me/?text=Ik%20heb%20appeltaart%20voor%20in%20de%20vriezer%20besteld%20bij%20Taartlab.%20Misschien%20iets%20voor%20jou%3F%20https%3A%2F%2Ftaartlab.nl" target="_blank" rel="noopener">Stuur door via WhatsApp</a>
+    </div>
     <a href="index.html">Terug naar de website</a>
   </div>
 
@@ -361,6 +384,8 @@
       }).then(function(ok){
       if (!ok) return fout();
       document.getElementById('thanks-mail').hidden = !klantmail;
+      var voornaam = (form.naam.value || '').trim().split(/\s+/)[0];
+      if (voornaam) document.getElementById('deel').href = 'https://wa.me/?text=' + encodeURIComponent('Ik heb appeltaart voor in de vriezer besteld bij Taartlab. Misschien iets voor jou? Bestel je voor het eerst een hele taart, vul dan bij "Getipt door" mijn naam in (' + voornaam + '). Dan krijgen we allebei een taartpunt cadeau. https://taartlab.nl');
       document.getElementById('form-view').style.display = 'none';
       document.getElementById('thanks').style.display = 'block';
       window.scrollTo(0,0);
@@ -381,6 +406,23 @@
   }
   form.addEventListener('change', rekenTotaal);
   document.getElementById('aantal').addEventListener('input', rekenTotaal);
+
+  // Plus en min bij het aantal
+  var aantal = document.getElementById('aantal'), stappen = document.querySelectorAll('.stap');
+  function stapKnoppen(){
+    var n = parseInt(aantal.value, 10) || 1;
+    stappen[0].disabled = n <= 1; stappen[1].disabled = n >= 10;
+  }
+  stappen.forEach(function(k){
+    k.addEventListener('click', function(){
+      var n = (parseInt(aantal.value, 10) || 1) + parseInt(k.dataset.stap, 10);
+      aantal.value = Math.min(10, Math.max(1, n));
+      aantal.dispatchEvent(new Event('input', { bubbles: true }));
+      aantal.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+  aantal.addEventListener('input', stapKnoppen);
+  stapKnoppen();
 
   // Code overnemen uit de link. De controle of een code echt is, gebeurt niet op deze site.
   var q = new URLSearchParams(window.location.search);
