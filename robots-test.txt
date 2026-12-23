@@ -1,0 +1,3 @@
+# Testomgeving: niet indexeren. De echte site staat op https://taartlab.nl/
+User-agent: *
+Disallow: /

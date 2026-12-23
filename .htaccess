@@ -1,0 +1,70 @@
+# Taartlab: één vaste versie van het domein, nette foutpagina, beveiliging en caching.
+# De testomgeving (test.taartlab.nl) blijft buiten Google.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # www.taartlab.nl -> https://taartlab.nl (één voorkeursversie)
+  RewriteCond %{HTTP_HOST} ^www\.taartlab\.nl$ [NC]
+  RewriteRule ^(.*)$ https://taartlab.nl/$1 [R=301,L]
+
+  # http -> https voor taartlab.nl
+  RewriteCond %{HTTP_HOST} ^taartlab\.nl$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^(.*)$ https://taartlab.nl/$1 [R=301,L]
+
+  # Testomgeving: eigen robots.txt die alles blokkeert
+  RewriteCond %{HTTP_HOST} ^test\. [NC]
+  RewriteRule ^robots\.txt$ robots-test.txt [L]
+
+  # robots-test.txt is alleen voor de testomgeving
+  RewriteCond %{HTTP_HOST} !^test\. [NC]
+  RewriteRule ^robots-test\.txt$ - [R=404,L]
+
+  # index.html niet dubbel laten bestaan naast /
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host ^test\. TL_TEST
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Testomgeving nooit in zoekmachines
+  Header always set X-Robots-Tag "noindex, nofollow" env=TL_TEST
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/svg+xml .svg
+  AddType image/x-icon .ico
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType application/manifest+json .webmanifest
+  AddType text/plain .txt
+  AddCharset utf-8 .txt .html .xml .webmanifest
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 1 day"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
