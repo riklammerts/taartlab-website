@@ -213,6 +213,18 @@ em{font-style:italic;font-weight:400;color:var(--wine)}
 @media(max-width:860px){.kw-grid{grid-template-columns:1fr}.kw-media .b{margin-bottom:0}}
 
 /* hoe het werkt */
+.proevers{padding:clamp(70px,9vw,120px) 0;border-top:1px solid var(--line)}
+.proevers h2{color:var(--espresso);font-size:clamp(2.2rem,4.6vw,3.8rem);margin:18px 0 0}
+.pv-gem{display:flex;align-items:center;gap:14px}
+.pv-gem b{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--wine);color:var(--cream);font:600 2rem/1 var(--serif)}
+.pv-gem span{color:var(--cocoa);font-size:.95rem;line-height:1.4}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.pv-kaart{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px;display:flex;flex-direction:column;gap:18px}
+.pv-kaart blockquote{margin:0;font:500 1.25rem/1.4 var(--serif);color:var(--espresso)}
+.pv-kaart blockquote::before{content:"\201C";display:block;font-size:3rem;line-height:.6;color:var(--gold-soft);margin-bottom:6px}
+.pv-kaart figcaption{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:var(--cocoa);font-weight:600}
+.pv-kaart figcaption span{background:var(--paper);color:var(--wine);border-radius:999px;padding:4px 12px;font-size:.9rem}
+.pv-noot{margin:26px 0 0;color:var(--cocoa);opacity:.8;font-size:.85rem;max-width:46em}
 .werkt{padding:clamp(80px,10vw,130px) 0;background:var(--paper)}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,60px)}
 .sec-head h2{font-size:clamp(2.2rem,4.6vw,3.8rem);margin-top:16px}
@@ -429,6 +441,17 @@ footer a:hover{color:var(--ivory)}
   </section>
 
   <!-- 05 HOE HET WERKT -->
+  <section class="proevers" id="proevers" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><span class="eyebrow mono">Uit het proefpanel</span><h2>Wat proevers <em>zeggen</em></h2></div>
+        <div class="pv-gem"><b data-pv="gem"></b><span>gemiddeld cijfer<br><span data-pv="aantal"></span> proevers</span></div>
+      </div>
+      <div class="pv-grid" data-pv="lijst"></div>
+      <p class="pv-noot">Uit het Taartlab-proefpanel. Proevers krijgen een gratis taartpunt voor hun cijfer, ongeacht wat ze geven. Het gemiddelde telt alle cijfers mee. Reacties staan hier met toestemming, met alleen een voornaam.</p>
+    </div>
+  </section>
+
   <section class="werkt" id="werkt">
     <div class="wrap">
       <div class="sec-head">
@@ -577,6 +600,26 @@ footer a:hover{color:var(--ivory)}
   function upd(){ var on = !zicht.hero && !zicht.slot; balk.classList.toggle('show', on); balk.setAttribute('aria-hidden', on?'false':'true'); balk.querySelectorAll('a').forEach(function(a){ a.tabIndex = on?0:-1; }); }
   new IntersectionObserver(function(es){ zicht.hero = es[0].isIntersecting; upd(); }).observe(hero);
   new IntersectionObserver(function(es){ zicht.slot = es[0].isIntersecting; upd(); }).observe(slot);
+})();
+</script>
+<script>
+/* Reacties uit het proefpanel: pas zichtbaar vanaf 3 vrijgegeven reacties */
+(function(){
+  var sec=document.getElementById('proevers'); if(!sec||!window.fetch) return;
+  fetch('/proef/reviews.php',{credentials:'omit'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.reacties||d.reacties.length<3) return;
+    var lijst=sec.querySelector('[data-pv="lijst"]');
+    d.reacties.slice(0,6).forEach(function(x){
+      var f=document.createElement('figure'); f.className='pv-kaart';
+      var q=document.createElement('blockquote'); q.textContent=x.tekst;
+      var c=document.createElement('figcaption'); var n=document.createElement('b'); n.textContent=x.naam;
+      var sc=document.createElement('span'); sc.textContent=x.cijfer+' / 10';
+      c.append(n,sc); f.append(q,c); lijst.appendChild(f);
+    });
+    sec.querySelector('[data-pv="gem"]').textContent=String(d.gemiddeld).replace('.',',');
+    sec.querySelector('[data-pv="aantal"]').textContent=d.aantal;
+    sec.hidden=false;
+  }).catch(function(){});
 })();
 </script>
 </body>
