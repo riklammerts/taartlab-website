@@ -8,6 +8,7 @@ Disallow: /kaart/
 Disallow: /app/
 Disallow: /bevestig.php
 Disallow: /proef/antwoord.php
+Disallow: /review/
 
 # Zoekmachines en AI-zoekdiensten (expliciet toegestaan)
 User-agent: Googlebot
@@ -25,6 +26,7 @@ Disallow: /kaart/
 Disallow: /app/
 Disallow: /bevestig.php
 Disallow: /proef/antwoord.php
+Disallow: /review/
 
 # Bots die content verzamelen om AI-modellen te trainen. Nu toegestaan.
 # Wil je dat niet? Zet dan onder elke regel hieronder "Disallow: /" in plaats van "Allow: /".
@@ -39,5 +41,6 @@ Disallow: /kaart/
 Disallow: /app/
 Disallow: /bevestig.php
 Disallow: /proef/antwoord.php
+Disallow: /review/
 
 Sitemap: https://taartlab.nl/sitemap.xml
