@@ -76,7 +76,7 @@ $rij = function ($a, $b, $vet = false) {
 };
 $al = 'margin:0 0 14px;font-size:15px;line-height:1.6;color:#2B1B14';
 $kopje = 'margin:26px 0 8px;font-family:Georgia,serif;font-size:19px;line-height:1.3;color:#7A2333';
-$html = '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Je bestelling bij Taartlab</title></head>'
+$html = '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Je bestelling bij Taartlab</title><style>a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important}</style></head>'
   . '<body style="margin:0;padding:0;background:#FBF2E2"><div style="display:none;max-height:0;overflow:hidden">' . $h("{$n} x {$p[0]}, {$datum}.") . '</div>'
   . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF2E2"><tr><td align="center" style="padding:24px 12px">'
   . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFFFF;font-family:Arial,Helvetica,sans-serif">'
@@ -93,7 +93,7 @@ $html = '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="
   . "<p style=\"{$al}\">Je taart is bevroren. Leg hem thuis meteen in de vriezer, of ontdooi hem minimaal 12 uur in de koelkast, met de doos open. Daarna blijft hij gekoeld nog 3 dagen goed. Vries hem niet opnieuw in.</p>"
   . "<p style=\"{$al}\"><strong>Haast?</strong> Zet hem bevroren ongeveer 15 minuten in de oven op 180 graden en laat hem daarna 30 minuten rusten.</p>"
   . "<p style=\"{$al}\"><strong>Allergenen:</strong> bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten. <a href=\"https://taartlab.nl/bestellen.html\" style=\"color:#7A2333\">Bekijk alle ingrediënten</a></p>"
-  . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:22px"><tr><td style="border:1.5px solid #D9A544;border-radius:10px;padding:18px 20px;font-size:15px;line-height:1.6;color:#2B1B14">'
+  . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 30px"><tr><td style="border:1.5px solid #D9A544;border-radius:10px;padding:18px 20px;font-size:15px;line-height:1.6;color:#2B1B14">'
   . '<span style="display:inline-block;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#7A2333;background:#F6EAD4;border-radius:99px;padding:4px 10px;margin-bottom:8px">Nog tot ' . $h($deadline) . ', 23:59</span><br>'
   . '<strong style="font-family:Georgia,serif;font-size:19px">Verdien er <em style="color:#7A2333">meteen</em> een taartpunt bij</strong><br>Stuur Taartlab door naar iemand die ook gek is op appeltaart. Bestelt diegene vóór de deadline voor het eerst een hele taart en noemt jouw naam? Dan krijgen jullie allebei een gratis punt, al bij <strong style="color:#7A2333">deze levering</strong>.<br>'
   . '<span style="display:inline-block;margin-top:10px;font-size:14px"><strong style="color:#7A2333">+1</strong> voor jou &nbsp;&amp;&nbsp; <strong style="color:#7A2333">+1</strong> voor hen</span><br>'
