@@ -54,6 +54,14 @@
     display:block; width:100%;
   }
   .hint{font-size:0.84rem; opacity:0.6; margin-top:-8px; margin-bottom:12px;}
+  .req{color:var(--wine);font-weight:700;margin-left:2px}
+  .verplicht{font-size:0.84rem;opacity:0.7;margin:0 0 18px}
+  .foutmelding{display:block;color:#B3261E;font-size:0.88rem;font-weight:600;margin:-12px 0 16px}
+  fieldset .foutmelding{margin:10px 0 0}
+  .heeft-fout input[type="text"],.heeft-fout input[type="tel"],.heeft-fout input[type="email"],input.heeft-fout{border-color:#B3261E!important}
+  fieldset.heeft-fout .option{border-color:#E8B4AE}
+  .mailtip{display:block;font-size:0.88rem;margin:-12px 0 16px}
+  .mailtip button{all:unset;cursor:pointer;color:var(--wine);font-weight:700;text-decoration:underline}
   .stepper{display:flex;align-items:stretch;gap:0;max-width:260px;border:1.5px solid var(--gold);border-radius:14px;overflow:hidden;background:#fff}
   .stepper .stap{flex:0 0 72px;align-self:stretch;min-height:64px;font-size:1.8rem;line-height:1;font-weight:600;border:0;background:var(--paper);color:var(--wine,#7A2333);cursor:pointer;padding:0;margin:0;width:auto;border-radius:0}
   .stepper .stap:active{filter:brightness(.92)}
@@ -61,6 +69,8 @@
   .stepper input[type="number"]{flex:1;min-width:0;width:auto;border:0;border-radius:0;box-shadow:none;text-align:center;font-size:1.7rem;font-weight:700;padding:14px 0;margin:0;background:#fff;-moz-appearance:textfield;appearance:textfield}
   .stepper input[type="number"]:focus{border:0;box-shadow:inset 0 0 0 2px var(--wine)}
   #aantal-hint{margin-top:10px}
+  #slot-eerst{margin-top:0}
+  .options[hidden]{display:none!important}
   .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   #thanks .hl{color:var(--wine);font-weight:600}
   #thanks em.hl{font-style:italic;font-weight:inherit}
@@ -188,14 +198,15 @@
     </div>
 
     <p id="via-cadeau" hidden style="background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:28px;"><strong>Je komt via een bekende.</strong> Bestel je voor het eerst een hele taart? Dan krijg je er een stuk bij cadeau, en diegene ook.</p>
-    <form id="order-form" action="https://formspree.io/f/xppznqyk" method="POST">
+    <form id="order-form" action="https://formspree.io/f/xppznqyk" method="POST" novalidate>
+      <p class="verplicht">Velden met een <span class="req" aria-hidden="true">*</span> zijn verplicht.</p>
       <input type="hidden" name="_subject" value="Nieuwe Taartlab bestelling">
       <input type="hidden" name="leverdatum" data-levering="iso" value="">
       <input type="hidden" name="totaal" id="totaal-veld" value="">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 
       <fieldset>
-        <legend>Wat wil je bestellen?</legend>
+        <legend>Wat wil je bestellen? <span class="req" aria-hidden="true">*</span></legend>
         <div class="options" id="product-options">
           <label class="option">
             <input type="radio" name="product" value="Halve taart (5 stuks) — €19,50" required>
@@ -221,7 +232,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>Ophalen of bezorgen?</legend>
+        <legend>Ophalen of bezorgen? <span class="req" aria-hidden="true">*</span></legend>
         <div class="hint">Ik bezorg 's ochtends tot 5 km van Eindhoven-centrum, en 's middags en 's avonds in Oosterhout en Breda. Woon je ergens anders? Kies dan Afhalen.</div>
         <div class="options" id="delivery-options">
           <label class="option">
@@ -247,27 +258,28 @@
       </fieldset>
 
       <div id="bezorgadres-wrap">
-        <label class="field-label" for="bezorgadres">Bezorgadres</label>
-        <input type="text" id="bezorgadres" name="bezorgadres" placeholder="Straat, huisnummer, postcode, plaats">
+        <label class="field-label" for="bezorgadres">Bezorgadres <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="bezorgadres" name="bezorgadres" placeholder="Straat, huisnummer, postcode, plaats" autocomplete="street-address" maxlength="120">
       </div>
 
       <fieldset>
-        <legend>Welk tijdslot heeft je voorkeur op <span data-levering="datum">zaterdag</span>?</legend>
-        <div class="options">
+        <legend>Welk tijdslot heeft je voorkeur op <span data-levering="datum">zaterdag</span>? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="hint" id="slot-eerst">Kies eerst hierboven of je de taart ophaalt of laat bezorgen.</div>
+        <div class="options" id="slot-opties" hidden>
           <label class="option"><input type="radio" name="moment" value="Ochtend (10:00–12:00)" required><span class="opt-label">Ochtend (10:00–12:00)</span></label>
           <label class="option"><input type="radio" name="moment" value="Middag (13:00–15:00)" required><span class="opt-label">Middag (13:00–15:00)</span></label>
           <label class="option"><input type="radio" name="moment" value="Avond (17:00–19:00)" required><span class="opt-label">Avond (17:00–19:00)</span></label>
         </div>
       </fieldset>
 
-      <label class="field-label" for="naam">Naam</label>
-      <input type="text" id="naam" name="naam" required>
+      <label class="field-label" for="naam">Naam <span class="req" aria-hidden="true">*</span></label>
+      <input type="text" id="naam" name="naam" autocomplete="name" maxlength="60" required>
 
-      <label class="field-label" for="telefoon">Telefoonnummer</label>
-      <input type="tel" id="telefoon" name="telefoon" placeholder="Voor het betaalverzoek" required>
+      <label class="field-label" for="telefoon">Telefoonnummer, voor het betaalverzoek <span class="req" aria-hidden="true">*</span></label>
+      <input type="tel" id="telefoon" name="telefoon" placeholder="Bijvoorbeeld 06 12345678" autocomplete="tel" maxlength="25" required>
 
-      <label class="field-label" for="email">E-mailadres</label>
-      <input type="email" id="email" name="email" placeholder="Voor bevestiging" required>
+      <label class="field-label" for="email">E-mailadres, voor de bevestiging <span class="req" aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" placeholder="naam@voorbeeld.nl" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" required>
 
       <label class="field-label" for="code">Getipt door iemand? (optioneel)</label>
       <input type="text" id="code" name="code" maxlength="60" placeholder="Naam van wie je tipte, of je code" autocomplete="off">
@@ -321,6 +333,8 @@
         var isBezorgen = input.value.indexOf('Bezorgen') === 0;
         addrWrap.style.display = isBezorgen ? 'block' : 'none';
         addrInput.required = isBezorgen;
+        document.getElementById('slot-opties').hidden = false;
+        document.getElementById('slot-eerst').hidden = true;
 
         // Afhalen kan tot 17:00. Bezorgroute op zaterdag: Eindhoven 's ochtends, Oosterhout en Breda 's middags of 's avonds
         document.querySelectorAll('input[name="moment"]').forEach(function(m){
@@ -353,7 +367,7 @@
       nieuw.nextElementSibling.textContent = sl.ook.tekst;
       opties.closest('fieldset').querySelector('legend').textContent = 'Wanneer wil je je taart?';
       document.querySelectorAll('input[name="moment"]').forEach(function(m){
-        if (!m.dataset.dag) m.nextElementSibling.textContent = 'Dinsdag 22 december, ' + m.value.charAt(0).toLowerCase() + m.value.slice(1);
+        var dg = (document.querySelector('[data-levering="datum"]') || {}).textContent || ''; if (!m.dataset.dag) m.nextElementSibling.textContent = (dg ? dg.charAt(0).toUpperCase() + dg.slice(1) + ', ' : '') + m.value.charAt(0).toLowerCase() + m.value.slice(1);
       });
       nieuw.closest('.option').addEventListener('click', function(){
         document.querySelectorAll('input[name="moment"]').forEach(function(x){ x.closest('.option').classList.toggle('selected', x === nieuw); });
@@ -364,8 +378,76 @@
   var form = document.getElementById('order-form');
   var submitBtn = form.querySelector('button[type="submit"]');
 
+  // Eigen controle met duidelijke meldingen, zodat niemand vastloopt op een verborgen browsermelding
+  function veldVan(el){ return el.closest('fieldset') || el; }
+  function zetFout(el, tekst){
+    var plek = veldVan(el);
+    plek.classList.add('heeft-fout');
+    var m = document.createElement('span'); m.className = 'foutmelding'; m.setAttribute('role', 'alert'); m.textContent = tekst;
+    if (plek.tagName === 'FIELDSET') plek.appendChild(m); else plek.insertAdjacentElement('afterend', m);
+  }
+  function wisFouten(){
+    form.querySelectorAll('.foutmelding').forEach(function(m){ m.remove(); });
+    form.querySelectorAll('.heeft-fout').forEach(function(x){ x.classList.remove('heeft-fout'); });
+  }
+  function wisFout(el){
+    var plek = veldVan(el);
+    plek.classList.remove('heeft-fout');
+    var m = plek.tagName === 'FIELDSET' ? plek.querySelector('.foutmelding') : plek.nextElementSibling;
+    if (m && m.classList.contains('foutmelding')) m.remove();
+  }
+  form.addEventListener('input', function(e){ if (e.target.name) wisFout(e.target); });
+  form.addEventListener('change', function(e){ if (e.target.name) wisFout(e.target); });
+
+  function controleer(){
+    wisFouten();
+    var eerste = null, fout = function(el, t){ zetFout(el, t); if (!eerste) eerste = el; };
+    var gekozen = function(n){ return form.querySelector('input[name="' + n + '"]:checked'); };
+    if (!gekozen('product')) fout(form.querySelector('input[name="product"]'), 'Kies een halve of een hele taart.');
+    var n = parseInt(form.aantal.value, 10);
+    if (!(n >= 1 && n <= 10)) fout(form.aantal, 'Kies een aantal van 1 tot 10 taarten. Meer nodig? Mail naar info@taartlab.nl.');
+    var lev = gekozen('delivery');
+    if (!lev) fout(form.querySelector('input[name="delivery"]'), 'Kies of je de taart ophaalt of laat bezorgen.');
+    if (lev && lev.value.indexOf('Bezorgen') === 0) {
+      var adres = form.bezorgadres.value.trim();
+      if (adres.length < 8 || !/\d/.test(adres) || !/[a-z]/i.test(adres)) fout(form.bezorgadres, 'Vul je straat, huisnummer en plaats in.');
+    }
+    if (!gekozen('moment')) fout(form.querySelector('input[name="moment"]'), lev ? 'Kies een tijdslot.' : 'Kies eerst ophalen of bezorgen, daarna een tijdslot.');
+    if (form.naam.value.trim().length < 2) fout(form.naam, 'Vul je naam in.');
+    var cijfers = form.telefoon.value.replace(/\D/g, '');
+    if (cijfers.length < 10 || cijfers.length > 15 || /[^\d\s()+\-]/.test(form.telefoon.value)) fout(form.telefoon, 'Vul een telefoonnummer in waarop je een betaalverzoek kunt krijgen, bijvoorbeeld 06 12345678.');
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.email.value.trim())) fout(form.email, 'Vul een geldig e-mailadres in, bijvoorbeeld naam@gmail.com.');
+    if (eerste) {
+      veldVan(eerste).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function(){ try { eerste.focus({ preventScroll: true }); } catch (x) { eerste.focus(); } }, 350);
+      return false;
+    }
+    return true;
+  }
+
+  // Tikfout in het e-mailadres? Stel de juiste voor
+  (function(){
+    var goed = ['gmail.com', 'hotmail.com', 'hotmail.nl', 'outlook.com', 'outlook.nl', 'live.nl', 'live.com', 'icloud.com', 'yahoo.com', 'ziggo.nl', 'kpnmail.nl', 'kpnplanet.nl', 'planet.nl', 'home.nl', 'xs4all.nl', 'me.com'];
+    var fout = { 'gmail.con': 'gmail.com', 'gmail.nl': 'gmail.com', 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmal.com': 'gmail.com', 'gnail.com': 'gmail.com',
+                 'hotmail.con': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.ml': 'hotmail.nl', 'hotmail.n': 'hotmail.nl',
+                 'outlook.con': 'outlook.com', 'outlok.com': 'outlook.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com', 'icoud.com': 'icloud.com', 'live.n': 'live.nl', 'ziggo.n': 'ziggo.nl', 'yahoo.con': 'yahoo.com' };
+    var veld = form.email, tip = document.createElement('span');
+    tip.className = 'mailtip'; tip.hidden = true; veld.insertAdjacentElement('afterend', tip);
+    function check(){
+      var v = veld.value.trim(), d = v.split('@')[1], beter = d && fout[d.toLowerCase()];
+      if (!beter || goed.indexOf(d.toLowerCase()) > -1) { tip.hidden = true; return; }
+      var nieuw = v.split('@')[0] + '@' + beter;
+      tip.innerHTML = ''; tip.append('Bedoel je ');
+      var k = document.createElement('button'); k.type = 'button'; k.textContent = nieuw;
+      k.addEventListener('click', function(){ veld.value = nieuw; tip.hidden = true; wisFout(veld); });
+      tip.append(k, '?'); tip.hidden = false;
+    }
+    veld.addEventListener('blur', check); veld.addEventListener('input', function(){ if (!tip.hidden) check(); });
+  })();
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if (!controleer()) return;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Bezig met versturen…';
 
