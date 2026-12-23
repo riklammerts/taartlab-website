@@ -1,0 +1,43 @@
+# Taartlab — alle zoekmachines en AI-zoekdiensten zijn welkom op de openbare pagina's.
+# Het beheer, de stempelkaart en de serverscripts zijn niet bedoeld voor zoekmachines.
+
+User-agent: *
+Allow: /
+Disallow: /beheer/
+Disallow: /kaart/
+Disallow: /app/
+Disallow: /bevestig.php
+Disallow: /proef/antwoord.php
+
+# Zoekmachines en AI-zoekdiensten (expliciet toegestaan)
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /beheer/
+Disallow: /kaart/
+Disallow: /app/
+Disallow: /bevestig.php
+Disallow: /proef/antwoord.php
+
+# Bots die content verzamelen om AI-modellen te trainen. Nu toegestaan.
+# Wil je dat niet? Zet dan onder elke regel hieronder "Disallow: /" in plaats van "Allow: /".
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /beheer/
+Disallow: /kaart/
+Disallow: /app/
+Disallow: /bevestig.php
+Disallow: /proef/antwoord.php
+
+Sitemap: https://taartlab.nl/sitemap.xml
