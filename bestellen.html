@@ -74,6 +74,13 @@
   .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   #thanks .hl{color:var(--wine);font-weight:600}
   #thanks em.hl{font-style:italic;font-weight:inherit}
+  .bonus{position:relative;overflow:hidden}
+  .bonus::after{content:"";position:absolute;right:-38px;top:-38px;width:120px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,165,68,.22),transparent);pointer-events:none}
+  .bonus-tijd{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);background:#F6EAD4;border-radius:999px;padding:5px 11px;margin-bottom:10px}
+  .bonus-som{display:flex;align-items:center;gap:10px;margin:2px 0 16px;flex-wrap:wrap}
+  .bonus-som span{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:.92rem}
+  .bonus-som b{color:var(--wine);font-size:1.15rem;margin-right:2px}
+  .bonus-som .plus{background:none;padding:0;font-weight:700;color:var(--gold)}
   .knop-nieuws{display:inline-block;width:auto;background:var(--wine);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;border:0;font-size:1rem;cursor:pointer;margin:0}
   .knop-nieuws:disabled{opacity:.6}
   .nieuws-klaar[hidden]{display:none}
@@ -314,9 +321,11 @@
       <button type="button" class="knop-nieuws" id="nieuws-ja">Ja, mail mij bij de volgende levering</button>
       <p class="nieuws-klaar" id="nieuws-klaar" hidden>Top, je staat op de lijst. Je hoort het als er weer taart is.</p>
     </div>
-    <div class="deel-blok">
-      <h3>Verdien een <em class="hl">extra taartpunt</em></h3>
-      <p>Ken je iemand die ook gek is op appeltaart? Stuur Taartlab door. Bestelt diegene voor het eerst een hele taart en noemt jouw naam, dan krijgen jullie <span class="hl">allebei een taartpunt cadeau</span>.</p>
+    <div class="deel-blok bonus">
+      <div class="bonus-tijd">Nog tot <span data-levering="deadline">de besteldeadline</span></div>
+      <h3>Verdien er <em class="hl">meteen</em> een taartpunt bij</h3>
+      <p>Stuur Taartlab door naar iemand die ook gek is op appeltaart. Bestelt diegene vóór de deadline voor het eerst een hele taart en noemt jouw naam? Dan krijgen jullie allebei een gratis punt, al bij <span class="hl">deze levering</span>.</p>
+      <div class="bonus-som" aria-hidden="true"><span><b>+1</b> voor jou</span><span class="plus">&amp;</span><span><b>+1</b> voor hen</span></div>
       <a id="deel" class="knop" href="https://wa.me/?text=Ik%20heb%20appeltaart%20voor%20in%20de%20vriezer%20besteld%20bij%20Taartlab.%20Misschien%20iets%20voor%20jou%3F%20https%3A%2F%2Ftaartlab.nl" target="_blank" rel="noopener">Stuur door via WhatsApp</a>
     </div>
     <a href="index.html">Terug naar de website</a>
@@ -496,7 +505,8 @@
       document.getElementById('thanks-mail').hidden = !klantmail;
       nieuwsKnop(form.email.value.trim(), (form.naam.value || '').trim().split(/\s+/)[0]);
       var voornaam = (form.naam.value || '').trim().split(/\s+/)[0];
-      if (voornaam) document.getElementById('deel').href = 'https://wa.me/?text=' + encodeURIComponent('Ik heb appeltaart voor in de vriezer besteld bij Taartlab. Misschien iets voor jou? Bestel je voor het eerst een hele taart, vul dan bij "Getipt door" mijn naam in (' + voornaam + '). Dan krijgen we allebei een taartpunt cadeau. https://taartlab.nl');
+      var dl = ((document.querySelector('#thanks [data-levering="deadline"]') || {}).textContent || '').split(',')[0];
+      if (voornaam) document.getElementById('deel').href = 'https://wa.me/?text=' + encodeURIComponent('Ik heb appeltaart voor in de vriezer besteld bij Taartlab. Misschien iets voor jou? Bestel je ' + (dl ? 'vóór ' + dl + ' ' : '') + 'voor het eerst een hele taart en vul je bij "Getipt door" mijn naam in (' + voornaam + ')? Dan krijgen we allebei een gratis taartpunt. https://taartlab.nl');
       document.getElementById('form-view').style.display = 'none';
       document.getElementById('thanks').style.display = 'block';
       window.scrollTo(0,0);
