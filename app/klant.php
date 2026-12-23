@@ -48,7 +48,7 @@ function tl_mail_html(string $title, array $paras, string $button, string $link,
     $h = fn($x) => htmlspecialchars($x, ENT_QUOTES, 'UTF-8');
     $p = '';
     foreach ($paras as $x) $p .= '<p style="margin:0 0 14px">' . $x . '</p>';
-    return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#FBF2E2">'
+    return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><style>a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important}</style></head><body style="margin:0;background:#FBF2E2">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF2E2"><tr><td align="center" style="padding:24px 12px">'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#2B1B14">'
         . '<tr><td style="padding:18px 28px;background:#2B1B14;font-family:Georgia,serif;font-size:22px;font-weight:bold;color:#FBF2E2"><span style="color:#EBCB8C">&bull;</span> Taartlab</td></tr>'
