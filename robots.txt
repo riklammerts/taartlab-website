@@ -1,4 +1,4 @@
-# Taartlab — alle zoekmachines en AI-zoekdiensten zijn welkom op de openbare pagina's.
+# Taartlab: alle zoekmachines en AI-zoekdiensten zijn welkom op de openbare pagina's.
 # Het beheer, de stempelkaart en de serverscripts zijn niet bedoeld voor zoekmachines.
 
 User-agent: *

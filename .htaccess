@@ -1,6 +1,7 @@
 # Taartlab: één vaste versie van het domein, nette foutpagina, beveiliging en caching.
 # De testomgeving (test.taartlab.nl) blijft buiten Google.
 
+AddDefaultCharset UTF-8
 ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>
