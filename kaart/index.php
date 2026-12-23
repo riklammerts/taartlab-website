@@ -96,7 +96,9 @@ foreach ($rewards as $r) {
         . ($r['expires_at'] && !$r['ordered_at'] ? ' · geldig tot ' . e(tl_date_nl($r['expires_at'])) : '') . '</span></div>';
 }
 $or = '';
+$paidAny = false;
 foreach ($orders as $o) {
+    if ($o['status'] === 'betaald') $paidAny = true;
     $or .= '<tr><td>' . e($o['quantity'] . '× ' . strtolower(TL_PRODUCTS[$o['product']] ?? $o['product'])) . '<br><span class="muted">' . e(tl_date_nl($o['delivery_date'] ?: $o['created_at'])) . '</span></td>'
         . '<td>' . ($o['status'] === 'betaald' ? '<span class="tag ok">Betaald</span>' : '<span class="tag wait">Wacht op betaling</span>') . '</td></tr>';
 }
@@ -108,6 +110,8 @@ page('<h1>Hoi <span class="name">' . e($first) . '</span></h1>'
     . ($rw ? '<h2>Klaar voor jou</h2>' . $rw : '')
     . '<h2>Je bestellingen</h2>' . ($or ? '<div class="box"><table>' . $or . '</table></div>' : '<p class="muted">Nog geen bestellingen.</p>')
     . '<a class="btn" href="/bestellen.html">Bestel een taart</a>'
+    . ($paidAny ? '<h2>Lekker geweest?</h2><div class="box"><p style="margin:0 0 12px">Laat het anderen weten met een review op Google. Dat helpt Taartlab enorm om gevonden te worden.</p>'
+        . '<a class="btn" href="/review/" target="_blank" rel="noopener" style="margin:0">Schrijf een Google-review</a></div>' : '')
     . '<h2>Zet je kaart op je beginscherm</h2>'
     . '<div class="box howto" data-os="ios"><b>iPhone</b><ol>'
     . '<li>Open deze pagina in <strong class="hl">Safari</strong>. Zit je in je mailapp, tik dan eerst op het kompas of op <i>Open in Safari</i>.</li>'
