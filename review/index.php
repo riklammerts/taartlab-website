@@ -15,7 +15,7 @@ if (TL_PLACE_ID !== '') {
     exit;
 }
 if (TL_KGMID !== '') {
-    header('Location: https://www.google.com/search?kgmid=' . rawurlencode(TL_KGMID) . '&q=Taartlab', true, 302);
+    header('Location: https://www.google.com/search?kgmid=' . TL_KGMID . '&q=Taartlab', true, 302);
     exit;
 }
 header('Content-Type: text/html; charset=utf-8');
