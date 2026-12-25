@@ -4,11 +4,18 @@
 // Dan opent deze link direct het venster om een review te schrijven.
 // Zolang hij leeg is, toont deze pagina een korte uitleg, zodat niemand bij een andere zaak terechtkomt.
 const TL_PLACE_ID = '';
+// Vaste ID van het Taartlab-profiel in Google (kgmid). Opent het profiel met de knop "Review toevoegen",
+// zonder dat Google de naam kan verbeteren naar een andere zaak.
+const TL_KGMID = '/g/11_1cr88dq';
 
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
 if (TL_PLACE_ID !== '') {
     header('Location: https://search.google.com/local/writereview?placeid=' . rawurlencode(TL_PLACE_ID), true, 302);
+    exit;
+}
+if (TL_KGMID !== '') {
+    header('Location: https://www.google.com/search?kgmid=' . rawurlencode(TL_KGMID) . '&q=Taartlab', true, 302);
     exit;
 }
 header('Content-Type: text/html; charset=utf-8');
