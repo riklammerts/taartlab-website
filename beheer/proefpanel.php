@@ -12,6 +12,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int) ($_POST['id'] ?? 0);
     $q = $db->prepare("SELECT * FROM panel_reviews WHERE id = ?"); $q->execute([$id]); $rv = $q->fetch();
     if (!$rv) admin_back('Reactie niet gevonden.', '/beheer/proefpanel.php');
+    if (($_POST['do'] ?? '') === 'verwijderen') {
+        $db->prepare('DELETE FROM panel_reviews WHERE id = ?')->execute([$id]);
+        tl_audit($admin, 'reactie_verwijderd', 'panel_reviews', $id, 'cijfer ' . (int) $rv['score'] . ($rv['name'] ? ', ' . mb_substr((string) $rv['name'], 0, 40) : ''));
+        admin_back('De reactie is verwijderd en telt niet meer mee in het gemiddelde.'
+            . ($rv['customer_id'] ? ' Had deze reactie een gratis taartpunt opgeleverd? Trek die dan in op de klantpagina.' : ''), '/beheer/proefpanel.php');
+    }
     if (($_POST['do'] ?? '') === 'tonen') {
         if ($rv['public_ok'] !== 'ja') admin_back('Deze proever heeft geen toestemming gegeven om de reactie te plaatsen.', '/beheer/proefpanel.php');
         $naam = trim((string) ($_POST['naam'] ?? '')); $tekst = trim((string) ($_POST['tekst'] ?? ''));
@@ -54,7 +60,10 @@ foreach ($rows as $r) {
         . ($r['code'] ? ' <small>' . e($r['code']) . '</small>' : '') . ($r['customer_id'] ? '' : ' <span class="tag t-aangemaakt">niet gekoppeld</span>')
         . ($r['taste'] ? '<br>' . nl2br(e($r['taste'])) : '')
         . '<br><small>' . e(tl_local($r['created_at'])) . ($r['public_ok'] === 'ja' ? ' · mag geplaatst worden' : ' · geen toestemming om te plaatsen') . '</small>'
-        . site_form($r) . '</td></tr>';
+        . site_form($r)
+        . '<form method="post" style="margin-top:8px" onsubmit="return confirm(\'Deze reactie definitief verwijderen? Hij telt dan niet meer mee in het gemiddelde.\')">' . csrf_field()
+        . '<input type="hidden" name="do" value="verwijderen"><input type="hidden" name="id" value="' . (int) $r['id'] . '"><button class="alt" style="font-size:.85rem;padding:6px 12px">Verwijderen</button></form>'
+        . '</td></tr>';
 }
 
 admin_page('Proefpanel', '<div class="card"><div class="row"><div><small>Gemiddeld cijfer</small><div style="font:700 34px Georgia,serif;color:var(--wine)">'
