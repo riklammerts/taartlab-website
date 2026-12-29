@@ -9,7 +9,7 @@
 const TL_PLACE_ID = '';
 // Of: de korte reviewlink uit het Bedrijfsprofiel ("Reviews vragen", begint met https://g.page/r/).
 // Die opent ook direct het reviewvenster en gaat voor op de andere twee.
-const TL_REVIEW_URL = '';
+const TL_REVIEW_URL = 'https://g.page/r/Cci9ldIyjbQtECE/review';
 // Vaste ID van het Taartlab-profiel in Google (kgmid). Opent het profiel met de knop "Review toevoegen".
 const TL_KGMID = '/g/11_1cr88dq';
 
