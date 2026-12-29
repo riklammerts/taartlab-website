@@ -62,7 +62,8 @@ header('Content-Type: text/html; charset=utf-8');
   <div class="los">
     <h2>Liever eerst iets persoonlijk kwijt?</h2>
     <p>Een vraag, een tip of een foto van je laatste punt. Ik lees alles zelf.</p>
-    <a class="tweede" href="mailto:info@taartlab.nl?subject=Mijn%20Taartlab-ervaring">Mail Rik</a>
+    <a class="tweede" href="https://wa.me/31641730319?text=<?= rawurlencode('Hoi Rik, over de appeltaart: ') ?>" rel="noopener">App Rik</a>
+    <p class="klein" style="margin-top:12px">Of mail naar <a href="mailto:info@taartlab.nl?subject=Mijn%20Taartlab-ervaring" style="color:inherit">info@taartlab.nl</a></p>
   </div>
 </main>
 </body>
