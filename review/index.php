@@ -7,10 +7,16 @@
 // Zodra Google het profiel in Maps heeft, vul je hieronder de Place ID in (begint met ChIJ).
 // Dan opent de knop direct het venster om een review te schrijven.
 const TL_PLACE_ID = '';
+// Of: de korte reviewlink uit het Bedrijfsprofiel ("Reviews vragen", begint met https://g.page/r/).
+// Die opent ook direct het reviewvenster en gaat voor op de andere twee.
+const TL_REVIEW_URL = '';
 // Vaste ID van het Taartlab-profiel in Google (kgmid). Opent het profiel met de knop "Review toevoegen".
 const TL_KGMID = '/g/11_1cr88dq';
 
-if (TL_PLACE_ID !== '') {
+if (TL_REVIEW_URL !== '') {
+    $google = TL_REVIEW_URL;
+    $uitleg = 'Je komt direct in het venster om een review te schrijven.';
+} elseif (TL_PLACE_ID !== '') {
     $google = 'https://search.google.com/local/writereview?placeid=' . rawurlencode(TL_PLACE_ID);
     $uitleg = 'Je komt direct in het venster om een review te schrijven.';
 } else {
@@ -54,7 +60,7 @@ header('Content-Type: text/html; charset=utf-8');
 <main>
   <a class="logo" href="/">Taartlab</a>
   <h1>Wat vond je <em>ervan</em>?</h1>
-  <p>Je review helpt andere mensen kiezen, en mij om gevonden te worden. Eerlijk mag, ook als iets beter kan.</p>
+  <p>Je review helpt andere mensen kiezen, en mij om gevonden te worden.</p>
 
   <a class="knop" href="<?= htmlspecialchars($google, ENT_QUOTES) ?>" rel="noopener">Schrijf een review op Google</a>
   <p class="klein"><?= $uitleg ?></p>
