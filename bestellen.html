@@ -184,10 +184,32 @@ body>header :focus-visible,.opening :focus-visible{outline-color:#FBF2E2}
 .taart .prijs{font-size:1.9rem}
 .totaal output{font-size:1.9rem;color:var(--wijn)}.leeg .totaal output{font-size:.94rem;color:var(--zacht)}
 body>footer{border:0;background:var(--inkt);color:#CDB9A2;padding:36px 0 calc(40px + env(safe-area-inset-bottom))}body>footer :focus-visible{outline-color:#FBF2E2}
-#bedankt{max-width:none}#bedankt>:not(.opening){max-width:640px}#bedankt h1{max-width:9em}#bedankt .stuk img{left:30%;top:20%}
+#bedankt{max-width:none}#bedankt>:not(.pui){max-width:640px}
 #bedankt li::before{font:540 2rem/.95 Affiche,Fraunces,serif;color:var(--wijn);font-variant-numeric:lining-nums}#bedankt li{grid-template-columns:2.4em 1fr}
 @media (min-width:600px){.taart .prijs{font-size:2.5rem}}
 @media (min-width:960px){.opening h1{margin-top:0}.opening{min-height:330px}.opening .stuk{display:block}.overzicht{margin-top:36px}}
+/* Bedankt: dezelfde winkelpui als het menu, nu om iemand uit te zwaaien */
+@font-face{font-family:Cursief;src:url(assets/fonts/fraunces-poster-cursief.woff2) format("woff2");font-weight:540;font-display:swap}
+.zonwering{position:absolute;z-index:1;inset:0 0 auto;container-type:inline-size;filter:drop-shadow(0 9px 9px rgba(43,8,14,.3));pointer-events:none}
+.zonwering::after{content:"";display:block;--w:calc(100cqw/9);height:calc(var(--w)*1.05);border-top:1px solid rgba(251,242,226,.35);background:linear-gradient(rgba(78,16,29,.26),transparent 55%),repeating-linear-gradient(90deg,var(--wijn) 0 var(--w),#FFFBF4 var(--w) calc(var(--w)*2));
+  --m:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--w)/2 + 1.5px) no-repeat,radial-gradient(circle at 50% 0,#000 calc(var(--w)/2 - .5px),transparent calc(var(--w)/2)) 0 100%/var(--w) calc(var(--w)/2) repeat-x;-webkit-mask:var(--m);mask:var(--m)}
+@media(min-width:600px){.zonwering::after{--w:calc(100cqw/15)}}@media(min-width:1100px){.zonwering::after{--w:calc(100cqw/25)}}
+.klaar>header{background:var(--wijn)}
+.pui{position:relative;isolation:isolate;color:var(--wijn);padding:calc(100vw/9 + 34px) 0 38px}
+.pui::before{content:"";position:absolute;z-index:-2;inset:0 auto 0 50%;width:100vw;translate:-50% 0;background:radial-gradient(ellipse 60% 90% at 88% 100%,#F8E4DC 0,#EBC9C4 72%)}
+.pui .zonwering{inset:0 auto auto 50%;width:100vw;translate:-50% 0}
+.pui h1{margin:0;color:inherit}#bedankt .pui h1{max-width:none}
+.pui h1 .kom,.pui h1 .tot{display:block}
+.pui h1 .kom{font:540 clamp(1.7rem,1.4rem + 1.2vw,2.4rem)/1.1 Cursief,Fraunces,serif;letter-spacing:-.01em;margin-bottom:14px}
+.pui h1 .tot{font-size:min(19.5vw,8.6rem);line-height:.92;word-spacing:.07em}.pui h1 .tot i{display:block;font-family:Cursief,Fraunces,serif;letter-spacing:-.03em;margin-left:-.02em}
+.pui .intro{margin:20px 0 0;color:var(--inkt);font-size:1.0625rem;max-width:22em}
+.pui .rond{position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;translate:-50% 0;overflow:hidden}
+.pui .rond::after{content:"";--d:min(56vw,560px);position:absolute;right:calc(var(--d)*-.42);bottom:calc(var(--d)*-.46);width:var(--d);aspect-ratio:1;background:url(assets/taart-boven.webp) center/contain no-repeat;filter:drop-shadow(0 14px 20px rgba(78,16,29,.38))}
+@media(max-width:599px){.pui{padding-bottom:52px}.pui .intro{max-width:66%}.pui .rond::after{--d:46vw}}
+@media(min-width:600px){.pui{padding:calc(100vw/15 + 40px) 0 56px}.pui h1 .tot{font-size:min(13vw,7rem);max-width:6.4em}.pui h1 .tot i{display:inline;margin:0}.pui .rond::after{--d:42vw}}
+@media(min-width:1100px){.pui{padding:calc(100vw/25 + 56px) 0 72px}.pui .rond::after{--d:min(38vw,540px);right:max(1vw,calc(50vw - 700px));bottom:-20%}}
+@media(prefers-reduced-motion:no-preference){.pui .zonwering::after{transform-origin:50% 0;animation:p-luifel .85s .15s both}.pui .rond::after{animation:p-rol 1.25s .1s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes p-luifel{from{transform:scaleY(0)}45%{transform:scaleY(1.14)}72%{transform:scaleY(.95)}to{transform:none}}@keyframes p-rol{from{transform:translateX(90%) rotate(150deg)}}
 </style>
 </head>
 <body>
@@ -306,10 +328,10 @@ body>footer{border:0;background:var(--inkt);color:#CDB9A2;padding:36px 0 calc(40
 </div>
 
 <div id="bedankt" hidden>
-  <div class="opening">
-  <h1 tabindex="-1" class="affiche">Dank je wel, je bestelling is <mark>binnen</mark></h1>
-  <p class="intro" id="b-kort"></p>
-  <div class="stuk" aria-hidden="true"><picture><source type="image/avif" srcset="assets/hero-breed-1300.avif 1300w, assets/hero-breed-2200.avif 2200w" sizes="880px"><img class="" src="assets/hero-breed-1300.webp" loading="lazy" width="2700" height="2000" alt=""></picture></div>
+  <div class="pui">
+    <span class="zonwering" aria-hidden="true"></span><span class="rond" aria-hidden="true"></span>
+    <h1 tabindex="-1" class="affiche"><span class="kom">Dank je wel, je bestelling is binnen.</span> <span class="tot">Tot <i id="b-dag"></i></span></h1>
+    <p class="intro" id="b-kort"></p>
   </div>
   <h2>Zo gaat het verder</h2>
   <ol>
@@ -503,11 +525,17 @@ body>footer{border:0;background:var(--inkt);color:#CDB9A2;padding:36px 0 calc(40
   function bedankt(klantmail){
     var voornaam = w('naam').split(/\s+/)[0], dl = document.querySelector('#bedankt [data-levering="deadline"]').textContent.split(',')[0], r = reken();
     $('b-kort').textContent = $('o-taart').textContent + ', totaal ' + euro(r.totaal) + '.';
+    // de dag van het gekozen moment, dus niet altijd de leverdag
+    var dag = (($('o-moment').textContent.match(/[a-z]+dag \d+ [a-z]+/i) || [datum()])[0]).toLowerCase().split(' ');
+    $('b-dag').innerHTML = dag[0] + ' <span style="white-space:nowrap">' + dag[1] + ' ' + dag[2] + '.</span>'; document.body.classList.add('klaar');
     $('b-tel').textContent = w('telefoon');
     $('b-waar').textContent = (r.bez ? 'Ik bezorg je taart: ' : 'Je haalt je taart op aan de Vrijstraat 48 in Eindhoven: ') + $('o-moment').textContent.replace(/^./, function(c){ return c.toLowerCase(); }) + '.';
     $('thanks-mail').hidden = !klantmail;
     $('deel').href = 'https://wa.me/?text=' + encodeURIComponent('Ik heb appeltaart voor in de vriezer besteld bij Taartlab. Misschien iets voor jou? Bestel je ' + (dl ? 'vóór ' + dl + ' ' : '') + 'voor het eerst een hele taart en vul je bij "Getipt door" mijn naam in (' + voornaam + ')? Dan krijgen we allebei een gratis taartpunt. https://taartlab.nl');
     $('bestel').hidden = true; $('bedankt').hidden = false; window.scrollTo(0, 0); $('bedankt').querySelector('h1').focus({ preventScroll: true });
+    // een lange datum, zoals 11 september, krijgt iets kleinere letters
+    var tot = $('b-dag').parentNode, past = function(){ tot.style.fontSize = ''; var k = tot.clientWidth / $('b-dag').lastElementChild.offsetWidth; if (k < 1.03) tot.style.fontSize = parseFloat(getComputedStyle(tot).fontSize) * k * .97 + 'px'; };
+    past(); if (document.fonts) document.fonts.load('540 40px Cursief').then(past); addEventListener('resize', past);
   }
   // Leverdatum in de tekst direct bijwerken (levering.js doet dat zelf elke 30 seconden)
   function ververs(){

@@ -306,6 +306,12 @@ blockquote{font-family:var(--serif)}.reviews .twee mark{font-weight:600}
 .slot p{margin:26px auto 30px;max-width:31em;font-size:1.125rem}
 .slot img{display:block;width:min(150vw,1240px);max-width:none;aspect-ratio:270/200;margin:-6% 0 -21% 50%;translate:-50% 0;pointer-events:none}
 .slot :is(h2,p,.knop){position:relative;z-index:1}
+/* Dezelfde luifel als in het menu, zodat het einde van de pagina erbij hoort */
+.zonwering{position:absolute;z-index:1;inset:0 0 auto;container-type:inline-size;filter:drop-shadow(0 9px 9px rgba(43,8,14,.3));pointer-events:none}
+.zonwering::after{content:"";display:block;--w:calc(100cqw/9);height:calc(var(--w)*1.05);border-top:1px solid rgba(251,242,226,.35);background:linear-gradient(rgba(78,16,29,.26),transparent 55%),repeating-linear-gradient(90deg,var(--wijn) 0 var(--w),#FFFBF4 var(--w) calc(var(--w)*2));
+  --m:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--w)/2 + 1.5px) no-repeat,radial-gradient(circle at 50% 0,#000 calc(var(--w)/2 - .5px),transparent calc(var(--w)/2)) 0 100%/var(--w) calc(var(--w)/2) repeat-x;-webkit-mask:var(--m);mask:var(--m)}
+@media(min-width:600px){.zonwering::after{--w:calc(100cqw/15)}}@media(min-width:1100px){.zonwering::after{--w:calc(100cqw/25)}}
+.slot .vak{padding-top:calc(var(--ruim) + 40px)}
 @media(max-width:820px){.slot .knop{width:100%}.slot img{margin:-14vw 0 -36vw 50%}}
 
 footer{background:var(--inkt);color:#CDB9A2;padding:44px 0 calc(44px + env(safe-area-inset-bottom));font-size:.94rem;position:relative}
@@ -481,6 +487,7 @@ footer :focus-visible{outline-color:var(--creme)}
   </section>
 
   <section class="slot">
+    <span class="zonwering" aria-hidden="true"></span>
     <div class="vak">
       <h2 class="affiche">Leg er alvast eentje in de <mark>vriezer</mark>.</h2>
       <p>Bestel tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>. Dan heb je hem op <span data-levering="datum">de tweede zaterdag van de maand</span> in huis.</p>
