@@ -70,7 +70,7 @@ input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--wijn)}
 .taart input{position:absolute;left:12px;top:12px}
 .taart input:focus-visible{outline:0}
 .taart .maat{display:block;font-size:.9rem;line-height:1.45;color:var(--zacht);margin-top:6px}
-.taart .prijs{display:block;font:500 1.6rem/1 Fraunces,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;margin-top:auto;padding-top:14px}
+.taart .prijs{display:block;color:var(--wijn);font:500 1.6rem/1 Fraunces,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;margin-top:auto;padding-top:14px}.taart .prijs small{display:block;color:var(--inkt);margin-top:6px;font-size:1.0625rem;line-height:1.2}.taart .samen{display:block;margin-top:8px;font-size:1rem;line-height:1.4}.taart .samen b{font-weight:650}@media (max-width:599px){.taart .samen b{display:block}}
 .taart .extra{display:block;font-size:.9rem;line-height:1.4;margin-top:8px}
 .slim{color:var(--karamel);font-weight:600}
 .aantal{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
@@ -213,14 +213,16 @@ body>footer{border:0;background:var(--inkt);color:#CDB9A2;padding:36px 0 calc(40
             <img src="assets/bestel-half.webp" width="238" height="500" alt="">
             <span class="kop"><input type="radio" name="product" value="Halve taart (5 stuks) — €19,50">Halve taart</span>
             <span class="maat">5 royale punten<br>925 gram</span>
-            <span class="prijs">€19,50</span>
+            <span class="prijs">€3,90 <small>per punt</small></span>
+            <span class="samen">Samen <b>€19,50</b></span>
           </label>
           <label class="taart">
             <img src="assets/bestel-heel.webp" width="520" height="500" alt="">
             <span class="kop"><input type="radio" name="product" value="Hele taart (10 stuks) — €36,50">Hele taart</span>
             <span class="maat">10 royale punten<br>1.850 gram</span>
             <span class="extra"><span class="slim">Slimste keuze.</span> 5 extra royale punten voor maar €17 extra.</span>
-            <span class="prijs">€36,50</span>
+            <span class="prijs">€3,65 <small>per punt</small></span>
+            <span class="samen">Samen <b>€36,50</b></span>
           </label>
         </div>
         <div class="aantal">

@@ -190,6 +190,7 @@ mark{background:none;color:var(--accent,var(--wijn))}:is(p,li) mark{font-weight:
 <div class="vak" id="done" hidden tabindex="-1">
   <h2 class="affiche">Dank je wel. Je aanvraag is <mark>binnen</mark>.</h2>
   <p>Ik kijk wat er kan op jouw datum en mail je een voorstel.</p>
+  <p id="done-mail" hidden>Ik heb je ook een bevestiging gemaild. Niets ontvangen? Kijk bij je spam.</p>
   <p>Groet,<br>Rik</p>
 </div>
 </main>
@@ -234,7 +235,7 @@ form.addEventListener('submit',async e=>{
   if(d._gotcha) return klaar();
   delete d._gotcha;
   $('send').disabled=true; $('send').textContent='Versturen…';
-  const ok=await fetch('/kantoor/aanvraag.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.ok?r.json():{}).then(r=>r.ok===true).catch(()=>false);
+  const ok=await fetch('/kantoor/aanvraag.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(r=>r.ok?r.json():{}).then(r=>{ $('done-mail').hidden=r.klant!==true; return r.ok===true; }).catch(()=>false);
   if(ok) return klaar();
   $('send').disabled=false; $('send').textContent='Vraag een voorstel aan';
   fail('Versturen lukte niet. Probeer het nog eens, of mail je aanvraag naar info@taartlab.nl.');
