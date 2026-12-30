@@ -159,6 +159,8 @@ mark{background:none;color:var(--accent,var(--wijn))}
 .wijs.laag i{bottom:auto;top:0;transform-origin:top}.wijs.laag b{bottom:auto;top:calc(var(--h) + 8px)}
 .open3d .wijs::before{scale:1}.open3d .wijs i{scale:1 1;transition-delay:.1s}.open3d .wijs b{opacity:1;transition-delay:.35s}
 @media(max-width:900px){.wijs:first-child{--h:12svh!important}.wijs:first-child b{translate:-60% 0}.wijs+.wijs{--h:17svh!important}#doek3d{--hoog:230svh}.binnen .decor{background:radial-gradient(ellipse 110% 46% at 50% 58%,#A83C48 0,#8A2939 38%,#651828 70%,rgba(78,16,29,0) 100%)}.binnen .tekst{top:84px;translate:none;left:20px;right:20px;width:auto}.binnen h2{font-size:clamp(2.5rem,12vw,4rem)}.binnen .tekst p{margin-top:10px}.draaihint{font-size:.875rem!important}}
+@media(max-width:360px){.wijs b{font-size:.95rem}}
+@media(max-width:900px) and (max-height:520px) and (orientation:landscape){.binnen h2{font-size:2.6rem;max-width:6.4em}.wijs:first-child b{translate:-75% 0}}
 @media(prefers-reduced-motion:reduce){.binnen *,.plak canvas{transition:none!important}}
 
 .kies{padding:var(--ruim) 0}
@@ -552,7 +554,7 @@ footer :focus-visible{outline-color:var(--creme)}
 <script>
 /* 3D pas ophalen als de rest er staat */
 (function(){ if(!document.documentElement.classList.contains('kan3d')) return;
-  var haal=function(){ var s=document.createElement('script'); s.src='assets/taart3d.js?v=3'; s.onerror=function(){ document.documentElement.classList.remove('kan3d'); }; document.body.append(s); };
+  var haal=function(){ var s=document.createElement('script'); s.src='assets/taart3d.js?v=4'; s.onerror=function(){ document.documentElement.classList.remove('kan3d'); }; document.body.append(s); };
   if(document.readyState==='complete') setTimeout(haal,300); else addEventListener('load',function(){ setTimeout(haal,300); });
 })();
 </script>

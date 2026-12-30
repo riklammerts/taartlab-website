@@ -32,7 +32,7 @@ async function start() {
   plekken.position.y = .004; taart.add(plekken);
 
   const held = punten[4], hm = held.userData.mid, ZW = .6; // de punt die eruit komt draait om zijn zwaartepunt
-  const huis = new Vector3(Math.sin(hm) * ZW, H / 2, -Math.cos(hm) * ZW), Q = new Quaternion(), E = new Euler(), V = new Vector3(), W2 = new Vector3();
+  const huis = new Vector3(Math.sin(hm) * ZW, H / 2, -Math.cos(hm) * ZW), Q = new Quaternion(), Q2 = new Quaternion(), E = new Euler(), V = new Vector3(), W2 = new Vector3();
   let b = 0, h = 0, dpr = 0, raf = 0, vorig = 0, zicht = false, dood = false, som = 0, tel = 0, factor = 1, vorigMs = 0, klaarMeten = false, extra = 0, beeldNu = '';
   let p = null, land = 0, half = 0, kruim = [0, 0, 0, 0, 0], los = 0, vaart = 0, sleep = null, mx = 0, my = 0, tx = 0, ty = 0;
 
@@ -43,37 +43,41 @@ async function start() {
 
   function zet(dt) {
     const kalm = rustig.matches, vb = verhaal.getBoundingClientRect(), cb = canvas.getBoundingClientRect(), sb = schaal.getBoundingClientRect();
-    const S = smal.matches, doelP = klem(-vb.top / Math.max(1, vb.height - h), -.2, 1.1), k = kalm ? 1 : 1 - Math.exp(-dt * (S ? 17 : 9)), kz = kalm ? 1 : 1 - Math.exp(-dt * 5);
+    const S = smal.matches, L = S && b > h * 1.3 && h < 521, doelP = klem(-vb.top / Math.max(1, vb.height - h), -.2, 1.1), k = kalm ? 1 : 1 - Math.exp(-dt * (S ? 17 : 9)), kz = kalm ? 1 : 1 - Math.exp(-dt * 5);
     p = p === null ? doelP : p + (doelP - p) * k; const q = klem(p);
     // landing: naar de vaste plek waar de kiezer straks onder schuift. Is hij er, dan laat het doek los en scrollt de taart met de pagina mee, zonder tekenen
     const na = klem((h - vb.bottom) / Math.max(1, h - KOP + extra) * 1.01); land += (glad(0, 1, na) - land) * (kalm ? 1 : 1 - Math.exp(-dt * 14));
     mx += (tx - mx) * kz; my += (ty - my) * kz;
     const uit = glad(.16, .52, q) * (1 - glad(.86, 1, q));
     // de plek van de taart in de hero komt uit de opmaak: dezelfde als die van het stilstaande beeld
-    const ib = stil.getBoundingClientRect(), tb = toneel.getBoundingClientRect(), r0 = ib.width / 2.7, r1 = S ? Math.min(b * .42, h * .29) : Math.min(b * .285, h * .45);
-    const cx = mix(ib.left - tb.left + ib.width / 2, S ? b * .5 : b * .625, uit), cy = mix(ib.top - tb.top + ib.height / 2, S ? h * .56 : h * .5, uit), rad = mix(r0, r1, uit);
+    const ib = stil.getBoundingClientRect(), tb = toneel.getBoundingClientRect(), r0 = ib.width / 2.7, r1 = L ? h * .37 : S ? Math.min(b * .42, h * .29) : Math.min(b * .285, h * .45);
+    const cx = mix(ib.left - tb.left + ib.width / 2, L ? b * .7 : S ? b * .5 : b * .625, uit), cy = mix(ib.top - tb.top + ib.height / 2, L ? h * .47 : S ? h * .56 : h * .5, uit), rad = mix(r0, r1, uit);
     beeld(mix(cx, sb.left + sb.width / 2 - cb.left, land), mix(cy, sb.top - vb.bottom + KOP - extra + sb.height / 2, land), mix(rad, sb.width * .485, land));
     // halve of hele taart
     const wilHalf = $('#m-halve').checked && land > .4 ? 1 : 0; half += (wilHalf - half) * kz;
     if (half > .02 || wilHalf) { const rond = Math.round(los / (2 * Math.PI)) * 2 * Math.PI; if (!sleep) { vaart = 0; los += (rond - los) * kz; } }
     if (!sleep) { los += vaart * dt; vaart *= Math.exp(-dt * 2.4); if (Math.abs(vaart) < .01) vaart = 0; }
+    // komt de punt eruit, dan draait de taart terug naar zijn vaste stand: de punt ligt dan altijd vooraan
+    const heel = Math.round(los / (2 * Math.PI)) * 2 * Math.PI, terugdraai = uit > 0 && land < .4 && !sleep; if (terugdraai) { vaart = 0; los += (heel - los) * kz; }
     const hoek = mix(mix(S ? .74 : .46, .5, uit), 1.13, Math.max(land, glad(.9, 1, q) * .25));
     kantel.rotation.set(hoek + my * .05, 0, 0); kantel.rotation.z = -mx * .02;
     draai.rotation.y = mix(mix(1.15, .1, glad(-.12, .42, p)), 0, Math.max(land, 0)) + los + mx * .07 * (1 - half);
     // de punt schuift naar voren en laat zijn snijkant zien
     held.position.set(0, 0, 0); held.quaternion.identity(); held.scale.setScalar(1);
-    if (uit > 0) { const s1 = glad(0, .55, uit), s2 = glad(.25, 1, uit), terug = -draai.rotation.y;
+    if (uit > 0) { const s1 = glad(0, .55, uit), s2 = glad(.25, 1, uit), terug = heel - draai.rotation.y;
       V.set(S ? 0 : -.12, H / 2 + .34, S ? 1.42 : 1.34).applyAxisAngle(W2.set(0, 1, 0), terug); V.lerpVectors(huis, V, s2); V.x += Math.sin(hm) * .3 * s1 * (1 - s2); V.z -= Math.cos(hm) * .3 * s1 * (1 - s2);
-      E.set(-.36 * s2, terug * s2 + (hm - 1.25) * s2, 0, 'XYZ'); Q.setFromEuler(E); const sch = mix(1, S ? 1.12 : 1.22, s2);
+      E.set(-.36 * s2, (hm - 1.25) * s2, 0, 'XYZ'); Q.setFromEuler(E).premultiply(Q2.setFromAxisAngle(W2.set(0, 1, 0), terug * s2)); const sch = mix(1, S ? 1.12 : 1.22, s2);
       held.quaternion.copy(Q); held.scale.setScalar(sch); held.position.copy(huis).multiplyScalar(-sch).applyQuaternion(Q).add(V); }
     punten.forEach(o => { if (!o.userData.x) return; const i = o.userData.k - 5, kt = kalm ? 1 : 1 - Math.exp(-dt * (4.2 + i * .9)); kruim[i] += (wilHalf - kruim[i]) * kt; const w = kruim[i], m = o.userData.mid; o.visible = w < .97; o.position.set(Math.sin(m) * w * .75, w * .5, -Math.cos(m) * w * .75); o.scale.setScalar(Math.max(.001, 1 - w * w)); });
     lijn.opacity = glad(.5, 1, half); plekken.visible = half > .4; grond.material.opacity = mix(.5, .27, land);
     // aanwijzers blijven aan de punt vast
     const toon = uit > .93; doek.classList.toggle('open3d', toon); doek.classList.toggle('zweeft', na > 0 && na < .88); verhaal.dataset.deel = q < .12 ? '1' : uit > .7 || q > .6 ? '2' : '0';
-    if (uit > .5) { scene.updateMatrixWorld(true); labels.forEach(l => { const f = +l.dataset.f, a = hm - .302, g = +l.dataset.g; V.set(Math.sin(a) * f, g, -Math.cos(a) * f); held.localToWorld(V); V.project(cam); l.style.transform = `translate(${((V.x + 1) / 2 * b).toFixed(1)}px,${((1 - V.y) / 2 * h).toFixed(1)}px)`; }); }
+    if (uit > .5) { scene.updateMatrixWorld(true); let onder = 0; labels.forEach(l => { const f = +l.dataset.f, a = hm - .302, g = +l.dataset.g; V.set(Math.sin(a) * f, g, -Math.cos(a) * f); held.localToWorld(V); V.project(cam); const y = (1 - V.y) / 2 * h; l.style.transform = `translate(${((V.x + 1) / 2 * b).toFixed(1)}px,${y.toFixed(1)}px)`;
+      // op een telefoon staan de bijschriften onder elkaar, met altijd een regel ertussen
+      if (S) { const lang = Math.max(h * (onder ? .17 : .12), onder ? onder + (L ? 26 : 34) - y : 0); l.style.setProperty('--h', lang.toFixed(1) + 'px', 'important'); onder = y + lang; } }); }
     // niets veranderd sinds het vorige beeld? Dan ook niets tekenen
     const nieuw = [q, p, land, half, los, mx, my, uit, cx, cy, rad, sb.left, sb.width, b, h, dpr, ...kruim].map(x => x.toFixed(4)).join(); if (nieuw !== beeldNu) { beeldNu = nieuw; r.render(scene, cam); }
-    return Math.abs(doelP - p) > .0004 || Math.abs(glad(0, 1, na) - land) > .0006 || Math.abs(wilHalf - half) > .002 || kruim.some(w => Math.abs(w - wilHalf) > .002) || vaart || sleep || Math.abs(tx - mx) + Math.abs(ty - my) > .003 || (half > .02 && Math.abs(los - Math.round(los / 6.28319) * 6.28319) > .002);
+    return Math.abs(doelP - p) > .0004 || Math.abs(glad(0, 1, na) - land) > .0006 || Math.abs(wilHalf - half) > .002 || kruim.some(w => Math.abs(w - wilHalf) > .002) || vaart || sleep || (terugdraai && Math.abs(heel - los) > .002) || Math.abs(tx - mx) + Math.abs(ty - my) > .003 || (half > .02 && Math.abs(los - Math.round(los / 6.28319) * 6.28319) > .002);
   }
   function lus(nu) { raf = 0; if (!zicht || dood || document.hidden) return; const ms = vorig ? nu - vorig : 16; vorig = nu; maat(); const door = zet(Math.min(ms / 1000, .05));
     // haalt het toestel het niet, dan iets minder scherp. Helpt dat niet (spaarstand), dan weer terug
