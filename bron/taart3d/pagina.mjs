@@ -1,11 +1,11 @@
 // Regie: de taart volgt de scroll in het verhaal, landt in de taartkiezer en is daar met de vinger te draaien.
-import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, PlaneGeometry, ShadowMaterial, DirectionalLight, PMREMGenerator, MeshBasicMaterial, Color, BufferGeometry, Vector3, Euler, Quaternion, LineDashedMaterial, LineLoop, ACESFilmicToneMapping, PCFSoftShadowMap, DoubleSide } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, PlaneGeometry, ShadowMaterial, DirectionalLight, PMREMGenerator, MeshBasicMaterial, Color, BufferGeometry, Vector3, Euler, Quaternion, LineDashedMaterial, LineLoop, ACESFilmicToneMapping, PCFSoftShadowMap, PCFShadowMap, DoubleSide } from 'three';
 import { maakTaart, H } from './taart.mjs';
 
 const $ = s => document.querySelector(s), klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const glad = (a, b, x) => { const t = klem((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const html = document.documentElement, doek = $('#doek3d'), canvas = $('#taart3d'), verhaal = $('#hero'), toneel = $('.toneel'), stil = $('.stil3d'), schaal = $('#schaal'), labels = [...document.querySelectorAll('.wijs')];
-const rustig = matchMedia('(prefers-reduced-motion: reduce)'), smal = matchMedia('(max-width: 900px)');
+const KOP = 76, rustig = matchMedia('(prefers-reduced-motion: reduce)'), smal = matchMedia('(max-width: 900px)');
 const uitval = () => { html.classList.remove('kan3d', 'is3d'); };
 
 function verlicht(scene, r) {
@@ -13,17 +13,17 @@ function verlicht(scene, r) {
   const vlak = (k, s, w, h, x, y, z) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(k).multiplyScalar(s), side: DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); kamer.add(m); };
   vlak('#fff0dc', 6, 6, 4, -4, 6, 3); vlak('#ffd2a8', 3, 3, 6, 7, 3, 2); vlak('#ffe6cc', 1.4, 9, 3, 0, 1, 8); vlak('#c9606a', 1.2, 8, 3, 0, 2, -9);
   scene.environment = pm.fromScene(kamer, .03).texture; scene.environmentIntensity = .8; pm.dispose();
-  const zon = new DirectionalLight('#fff0de', 2.5); zon.position.set(-2.8, 4.4, 3.2); zon.castShadow = true; zon.shadow.mapSize.setScalar(smal.matches ? 1024 : 2048);
+  const zon = new DirectionalLight('#fff0de', 2.5); zon.position.set(-2.8, 4.4, 3.2); zon.castShadow = true; zon.shadow.mapSize.setScalar(smal.matches ? 768 : 2048);
   Object.assign(zon.shadow.camera, { left: -3, right: 3, top: 2.6, bottom: -3.2, near: .5, far: 14 }); zon.shadow.bias = -.0007; zon.shadow.normalBias = .014; zon.shadow.radius = 6; scene.add(zon);
   const kant = new DirectionalLight('#ffb98a', .8); kant.position.set(4, 1.6, -1.5); scene.add(kant);
 }
 
 async function start() {
   const r = new WebGLRenderer({ canvas, alpha: true, antialias: true });
-  r.toneMapping = ACESFilmicToneMapping; r.toneMappingExposure = 1.08; r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap;
+  r.toneMapping = ACESFilmicToneMapping; r.toneMappingExposure = 1.08; r.shadowMap.enabled = true; r.shadowMap.type = smal.matches ? PCFShadowMap : PCFSoftShadowMap;
   const scene = new Scene(), cam = new PerspectiveCamera(26, 1, .1, 40), AF = 6.6; cam.position.set(0, 0, AF);
   verlicht(scene, r);
-  const { taart, punten } = await maakTaart('assets/');
+  const { taart, punten } = await maakTaart('assets/', smal.matches);
   const kantel = new Group(), draai = new Group(); kantel.add(draai); draai.add(taart); taart.position.y = -H / 2; scene.add(kantel);
   const grond = new Mesh(new PlaneGeometry(9, 9), new ShadowMaterial({ opacity: .4, color: '#2b0509' })); grond.rotation.x = -Math.PI / 2; grond.position.y = -H / 2 - .002; grond.receiveShadow = true; kantel.add(grond);
   // lege plekken bij een halve taart
@@ -33,24 +33,26 @@ async function start() {
 
   const held = punten[4], hm = held.userData.mid, ZW = .6; // de punt die eruit komt draait om zijn zwaartepunt
   const huis = new Vector3(Math.sin(hm) * ZW, H / 2, -Math.cos(hm) * ZW), Q = new Quaternion(), E = new Euler(), V = new Vector3(), W2 = new Vector3();
-  let b = 0, h = 0, dpr = 0, raf = 0, vorig = 0, zicht = false, dood = false, traag = 0, tel = 0, factor = 1;
+  let b = 0, h = 0, dpr = 0, raf = 0, vorig = 0, zicht = false, dood = false, som = 0, tel = 0, factor = 1, vorigMs = 0, klaarMeten = false, extra = 0, beeldNu = '';
   let p = null, land = 0, half = 0, kruim = [0, 0, 0, 0, 0], los = 0, vaart = 0, sleep = null, mx = 0, my = 0, tx = 0, ty = 0;
 
-  function maat() { const nb = canvas.clientWidth, nh = canvas.clientHeight, nd = Math.min(devicePixelRatio || 1, smal.matches ? 2 : 1.75) * factor; if (!nb || (nb === b && nh === h && nd === dpr)) return; b = nb; h = nh; dpr = nd; r.setPixelRatio(dpr); r.setSize(b, h, false); }
+  function maat() { const nb = canvas.clientWidth, nh = canvas.clientHeight, nd = Math.min(devicePixelRatio || 1, smal.matches ? 1.6 : 1.75) * factor; if (!nb || (nb === b && nh === h && nd === dpr)) return; b = nb; h = nh; dpr = nd; beeldNu = '';
+    // past de taart in de kiezer niet onder de kop? Dan laat het doek iets later los
+    const sb = schaal.getBoundingClientRect(), vb = verhaal.getBoundingClientRect(); extra = Math.max(0, Math.round(sb.top - vb.bottom + sb.height * 1.05 + KOP - h)); doek.style.setProperty('--extra', extra + 'px'); r.setPixelRatio(dpr); r.setSize(b, h, false); }
   function beeld(cx, cy, rad) { cam.fov = 2 * Math.atan(h / (2 * rad * AF)) * 180 / Math.PI; cam.aspect = b / h; cam.setViewOffset(b, h, b / 2 - cx, h / 2 - cy, b, h); cam.updateProjectionMatrix(); }
 
   function zet(dt) {
     const kalm = rustig.matches, vb = verhaal.getBoundingClientRect(), cb = canvas.getBoundingClientRect(), sb = schaal.getBoundingClientRect();
-    const doelP = -vb.top / Math.max(1, vb.height - h), k = kalm ? 1 : 1 - Math.exp(-dt * 9), kz = kalm ? 1 : 1 - Math.exp(-dt * 5);
+    const S = smal.matches, doelP = klem(-vb.top / Math.max(1, vb.height - h), -.2, 1.1), k = kalm ? 1 : 1 - Math.exp(-dt * (S ? 17 : 9)), kz = kalm ? 1 : 1 - Math.exp(-dt * 5);
     p = p === null ? doelP : p + (doelP - p) * k; const q = klem(p);
-    // landing: van het midden van het toneel naar de plek in de kiezer
-    const na = klem((-vb.top - (vb.height - h)) / Math.max(1, h * .62)); land += (glad(0, 1, na) - land) * (kalm ? 1 : 1 - Math.exp(-dt * 14));
+    // landing: naar de vaste plek waar de kiezer straks onder schuift. Is hij er, dan laat het doek los en scrollt de taart met de pagina mee, zonder tekenen
+    const na = klem((h - vb.bottom) / Math.max(1, h - KOP + extra) * 1.01); land += (glad(0, 1, na) - land) * (kalm ? 1 : 1 - Math.exp(-dt * 14));
     mx += (tx - mx) * kz; my += (ty - my) * kz;
-    const uit = glad(.16, .52, q) * (1 - glad(.86, 1, q)), S = smal.matches;
+    const uit = glad(.16, .52, q) * (1 - glad(.86, 1, q));
     // de plek van de taart in de hero komt uit de opmaak: dezelfde als die van het stilstaande beeld
     const ib = stil.getBoundingClientRect(), tb = toneel.getBoundingClientRect(), r0 = ib.width / 2.7, r1 = S ? Math.min(b * .42, h * .29) : Math.min(b * .285, h * .45);
     const cx = mix(ib.left - tb.left + ib.width / 2, S ? b * .5 : b * .625, uit), cy = mix(ib.top - tb.top + ib.height / 2, S ? h * .56 : h * .5, uit), rad = mix(r0, r1, uit);
-    beeld(mix(cx, sb.left + sb.width / 2 - cb.left, land), mix(cy, sb.top + sb.height / 2 - cb.top, land), mix(rad, sb.width * .485, land));
+    beeld(mix(cx, sb.left + sb.width / 2 - cb.left, land), mix(cy, sb.top - vb.bottom + KOP - extra + sb.height / 2, land), mix(rad, sb.width * .485, land));
     // halve of hele taart
     const wilHalf = $('#m-halve').checked && land > .4 ? 1 : 0; half += (wilHalf - half) * kz;
     if (half > .02 || wilHalf) { const rond = Math.round(los / (2 * Math.PI)) * 2 * Math.PI; if (!sleep) { vaart = 0; los += (rond - los) * kz; } }
@@ -67,13 +69,15 @@ async function start() {
     punten.forEach(o => { if (!o.userData.x) return; const i = o.userData.k - 5, kt = kalm ? 1 : 1 - Math.exp(-dt * (4.2 + i * .9)); kruim[i] += (wilHalf - kruim[i]) * kt; const w = kruim[i], m = o.userData.mid; o.visible = w < .97; o.position.set(Math.sin(m) * w * .75, w * .5, -Math.cos(m) * w * .75); o.scale.setScalar(Math.max(.001, 1 - w * w)); });
     lijn.opacity = glad(.5, 1, half); plekken.visible = half > .4; grond.material.opacity = mix(.5, .27, land);
     // aanwijzers blijven aan de punt vast
-    const toon = uit > .93; doek.classList.toggle('open3d', toon); doek.classList.toggle('zweeft', na > 0 && land < .82); verhaal.dataset.deel = q < .12 ? '1' : uit > .7 || q > .6 ? '2' : '0';
+    const toon = uit > .93; doek.classList.toggle('open3d', toon); doek.classList.toggle('zweeft', na > 0 && na < .88); verhaal.dataset.deel = q < .12 ? '1' : uit > .7 || q > .6 ? '2' : '0';
     if (uit > .5) { scene.updateMatrixWorld(true); labels.forEach(l => { const f = +l.dataset.f, a = hm - .302, g = +l.dataset.g; V.set(Math.sin(a) * f, g, -Math.cos(a) * f); held.localToWorld(V); V.project(cam); l.style.transform = `translate(${((V.x + 1) / 2 * b).toFixed(1)}px,${((1 - V.y) / 2 * h).toFixed(1)}px)`; }); }
-    r.render(scene, cam);
-    return Math.abs(doelP - p) > .0004 && p > -1.2 && p < 2.5 || Math.abs(glad(0, 1, na) - land) > .0006 || Math.abs(wilHalf - half) > .002 || kruim.some(w => Math.abs(w - wilHalf) > .002) || vaart || sleep || Math.abs(tx - mx) + Math.abs(ty - my) > .003 || (half > .02 && Math.abs(los - Math.round(los / 6.28319) * 6.28319) > .002);
+    // niets veranderd sinds het vorige beeld? Dan ook niets tekenen
+    const nieuw = [q, p, land, half, los, mx, my, uit, cx, cy, rad, sb.left, sb.width, b, h, dpr, ...kruim].map(x => x.toFixed(4)).join(); if (nieuw !== beeldNu) { beeldNu = nieuw; r.render(scene, cam); }
+    return Math.abs(doelP - p) > .0004 || Math.abs(glad(0, 1, na) - land) > .0006 || Math.abs(wilHalf - half) > .002 || kruim.some(w => Math.abs(w - wilHalf) > .002) || vaart || sleep || Math.abs(tx - mx) + Math.abs(ty - my) > .003 || (half > .02 && Math.abs(los - Math.round(los / 6.28319) * 6.28319) > .002);
   }
   function lus(nu) { raf = 0; if (!zicht || dood || document.hidden) return; const ms = vorig ? nu - vorig : 16; vorig = nu; maat(); const door = zet(Math.min(ms / 1000, .05));
-    if (++tel > 30 && ms < 250) { traag = ms > 26 ? traag + 1 : Math.max(0, traag - .5); if (traag > 24 && factor > .55) { factor *= .8; traag = 0; tel = 0; wek(); } }
+    // haalt het toestel het niet, dan iets minder scherp. Helpt dat niet (spaarstand), dan weer terug
+    if (!klaarMeten && ms < 250) { som += ms; if (++tel === 20) { const gem = som / tel; som = tel = 0; if (vorigMs && gem > vorigMs * .9) { factor = Math.min(1, factor / .78); klaarMeten = true; } else if (gem > 21 && factor > .6) { vorigMs = gem; factor *= .78; } else vorigMs = 0; } }
     if (door) raf = requestAnimationFrame(lus); else vorig = 0; }
   const wek = () => { if (!raf && !dood) raf = requestAnimationFrame(lus); };
 
