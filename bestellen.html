@@ -132,6 +132,10 @@ details p{color:var(--zacht);margin:6px 0 10px;overflow-wrap:break-word}
 .rik{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center;margin-top:26px;font-size:.94rem}
 .rik img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 20%}
 .review{margin-top:22px;padding-top:20px;border-top:1px solid var(--lijn);font-size:.94rem}
+.sterren{width:97px;height:18px;flex:none;fill:currentColor}
+.sterren{color:var(--karamel)}
+.score{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.94rem;font-weight:600}
+.review .sterren{display:block;margin-bottom:10px}
 .review p{font:400 1.12rem/1.4 Fraunces,Georgia,serif;margin-bottom:6px}
 footer{margin-top:56px;border-top:1px solid var(--lijn);padding:22px 0 40px;font-size:.86rem;color:var(--zacht)}
 footer p+p{margin-top:8px}
@@ -167,6 +171,7 @@ footer p+p{margin-top:8px}
 <div id="bestel">
   <h1>Bestel je appeltaart</h1>
   <p class="intro">Ik lever op <strong data-levering="datum">de tweede zaterdag van de maand</strong><span data-levering="ook"></span>. Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>. Je krijgt de taart bevroren en voorgesneden.</p>
+  <p class="score"><svg class="sterren" viewBox="0 0 108 20" role="img" aria-label="5 van de 5 sterren"><path transform="translate(0)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(22)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(44)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(66)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(88)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>5,0 op Google, uit 4 reviews</p>
   <p class="intro" id="via-cadeau" style="margin-top:14px" hidden><strong>Je komt via een bekende.</strong> Bestel je voor het eerst een hele taart? Dan krijg je er een stuk bij cadeau, en diegene ook.</p>
   <noscript><p class="melding">Dit formulier heeft JavaScript nodig. Mail je bestelling anders naar <a href="mailto:info@taartlab.nl">info@taartlab.nl</a>.</p></noscript>
 
@@ -263,7 +268,7 @@ footer p+p{margin-top:8px}
         <button class="bestel" type="submit">Bestellen en betalen</button>
         <p class="na">Je krijgt binnen een dag een betaalverzoek op je telefoon. Na je betaling is je bestelling definitief.</p>
         <div class="rik"><img src="assets/bestel-rik.webp" width="112" height="112" alt="Rik van Taartlab" loading="lazy"><p>Vraag over je bestelling? Mail me op <a href="mailto:info@taartlab.nl">info@taartlab.nl</a>.<br>Rik</p></div>
-        <div class="review"><p>“Heerlijke appeltaart en hele goede service.”</p>Sascha, review op Google</div>
+        <div class="review"><svg class="sterren" viewBox="0 0 108 20" role="img" aria-label="5 van de 5 sterren"><path transform="translate(0)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(22)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(44)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(66)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(88)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><p>“Heerlijke appeltaart en hele goede service.”</p>Sascha, review op Google</div>
       </div>
     </aside>
   </form>
