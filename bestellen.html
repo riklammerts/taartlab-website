@@ -25,10 +25,12 @@
 <meta name="twitter:description" content="Halve of hele taart, diepgevroren en voorgesneden. Ophalen of bezorgd in Eindhoven, Oosterhout en Breda.">
 <meta name="twitter:title" content="Appeltaart bestellen bij Taartlab">
 <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-poster.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Fraunces;src:url(assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Inter;src:url(assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Affiche;src:url(assets/fonts/fraunces-poster.woff2) format("woff2");font-weight:540;font-display:swap}
 :root{--creme:#FBF2E2;--licht:#FFFBF4;--inkt:#2B1B14;--zacht:#6A564A;--lijn:#E3D5BD;--rand:#A08A72;--karamel:#8F5420;--wijn:#7A2333;--fout:#A3221A}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--creme);-webkit-text-size-adjust:100%;scroll-padding:24px 0 96px}
@@ -162,6 +164,30 @@ footer p+p{margin-top:8px}
   .totaal{position:static;margin:0;padding:16px 0 8px;background:none;border:0}
   html{scroll-padding:24px 0}
 }
+.affiche{font-family:Affiche,Fraunces,Georgia,serif;font-weight:540;letter-spacing:-.032em;line-height:.94}
+mark{background:none;color:var(--accent,var(--wijn))}:is(p,li) mark{font-weight:600}
+/* opening in dezelfde stijl als de homepage */
+body{overflow-x:clip}
+body>header{background:#4E101D;color:#FBF2E2}
+body>header .terug{color:inherit}
+body>header :focus-visible,.opening :focus-visible{outline-color:#FBF2E2}
+.logo{font-size:1.45rem;letter-spacing:-.02em}
+.opening{--accent:#F5B57F;position:relative;isolation:isolate;padding:clamp(14px,2.4vw,34px) 0 clamp(26px,3vw,44px);color:#FBF2E2}
+.opening::before{content:"";position:absolute;z-index:-2;inset:0 auto 0 50%;width:100vw;translate:-50% 0;background:#4E101D radial-gradient(ellipse 50% 92% at 74% 100%,#A83C48 0,#8A2939 36%,#651828 68%,rgba(78,16,29,0) 100%)}
+.opening h1{margin:0 0 16px;font-size:clamp(3.1rem,1.3rem + 7.2vw,6.6rem)}
+.opening :is(.intro,.intro strong){color:inherit}.opening .intro{max-width:32em}
+.opening .score .sterren{color:#F5B57F}
+.opening .stuk{position:absolute;z-index:-1;inset:0 calc(50% - 50vw) 0 auto;width:calc(50vw + 4%);overflow:hidden;display:none}
+.opening .stuk img{position:absolute;left:0;top:6%;width:min(62vw,880px);max-width:none;height:auto}
+.stap>h2{font-size:clamp(1.6rem,1.4rem + .8vw,2.1rem)}
+.stap>h2 .nr{font:540 1.75em/.8 Affiche,Fraunces,serif;color:var(--wijn);font-variant-numeric:lining-nums;margin-right:.22em}
+.taart .prijs{font-size:1.9rem}
+.totaal output{font-size:1.9rem;color:var(--wijn)}.leeg .totaal output{font-size:.94rem;color:var(--zacht)}
+body>footer{border:0;background:var(--inkt);color:#CDB9A2;padding:36px 0 calc(40px + env(safe-area-inset-bottom))}body>footer :focus-visible{outline-color:#FBF2E2}
+#bedankt{max-width:none}#bedankt>:not(.opening){max-width:640px}#bedankt h1{max-width:9em}#bedankt .stuk img{left:30%;top:20%}
+#bedankt li::before{font:540 2rem/.95 Affiche,Fraunces,serif;color:var(--wijn);font-variant-numeric:lining-nums}#bedankt li{grid-template-columns:2.4em 1fr}
+@media (min-width:600px){.taart .prijs{font-size:2.5rem}}
+@media (min-width:960px){.opening h1{margin-top:0}.opening{min-height:330px}.opening .stuk{display:block}.overzicht{margin-top:36px}}
 </style>
 </head>
 <body>
@@ -169,16 +195,19 @@ footer p+p{margin-top:8px}
 
 <main class="vak">
 <div id="bestel">
-  <h1>Bestel je appeltaart</h1>
-  <p class="intro">Ik lever op <strong data-levering="datum">de tweede zaterdag van de maand</strong><span data-levering="ook"></span>. Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>. Je krijgt de taart bevroren en voorgesneden.</p>
+  <div class="opening">
+  <h1 class="affiche">Bestel je <mark>appeltaart</mark></h1>
+  <p class="intro">Ik lever op <strong data-levering="datum">de tweede zaterdag van de maand</strong><span data-levering="ook"></span>. Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>. Je krijgt de taart <mark>bevroren en voorgesneden</mark>.</p>
   <p class="score"><svg class="sterren" viewBox="0 0 108 20" role="img" aria-label="5 van de 5 sterren"><path transform="translate(0)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(22)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(44)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(66)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(88)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>5,0 op Google, uit 4 reviews</p>
   <p class="intro" id="via-cadeau" style="margin-top:14px" hidden><strong>Je komt via een bekende.</strong> Bestel je voor het eerst een hele taart? Dan krijg je er een stuk bij cadeau, en diegene ook.</p>
+  <div class="stuk" aria-hidden="true"><picture><source type="image/avif" srcset="assets/hero-breed-1300.avif 1300w, assets/hero-breed-2200.avif 2200w" sizes="880px"><img class="" src="assets/hero-breed-1300.webp" width="2700" height="2000" alt=""></picture></div>
+  </div>
   <noscript><p class="melding">Dit formulier heeft JavaScript nodig. Mail je bestelling anders naar <a href="mailto:info@taartlab.nl">info@taartlab.nl</a>.</p></noscript>
 
   <form id="formulier" action="https://formspree.io/f/xppznqyk" method="POST" novalidate>
     <div>
       <fieldset class="stap" id="v-product" style="margin-top:32px">
-        <h2 id="k-product">1. Kies je taart</h2>
+        <h2 id="k-product"><span class="nr">1</span>Kies je taart</h2>
         <div class="taarten" role="radiogroup" aria-labelledby="k-product">
           <label class="taart">
             <img src="assets/bestel-half.webp" width="238" height="500" alt="">
@@ -212,7 +241,7 @@ footer p+p{margin-top:8px}
       </fieldset>
 
       <div class="stap">
-        <h2 id="k-wijze">2. Ophalen of bezorgen</h2>
+        <h2 id="k-wijze"><span class="nr">2</span>Ophalen of bezorgen</h2>
         <fieldset id="v-wijze" aria-labelledby="k-wijze">
           <div class="lijst">
             <label class="regel"><input type="radio" name="wijze" value="ophalen"><span><b>Ophalen in Eindhoven</b><span class="hint">Le Sorelline, Vrijstraat 48</span></span><span class="kost">gratis</span></label>
@@ -242,7 +271,7 @@ footer p+p{margin-top:8px}
       </div>
 
       <div class="stap">
-        <h2>3. Je gegevens</h2>
+        <h2><span class="nr">3</span>Je gegevens</h2>
         <div class="veld"><label for="naam">Voor- en achternaam</label><input type="text" id="naam" autocomplete="name" maxlength="60"></div>
         <div class="veld"><label for="telefoon">Telefoonnummer <span class="hint">voor het betaalverzoek</span></label><input type="tel" id="telefoon" autocomplete="tel" maxlength="25"></div>
         <div class="veld"><label for="email">E-mailadres <span class="hint">voor de bevestiging</span></label><input type="email" id="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120"><p class="tip" id="mailtip" aria-live="polite" hidden>Bedoel je <button type="button" class="link"></button>?</p></div>
@@ -266,7 +295,7 @@ footer p+p{margin-top:8px}
       <div>
         <div class="melding" id="melding" role="alert" tabindex="-1" hidden></div>
         <button class="bestel" type="submit">Bestellen en betalen</button>
-        <p class="na">Je krijgt binnen een dag een betaalverzoek op je telefoon. Na je betaling is je bestelling definitief.</p>
+        <p class="na">Je krijgt <mark>binnen een dag</mark> een betaalverzoek op je telefoon. Na je betaling is je bestelling definitief.</p>
         <div class="rik"><img src="assets/bestel-rik.webp" width="112" height="112" alt="Rik van Taartlab" loading="lazy"><p>Vraag over je bestelling? Mail me op <a href="mailto:info@taartlab.nl">info@taartlab.nl</a>.<br>Rik</p></div>
         <div class="review"><svg class="sterren" viewBox="0 0 108 20" role="img" aria-label="5 van de 5 sterren"><path transform="translate(0)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(22)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(44)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(66)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(88)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><p>“Heerlijke appeltaart en hele goede service.”</p>Sascha, review op Google</div>
       </div>
@@ -275,8 +304,11 @@ footer p+p{margin-top:8px}
 </div>
 
 <div id="bedankt" hidden>
-  <h1 tabindex="-1">Dank je wel, je bestelling is binnen</h1>
+  <div class="opening">
+  <h1 tabindex="-1" class="affiche">Dank je wel, je bestelling is <mark>binnen</mark></h1>
   <p class="intro" id="b-kort"></p>
+  <div class="stuk" aria-hidden="true"><picture><source type="image/avif" srcset="assets/hero-breed-1300.avif 1300w, assets/hero-breed-2200.avif 2200w" sizes="880px"><img class="" src="assets/hero-breed-1300.webp" loading="lazy" width="2700" height="2000" alt=""></picture></div>
+  </div>
   <h2>Zo gaat het verder</h2>
   <ol>
     <li><span>Je krijgt binnen een dag een betaalverzoek op <span id="b-tel"></span>. Na je betaling is je bestelling definitief.</span></li>
