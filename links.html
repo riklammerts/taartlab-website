@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Taartlab — Links</title>
+<title>Taartlab</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
@@ -14,109 +14,49 @@
 <meta property="og:title" content="Taartlab">
 <meta property="og:description" content="Een goede appeltaart in je vriezer.">
 <meta property="og:url" content="https://taartlab.nl/links.html">
-<meta property="og:image" content="https://taartlab.nl/assets/deelbeeld.jpg">
+<meta property="og:image" content="https://taartlab.nl/assets/deelbeeld-2026.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Taartlab: de appeltaart voor in je vriezer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ivory:#FBF2E2;
-    --paper:#F6EAD4;
-    --wine:#7A2333;
-    --wine-dark:#5C1A26;
-    --espresso:#2B1B14;
-    --gold:#D9A544;
-    --line: rgba(43,27,20,0.14);
-    --shadow: 0 18px 40px -18px rgba(43,27,20,0.35);
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{
-    background:var(--ivory);
-    color:var(--espresso);
-    font-family:'Inter', sans-serif;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:48px 20px;
-  }
-  .card{
-    width:100%;
-    max-width:420px;
-    text-align:center;
-  }
-  .avatar{
-    width:92px; height:92px;
-    border-radius:50%;
-    overflow:hidden;
-    margin:0 auto 20px;
-    border:3px solid var(--paper);
-    box-shadow:var(--shadow);
-  }
-  .avatar img{width:100%; height:100%; object-fit:cover; display:block;}
-  .logo{
-    font-family:'Fraunces', serif;
-    font-weight:900;
-    font-size:1.7rem;
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    margin-bottom:8px;
-  }
-  .logo .dot{width:9px; height:9px; border-radius:50%; background:var(--wine); display:inline-block;}
-  .tagline{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:0.78rem;
-    text-transform:uppercase;
-    letter-spacing:0.04em;
-    color:var(--wine);
-    margin-bottom:38px;
-  }
-  .links{display:flex; flex-direction:column; gap:14px;}
-  .link-btn{
-    display:flex; align-items:center; justify-content:center; gap:10px;
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:100px;
-    padding:18px 24px;
-    font-weight:600;
-    font-size:1rem;
-    color:var(--espresso);
-    text-decoration:none;
-    transition:transform .2s, box-shadow .2s, background .2s;
-  }
-  .link-btn:hover{transform:translateY(-2px); box-shadow:var(--shadow); background:#F0E0BE;}
-  .link-btn.primary{
-    background:var(--espresso);
-    color:var(--ivory);
-    border-color:var(--espresso);
-  }
-  .link-btn.primary:hover{background:var(--wine);}
-  footer{
-    margin-top:44px;
-    font-size:0.78rem;
-    opacity:0.55;
-  }
-  footer a{color:inherit;}
+@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#7A2333;color:#FBF2E2;font:400 1.0625rem/1.5 Inter,system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;justify-items:center;align-content:start}
+main{width:100%;max-width:480px}
+picture img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 42%}
+.in{padding:26px 20px 28px}
+.logo{font:700 1.3rem/1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+h1{font:500 2.35rem/1.03 Fraunces,Georgia,serif;letter-spacing:-.025em;margin:14px 0 10px;text-wrap:balance}
+.dag{color:#EBC9C4}.dag strong{color:#FBF2E2;font-weight:600}
+nav{margin-top:22px}
+nav a{display:flex;color:inherit;align-items:center;min-height:56px;text-decoration:none;border-top:1px solid rgba(251,242,226,.22);font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+nav a.eerst{justify-content:center;min-height:60px;margin-bottom:12px;border:0;border-radius:6px;background:#FBF2E2;color:#7A2333}
+:focus-visible{outline:3px solid #FBF2E2;outline-offset:3px}
+footer{font-size:.9rem;color:#EBC9C4;border-top:1px solid rgba(251,242,226,.22);padding-top:18px}
+footer a{color:inherit}
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="avatar"><img src="assets/rik-founder.jpg" alt="Rik, oprichter van Taartlab" loading="lazy"></div>
-    <div class="logo"><span class="dot"></span>Taartlab</div>
-    <div class="tagline">Appeltaart-fan &middot; getest op duizenden fietskilometers</div>
-
-    <div class="links">
-      <a href="https://taartlab.nl/bestellen.html?v=2" class="link-btn primary">🍰 Bestel een taart</a>
-      <a href="https://taartlab.nl" class="link-btn">🌐 Naar de website</a>
-      <a href="https://instagram.com/taartlab.nl" target="_blank" rel="noopener" class="link-btn">📸 Volg ons op Instagram</a>
-      <a href="mailto:info@taartlab.nl" class="link-btn">✉️ Stuur een mail</a>
-    </div>
-
-    <footer>&copy; 2026 Taartlab &mdash; een project van <a href="#">De Loor Studio</a></footer>
+<main>
+  <picture><source type="image/avif" srcset="assets/punt-860.avif 860w, assets/punt-1290.avif 1290w" sizes="(max-width:480px) 100vw, 480px"><img src="assets/punt-860.jpg" width="860" height="880" alt="Een punt Taartlab-appeltaart op een bord"></picture>
+  <div class="in">
+    <p class="logo">Taartlab</p>
+    <h1>Altijd een goede appeltaart in huis.</h1>
+    <p class="dag">Ik lever op <strong data-levering="datum">de tweede zaterdag van de maand</strong>. Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>.</p>
+    <nav aria-label="Links">
+      <a class="eerst" href="/bestellen.html?v=2">Bestel een taart</a>
+      <a href="/">Bekijk de taart</a>
+      <a href="/kantoor/">Appeltaart voor op het werk</a>
+      <a href="https://instagram.com/taartlab.nl" target="_blank" rel="noopener">Volg me op Instagram</a>
+      <a href="mailto:info@taartlab.nl">Stuur een mail</a>
+    </nav>
+    <footer>© 2026 Taartlab, een project van <a href="https://deloor.studio">De Loor Studio</a></footer>
   </div>
+</main>
+<script src="/levering.js?v=10"></script>
 </body>
 </html>

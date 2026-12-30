@@ -37,23 +37,22 @@ header('Content-Type: text/html; charset=utf-8');
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Fraunces;src:url(/assets/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#FBF2E2;color:#2B1B14;font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 22px}
   main{width:100%;max-width:430px;text-align:center}
   .logo{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:.02em;color:#7A2333;font-size:1rem;text-decoration:none}
-  h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2rem;line-height:1.15;margin:22px 0 12px}
-  h1 em{color:#7A2333}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:2.3rem;line-height:1.15;margin:22px 0 12px}
+  h1 em{color:#7A2333;font-style:normal}
   p{margin:0 0 14px}
-  .knop{display:block;width:100%;margin:26px 0 10px;background:#7A2333;color:#FBF2E2;text-decoration:none;font-weight:600;font-size:1.05rem;padding:17px 22px;border-radius:999px;box-shadow:0 6px 18px rgba(122,35,51,.22)}
+  .knop{display:block;width:100%;margin:26px 0 10px;background:#7A2333;color:#FBF2E2;text-decoration:none;font-weight:600;font-size:1.05rem;padding:17px 22px;border-radius:6px;}
   .knop:active{transform:translateY(1px)}
   .klein{font-size:.9rem;opacity:.78}
   .los{margin-top:34px;padding-top:26px;border-top:1px solid rgba(43,27,20,.14)}
   .los h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.2rem;margin:0 0 6px}
-  .tweede{display:inline-block;margin-top:8px;color:#7A2333;font-weight:600;text-decoration:none;border:1.5px solid #7A2333;padding:12px 20px;border-radius:999px}
+  .tweede{display:inline-block;margin-top:8px;color:#7A2333;font-weight:600;text-decoration:none;border:1.5px solid #7A2333;padding:12px 20px;border-radius:6px}
 </style>
 </head>
 <body>

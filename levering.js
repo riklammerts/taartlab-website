@@ -31,7 +31,7 @@ var LEVERING = {
     zet('d',Math.floor(r/864e5)); zet('u',Math.floor(r%864e5/36e5)); zet('m',Math.floor(r%36e5/6e4));
   }
   tick(); setInterval(tick,30000);
-  window.volgendeLevering = volgende; window.leveringIso = iso;
+  window.volgendeLevering = volgende; window.leveringIso = iso; window.leveringDeadline = deadline;
   // Tijdsloten voor een extra leverdag, of null voor de gewone zaterdag
   window.leveringSloten = function(){ var e = extraVan(volgende(new Date())); return e ? { afhalen: e.afhalen, bezorgen: e.bezorgen, avond: e.avond, ook: e.ook } : null; };
 })();
