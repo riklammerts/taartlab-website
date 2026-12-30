@@ -93,36 +93,48 @@ $rij = function ($a, $b, $vet = false) {
 $tabel = function ($in) { return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $in . '</table>'; };
 $blok = function ($in) { return '<tr><td style="padding:26px 28px 14px;border-top:1px solid #E3D5BD">' . $in . '</td></tr>'; };
 $vast = function ($s) use ($h) { return '<span style="white-space:nowrap">' . $h($s) . '</span>'; };
-$klein = function ($s) { return '<br><span style="font-size:14px;color:#6A564A">' . $s . '</span>'; };
-$mail = function ($titel, $voorproef, $in) use ($h) {
-  return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>' . $h($titel) . '</title><style>a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important}</style></head>'
-    . '<body style="margin:0;padding:0;background:#FBF2E2"><div style="display:none;max-height:0;overflow:hidden">' . $h($voorproef) . '</div>'
-    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF2E2"><tr><td align="center" style="padding:20px 10px">'
-    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FFFBF4;font-family:Arial,Helvetica,sans-serif">' . $in . '</table></td></tr></table></body></html>';
+$klein = function ($s) { return '<br><span class="tz" style="font-size:14px;color:#6A564A">' . $s . '</span>'; };
+// Donkere modus: eigen warme kleuren. Apple Mail leest prefers-color-scheme, Outlook zet data-ogsc en data-ogsb op de pagina.
+$donker = ['.tb' => 'background:#1B110C', '.tk' => 'background:#2B1B14', '.tl' => 'background:#3A271D', '.tk td' => 'border-color:#5A4436', '.tk td,.tk p,.tk h1,.tk h2,.tk span,.tk strong' => 'color:#F6EAD4', '.tk .tz,.tk .tz span' => 'color:#CDB9A2', '.tk .tn' => 'color:#E0A468',
+  '.tk a' => 'color:#F2B6BD', '.tk .tw' => 'background:#8F2C3F;color:#FFF8EC', '.tk .to' => 'border-color:#F2B6BD', '.tk .td a' => 'color:inherit'];
+$css = ''; $cssOutlook = '';
+foreach ($donker as $kies => $stijl) {
+  $stijl = str_replace(';', '!important;', $stijl) . '!important';
+  $css .= "{$kies}{{$stijl}}";
+  foreach (explode(',', $kies) as $een) $cssOutlook .= "[data-ogsc] {$een},[data-ogsb] {$een}{{$stijl}}";
+}
+$css = '.td a,a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important}@media (prefers-color-scheme:dark){' . $css . '}' . $cssOutlook;
+// Onzichtbaar teken in datums en tijden, anders maken mailapps er blauwe agendalinks van
+$dt = function ($s) use ($h) { return '<span class="td">' . preg_replace('/(\d)(?=[ :])/u', '$1&zwnj;', $h($s)) . '</span>'; };
+$mail = function ($titel, $voorproef, $in) use ($h, $css) {
+  return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="supported-color-schemes" content="light dark"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>' . $h($titel) . '</title><style>' . $css . '</style></head>'
+    . '<body class="tb" style="margin:0;padding:0;background:#FBF2E2"><div style="display:none;max-height:0;overflow:hidden">' . $h($voorproef) . '</div>'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="tb" style="background:#FBF2E2"><tr><td align="center" style="padding:20px 10px">'
+    . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="tk" style="max-width:560px;background:#FFFFFF;font-family:Arial,Helvetica,sans-serif">' . $in . '</table></td></tr></table></body></html>';
 };
 $stap = function ($nr, $in) {
-  return '<tr><td width="30" style="padding:11px 0;border-top:1px solid #E3D5BD;vertical-align:top;font-family:Georgia,serif;font-size:20px;line-height:1.25;color:#8F5420">' . $nr . '</td><td style="padding:11px 0;border-top:1px solid #E3D5BD;font-size:16px;line-height:1.55;color:#2B1B14">' . $in . '</td></tr>';
+  return '<tr><td width="30" class="tn" style="padding:11px 0;border-top:1px solid #E3D5BD;vertical-align:top;font-family:Georgia,serif;font-size:20px;line-height:1.25;color:#8F5420">' . $nr . '</td><td style="padding:11px 0;border-top:1px solid #E3D5BD;font-size:16px;line-height:1.55;color:#2B1B14">' . $in . '</td></tr>';
 };
 $html = $mail('Je bestelling bij Taartlab', 'Je krijgt binnen een dag een betaalverzoek van ' . $euro($totaal) . '.',
   '<tr><td style="padding:22px 28px 0;font-family:Georgia,serif;font-size:22px;font-weight:bold;color:#2B1B14">Taartlab</td></tr>'
   . '<tr><td align="center" style="padding:18px 28px 0"><img src="https://taartlab.nl/assets/mail/' . ($hele ? 'mail-taart.png' : 'mail-halve.png') . '" width="220" height="220" alt="' . ($hele ? 'Hele' : 'Halve') . ' appeltaart van bovenaf" style="display:block;width:220px;height:220px;border:0"></td></tr>'
   . '<tr><td style="padding:18px 28px 26px"><h1 style="margin:0 0 10px;font-family:Georgia,serif;font-weight:normal;font-size:30px;line-height:1.2;color:#2B1B14">Dank je wel, ' . $h($voornaam) . '</h1>'
   . "<p style=\"{$al}\">Ik heb je bestelling ontvangen. Zo gaat het verder:</p>"
-  . $tabel($stap(1, '<strong>Je krijgt binnen een dag een betaalverzoek van ' . $euro($totaal) . '</strong> op ' . $vast($tel) . '. Na je betaling is je bestelling definitief.' . ($omschrijving ? $klein('Er staat bij: ' . $h($omschrijving)) : ''))
-    . $stap(2, ($l[1] ? 'Ik bezorg je taart op ' : 'Je haalt je taart op bij Le Sorelline op ') . '<strong>' . $h($datum) . '</strong>, ' . $h(explode(' (', $tijd)[0]) . ' ' . $vast('(' . explode(' (', $tijd)[1]) . '.' . $klein($l[1] ? $h($adres) : 'Vrijstraat 48, Eindhoven. <a href="' . $h($kaart) . "\" style=\"{$link}\">Bekijk op de kaart</a>"))
+  . $tabel($stap(1, '<strong>Je krijgt binnen een dag een betaalverzoek van ' . $euro($totaal) . '</strong> op ' . $vast($tel) . '. Na je betaling is je bestelling definitief.' . ($omschrijving ? $klein('Er staat bij: ' . $dt($omschrijving)) : ''))
+    . $stap(2, ($l[1] ? 'Ik bezorg je taart op ' : 'Je haalt je taart op bij Le Sorelline op ') . '<strong>' . $dt($datum) . '</strong>, ' . $h(explode(' (', $tijd)[0]) . ' <span style="white-space:nowrap">' . $dt('(' . explode(' (', $tijd)[1]) . '</span>' . '.' . $klein($l[1] ? $h($adres) : 'Vrijstraat 48, Eindhoven. <a href="' . $h($kaart) . "\" style=\"{$link}\">Bekijk op de kaart</a>"))
     . $stap(3, 'Leg de taart thuis meteen in de vriezer. Hij is bevroren.'))
   . '<p style="margin:12px 0 0;font-size:16px;line-height:1.6;color:#2B1B14">Klopt je nummer, adres of tijd niet? Antwoord dan op deze mail.</p></td></tr>'
   . $blok("<h2 style=\"{$kopje}\">Je bestelling</h2>" . $tabel(
       $rij($h($taart) . $klein($stuks . ' punten, bevroren en voorgesneden'), $euro($n * $p[1])) . $rij($l[1] ? $h($l[0]) : 'Ophalen in Eindhoven', $l[1] ? $euro($l[1]) : 'gratis')
       . ($punten ? $rij($punten . ' gratis ' . ($punten === 1 ? 'taartpunt' : 'taartpunten') . ' van je stempelkaart', '€0,00') : '') . $rij('Totaal, inclusief btw', $euro($totaal), true))
-    . ($bestelnr ? '<p style="margin:4px 0 12px;font-size:14px;line-height:1.5;color:#6A564A">Bestelnummer ' . $h($bestelnr) . '</p>' : ''))
+    . ($bestelnr ? '<p class="tz" style="margin:4px 0 12px;font-size:14px;line-height:1.5;color:#6A564A">Bestelnummer ' . $h($bestelnr) . '</p>' : ''))
   . $blok("<h2 style=\"{$kopje}\">Zin in taart?</h2><p style=\"{$al}\">Ontdooi hem minimaal 12 uur in de koelkast, met de doos open. Daarna blijft hij gekoeld nog 3 dagen goed. Vries hem niet opnieuw in.</p>"
     . "<p style=\"{$al}\"><strong>Haast?</strong> Zet hem bevroren ongeveer 15 minuten in de oven op 180 graden en laat hem daarna 30 minuten rusten.</p>"
     . "<p style=\"{$al}\"><strong>Allergenen:</strong> bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten. <a href=\"https://taartlab.nl/bestellen.html\" style=\"{$link}\">Bekijk alle ingrediënten</a></p>")
-  . $blok("<h2 style=\"{$kopje}\">Verdien er een taartpunt bij</h2><p style=\"{$al}\">Stuur Taartlab door naar iemand die ook gek is op appeltaart. Bestelt diegene vóór " . $h($deadline) . ', 23:59 voor het eerst een hele taart en noemt jouw naam? Dan krijgen jullie allebei een gratis punt, al bij deze levering.</p>'
-    . '<p style="margin:0 0 14px"><a href="' . $h($deelLink) . "\" style=\"{$knop}border:1px solid #7A2333;color:#7A2333\">Stuur door via WhatsApp</a></p>")
+  . $blok("<h2 style=\"{$kopje}\">Verdien er een taartpunt bij</h2><p style=\"{$al}\">Stuur Taartlab door naar iemand die ook gek is op appeltaart. Bestelt diegene vóór " . $dt($deadline . ', 23:59') . ' voor het eerst een hele taart en noemt jouw naam? Dan krijgen jullie allebei een gratis punt, al bij deze levering.</p>'
+    . '<p style="margin:0 0 14px"><a class="to" href="' . $h($deelLink) . "\" style=\"{$knop}border:1px solid #7A2333;color:#7A2333\">Stuur door via WhatsApp</a></p>")
   . $blok("<p style=\"{$al}\">Groet,<br>Rik van Taartlab</p>")
-  . '<tr><td style="padding:18px 28px;background:#F6EAD4;font-size:13px;line-height:1.6;color:#5A483F">Taartlab is onderdeel van De Loor Studio<br>Vrachelsedijk 81, 4904 TA Oosterhout, KvK 89193423<br>Btw-nummer NL004706414B16<br><a href="mailto:info@taartlab.nl" style="color:#5A483F">info@taartlab.nl</a></td></tr>');
+  . '<tr><td class="tl tz" style="padding:18px 28px;background:#F6EAD4;font-size:13px;line-height:1.6;color:#5A483F">Taartlab is onderdeel van De Loor Studio<br>Vrachelsedijk 81, 4904 TA Oosterhout<br>KvK 89193423<br>Btw-nummer NL004706414B16<br><a href="mailto:info@taartlab.nl" style="color:#5A483F">info@taartlab.nl</a></td></tr>');
 
 // ---------- Mail aan Rik: eerst wat hij moet doen ----------
 $wa = preg_replace('/\D/', '', str_replace('(0)', '', $tel));
@@ -137,11 +149,11 @@ $tip = $code !== '' ? $code . ' (' . ($via === 'zelf ingevuld of geen' ? 'zelf i
 $rikTekst = 'Betaalverzoek: ' . $euro($totaal) . ($omschrijving ? "\nOmschrijving: {$omschrijving}" : '') . "\nWhatsApp: {$waLink}\n\n" . ($letop ? 'LET OP: ' . implode("\nLET OP: ", $letop) . "\n\n" : '')
   . "{$naam}\n{$tel}\n{$email}\n\n{$taart}: " . $euro($n * $p[1]) . "\n" . ($l[1] ? 'Bezorgen: ' . $euro($l[1]) . "\n" : '') . 'Totaal: ' . $euro($totaal) . "\n\n{$datum}, {$tijd}\n{$l[0]}" . ($l[1] ? "\n{$adres}\nRoute: {$kaart}" : '') . "\n\nGetipt door / code: {$tip}\n" . ($bestelnr ? "Bestelnummer: {$bestelnr}\n" : '') . ($beheer ? "Beheer: {$beheer}\n" : '');
 $rikHtml = $mail('Nieuwe bestelling', $euro($totaal) . ', ' . $datum . ', ' . $tijd,
-  '<tr><td style="padding:26px 28px 22px"><h1 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:normal;font-size:27px;line-height:1.25;color:#2B1B14">Stuur ' . $h($voornaam) . ' een betaalverzoek van ' . $euro($totaal) . '</h1>'
-  . ($omschrijving ? "<p style=\"{$al}\">Omschrijving om te kopiëren:<br><strong>" . $h($omschrijving) . '</strong></p>' : '')
-  . '<p style="margin:0"><a href="' . $h($waLink) . "\" style=\"{$knop}background:#7A2333;color:#FFF8EC\">WhatsApp " . $h($voornaam) . '</a></p></td></tr>'
-  . ($letop ? '<tr><td style="padding:16px 28px;background:#F6EAD4;font-size:16px;line-height:1.55;color:#2B1B14"><strong>Let op</strong><br>' . implode('<br><br>', array_map($h, $letop)) . '</td></tr>' : '')
-  . $blok("<h2 style=\"{$kopje}\">" . ($l[1] ? 'Bezorgen' : 'Ophalen') . '</h2>' . "<p style=\"{$al}\"><strong>" . $h(ucfirst($datum)) . '</strong><br>' . $h($moment) . '<br>' . ($l[1] ? $h($adres) . '<br><a href="' . $h($kaart) . "\" style=\"{$link}\">Open in Google Maps</a>" : 'Vrijstraat 48, Eindhoven') . '</p>')
+  '<tr><td style="padding:26px 28px 22px"><h1 style="margin:0 0 12px;font-size:23px;line-height:1.3;color:#2B1B14">Stuur ' . $h($voornaam) . ' een betaalverzoek van ' . $euro($totaal) . '</h1>'
+  . ($omschrijving ? "<p style=\"{$al}\">Omschrijving om te kopiëren:<br><strong class=\"td\">" . $h($omschrijving) . '</strong></p>' : '')
+  . '<p style="margin:0"><a class="tw" href="' . $h($waLink) . "\" style=\"{$knop}background:#7A2333;color:#FFF8EC\">WhatsApp " . $h($voornaam) . '</a></p></td></tr>'
+  . ($letop ? '<tr><td class="tl" style="padding:16px 28px;background:#F6EAD4;font-size:16px;line-height:1.55;color:#2B1B14"><strong>Let op</strong><br>' . implode('<br><br>', array_map($h, $letop)) . '</td></tr>' : '')
+  . $blok("<h2 style=\"{$kopje}\">" . ($l[1] ? 'Bezorgen' : 'Ophalen') . '</h2>' . "<p style=\"{$al}\"><strong>" . $dt(ucfirst($datum)) . '</strong><br>' . $dt($moment) . '<br>' . ($l[1] ? $h($adres) . '<br><a href="' . $h($kaart) . "\" style=\"{$link}\">Open in Google Maps</a>" : 'Vrijstraat 48, Eindhoven') . '</p>')
   . $blok("<h2 style=\"{$kopje}\">Bestelling</h2>" . $tabel($rij($h($taart), $euro($n * $p[1])) . ($l[1] ? $rij($h($l[0]), $euro($l[1])) : '') . $rij('Totaal', $euro($totaal), true)))
   . $blok("<h2 style=\"{$kopje}\">Klant</h2><p style=\"{$al}\">" . $h($naam) . '<br><a href="tel:+' . $h($wa) . "\" style=\"{$link}\">" . $h($tel) . '</a><br><a href="mailto:' . $h($email) . "\" style=\"{$link}\">" . $h($email) . '</a><br>Getipt door: ' . $h($tip) . '</p>'
     . ($bestelnr ? "<p style=\"{$al}\">Bestelnummer " . $h($bestelnr) . ($beheer ? '<br><a href="' . $h($beheer) . "\" style=\"{$link}\">Open het beheer</a>" : '') . '</p>' : '')));
