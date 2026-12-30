@@ -139,7 +139,7 @@ $html = $mail('Je bestelling bij Taartlab', 'Je krijgt binnen een dag een betaal
 // ---------- Mail aan Rik: eerst wat hij moet doen ----------
 $wa = preg_replace('/\D/', '', str_replace('(0)', '', $tel));
 $wa = strncmp($wa, '00', 2) === 0 ? substr($wa, 2) : (strncmp($wa, '0', 1) === 0 ? '31' . substr($wa, 1) : $wa);
-$waLink = 'https://wa.me/' . $wa . '?text=' . rawurlencode("Hoi {$voornaam}, dank je wel voor je bestelling bij Taartlab: {$taart}, {$datum}. Hierbij het betaalverzoek van " . $euro($totaal) . ":\n\n\n\nGeniet er straks van!\nGroetjes, Rik van Taartlab 🥧");
+$waLink = 'https://wa.me/' . $wa . '?text=' . rawurlencode("Hoi {$voornaam}, dank je wel voor je bestelling bij Taartlab: {$taart}, {$datum}. Hierbij het betaalverzoek van " . $euro($totaal) . ":\n\n\n\nMaak alvast een plekje vrij in je vriezer.\n\nSmakelijke groet,\nRik van Taartlab 🥧");
 $beheer = $bestelnr && !empty($cfg['base_url']) ? rtrim($cfg['base_url'], '/') . '/beheer/bestellingen.php' : '';
 $letop = [];
 if ($dbfout) $letop[] = 'Niet in het beheer gezet. Voeg deze bestelling daar zelf toe.';
