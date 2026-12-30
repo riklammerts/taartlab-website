@@ -4,7 +4,7 @@ import { maakTaart, H } from './taart.mjs';
 
 const $ = s => document.querySelector(s), klem = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const glad = (a, b, x) => { const t = klem((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-const html = document.documentElement, doek = $('#doek3d'), canvas = $('#taart3d'), verhaal = $('#binnenkijken'), schaal = $('#schaal'), labels = [...document.querySelectorAll('.wijs')];
+const html = document.documentElement, doek = $('#doek3d'), canvas = $('#taart3d'), verhaal = $('#hero'), toneel = $('.toneel'), stil = $('.stil3d'), schaal = $('#schaal'), labels = [...document.querySelectorAll('.wijs')];
 const rustig = matchMedia('(prefers-reduced-motion: reduce)'), smal = matchMedia('(max-width: 900px)');
 const uitval = () => { html.classList.remove('kan3d', 'is3d'); };
 
@@ -40,33 +40,34 @@ async function start() {
   function beeld(cx, cy, rad) { cam.fov = 2 * Math.atan(h / (2 * rad * AF)) * 180 / Math.PI; cam.aspect = b / h; cam.setViewOffset(b, h, b / 2 - cx, h / 2 - cy, b, h); cam.updateProjectionMatrix(); }
 
   function zet(dt) {
-    const stil = rustig.matches, vb = verhaal.getBoundingClientRect(), cb = canvas.getBoundingClientRect(), sb = schaal.getBoundingClientRect();
-    const doelP = -vb.top / Math.max(1, vb.height - h), k = stil ? 1 : 1 - Math.exp(-dt * 9), kz = stil ? 1 : 1 - Math.exp(-dt * 5);
+    const kalm = rustig.matches, vb = verhaal.getBoundingClientRect(), cb = canvas.getBoundingClientRect(), sb = schaal.getBoundingClientRect();
+    const doelP = -vb.top / Math.max(1, vb.height - h), k = kalm ? 1 : 1 - Math.exp(-dt * 9), kz = kalm ? 1 : 1 - Math.exp(-dt * 5);
     p = p === null ? doelP : p + (doelP - p) * k; const q = klem(p);
     // landing: van het midden van het toneel naar de plek in de kiezer
-    const na = klem((-vb.top - (vb.height - h)) / Math.max(1, h * .62)); land += (glad(0, 1, na) - land) * (stil ? 1 : 1 - Math.exp(-dt * 14));
+    const na = klem((-vb.top - (vb.height - h)) / Math.max(1, h * .62)); land += (glad(0, 1, na) - land) * (kalm ? 1 : 1 - Math.exp(-dt * 14));
     mx += (tx - mx) * kz; my += (ty - my) * kz;
-    const uit = glad(.34, .6, q) * (1 - glad(.86, 1, q)), S = smal.matches;
-    const r0 = S ? Math.min(b * .44, h * .3) : Math.min(b * .29, h * .46);
-    const cx = mix(S ? b * .5 : b * .62, S ? b * .5 : b * .6, uit), cy = mix(S ? h * .6 : h * .56, S ? h * .56 : h * .5, uit), rad = r0 * mix(1, S ? .92 : .96, uit);
+    const uit = glad(.16, .52, q) * (1 - glad(.86, 1, q)), S = smal.matches;
+    // de plek van de taart in de hero komt uit de opmaak: dezelfde als die van het stilstaande beeld
+    const ib = stil.getBoundingClientRect(), tb = toneel.getBoundingClientRect(), r0 = ib.width / 2.7, r1 = S ? Math.min(b * .42, h * .29) : Math.min(b * .285, h * .45);
+    const cx = mix(ib.left - tb.left + ib.width / 2, S ? b * .5 : b * .625, uit), cy = mix(ib.top - tb.top + ib.height / 2, S ? h * .56 : h * .5, uit), rad = mix(r0, r1, uit);
     beeld(mix(cx, sb.left + sb.width / 2 - cb.left, land), mix(cy, sb.top + sb.height / 2 - cb.top, land), mix(rad, sb.width * .485, land));
     // halve of hele taart
     const wilHalf = $('#m-halve').checked && land > .4 ? 1 : 0; half += (wilHalf - half) * kz;
     if (half > .02 || wilHalf) { const rond = Math.round(los / (2 * Math.PI)) * 2 * Math.PI; if (!sleep) { vaart = 0; los += (rond - los) * kz; } }
     if (!sleep) { los += vaart * dt; vaart *= Math.exp(-dt * 2.4); if (Math.abs(vaart) < .01) vaart = 0; }
-    const hoek = mix(mix(.44, .5, uit), 1.13, Math.max(land, glad(.9, 1, q) * .25));
+    const hoek = mix(mix(S ? .74 : .46, .5, uit), 1.13, Math.max(land, glad(.9, 1, q) * .25));
     kantel.rotation.set(hoek + my * .05, 0, 0); kantel.rotation.z = -mx * .02;
-    draai.rotation.y = mix(mix(1.15, .1, glad(-.6, .45, p)), 0, Math.max(land, 0)) + los + mx * .07 * (1 - half);
+    draai.rotation.y = mix(mix(1.15, .1, glad(-.12, .42, p)), 0, Math.max(land, 0)) + los + mx * .07 * (1 - half);
     // de punt schuift naar voren en laat zijn snijkant zien
     held.position.set(0, 0, 0); held.quaternion.identity(); held.scale.setScalar(1);
     if (uit > 0) { const s1 = glad(0, .55, uit), s2 = glad(.25, 1, uit), terug = -draai.rotation.y;
       V.set(S ? 0 : -.12, H / 2 + .34, S ? 1.42 : 1.34).applyAxisAngle(W2.set(0, 1, 0), terug); V.lerpVectors(huis, V, s2); V.x += Math.sin(hm) * .3 * s1 * (1 - s2); V.z -= Math.cos(hm) * .3 * s1 * (1 - s2);
       E.set(-.36 * s2, terug * s2 + (hm - 1.25) * s2, 0, 'XYZ'); Q.setFromEuler(E); const sch = mix(1, S ? 1.12 : 1.22, s2);
       held.quaternion.copy(Q); held.scale.setScalar(sch); held.position.copy(huis).multiplyScalar(-sch).applyQuaternion(Q).add(V); }
-    punten.forEach(o => { if (!o.userData.x) return; const i = o.userData.k - 5, kt = stil ? 1 : 1 - Math.exp(-dt * (4.2 + i * .9)); kruim[i] += (wilHalf - kruim[i]) * kt; const w = kruim[i], m = o.userData.mid; o.visible = w < .97; o.position.set(Math.sin(m) * w * .75, w * .5, -Math.cos(m) * w * .75); o.scale.setScalar(Math.max(.001, 1 - w * w)); });
+    punten.forEach(o => { if (!o.userData.x) return; const i = o.userData.k - 5, kt = kalm ? 1 : 1 - Math.exp(-dt * (4.2 + i * .9)); kruim[i] += (wilHalf - kruim[i]) * kt; const w = kruim[i], m = o.userData.mid; o.visible = w < .97; o.position.set(Math.sin(m) * w * .75, w * .5, -Math.cos(m) * w * .75); o.scale.setScalar(Math.max(.001, 1 - w * w)); });
     lijn.opacity = glad(.5, 1, half); plekken.visible = half > .4; grond.material.opacity = mix(.5, .27, land);
     // aanwijzers blijven aan de punt vast
-    const toon = uit > .93; doek.classList.toggle('open3d', toon); doek.classList.toggle('zweeft', na > 0 && land < .82); verhaal.dataset.deel = q > .3 ? '2' : '1';
+    const toon = uit > .93; doek.classList.toggle('open3d', toon); doek.classList.toggle('zweeft', na > 0 && land < .82); verhaal.dataset.deel = q < .12 ? '1' : uit > .7 || q > .6 ? '2' : '0';
     if (uit > .5) { scene.updateMatrixWorld(true); labels.forEach(l => { const f = +l.dataset.f, a = hm - .302, g = +l.dataset.g; V.set(Math.sin(a) * f, g, -Math.cos(a) * f); held.localToWorld(V); V.project(cam); l.style.transform = `translate(${((V.x + 1) / 2 * b).toFixed(1)}px,${((1 - V.y) / 2 * h).toFixed(1)}px)`; }); }
     r.render(scene, cam);
     return Math.abs(doelP - p) > .0004 && p > -1.2 && p < 2.5 || Math.abs(glad(0, 1, na) - land) > .0006 || Math.abs(wilHalf - half) > .002 || kruim.some(w => Math.abs(w - wilHalf) > .002) || vaart || sleep || Math.abs(tx - mx) + Math.abs(ty - my) > .003 || (half > .02 && Math.abs(los - Math.round(los / 6.28319) * 6.28319) > .002);
@@ -78,11 +79,12 @@ async function start() {
 
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); dood = true; uitval(); });
   maat(); p = -1; await r.compileAsync(scene, cam).catch(() => {}); zet(1); punten.forEach(o => { o.visible = true; }); p = null; zet(1);
+  if (!rustig.matches && scrollY < 40) vaart = -.55; // één klein zetje: hij leeft
   html.classList.add('is3d');
   addEventListener('scroll', wek, { passive: true }); addEventListener('resize', wek); document.addEventListener('visibilitychange', wek); document.querySelectorAll('input[name=maat]').forEach(i => i.addEventListener('change', wek)); rustig.addEventListener('change', wek);
   if (matchMedia('(hover:hover) and (pointer:fine)').matches && !rustig.matches) doek.addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; wek(); }), doek.addEventListener('pointerleave', () => { tx = ty = 0; wek(); });
   // draaien: zijwaarts slepen draait, omhoog en omlaag blijft gewoon scrollen
-  [schaal, verhaal.querySelector('.toneel')].forEach(el => { el.style.touchAction = 'pan-y'; let x0 = 0, t0 = 0, weg = 0;
+  [schaal, toneel].forEach(el => { el.style.touchAction = 'pan-y'; let x0 = 0, t0 = 0, weg = 0;
     el.addEventListener('pointerdown', e => { if (e.button || e.target.closest('a,label')) return; sleep = e.pointerId; x0 = e.clientX; t0 = e.timeStamp; weg = 0; vaart = 0; });
     el.addEventListener('pointermove', e => { if (sleep !== e.pointerId) return; const dx = e.clientX - x0, d = dx / Math.max(160, el.clientWidth) * (el === schaal ? 3.4 : 5) * (half > .3 ? .3 : 1); weg += Math.abs(dx); if (weg > 6 && !el.hasPointerCapture(sleep)) el.setPointerCapture(sleep); los += d; vaart = mix(vaart, d / Math.max(.008, (e.timeStamp - t0) / 1000), .35); x0 = e.clientX; t0 = e.timeStamp; if (weg > 40) schaal.classList.add('gedraaid'); wek(); });
     ['pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, e => { if (sleep !== e.pointerId) return; sleep = null; vaart = e.timeStamp - t0 > 90 ? 0 : klem(vaart, -7, 7); if (rustig.matches) vaart = 0; wek(); })); });
