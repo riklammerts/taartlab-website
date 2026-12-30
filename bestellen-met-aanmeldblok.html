@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appeltaart bestellen | Taartlab</title>
+<link rel="canonical" href="https://taartlab.nl/bestellen.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="Bestel een halve (€19,50) of hele appeltaart (€36,50), diepgevroren en voorgesneden. Ophalen in Eindhoven of bezorgd in Eindhoven, Oosterhout en Breda. Betalen via een betaalverzoek.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taartlab">
+<meta property="og:title" content="Deze appeltaart moet je proeven">
+<meta property="og:description" content="Bestel een halve of hele taart, bevroren en voorgesneden. Ophalen of bezorgd in Eindhoven, Oosterhout en Breda.">
+<meta property="og:url" content="https://taartlab.nl/bestellen.html">
+<meta property="og:image" content="https://taartlab.nl/assets/deelbeeld.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taartlab: de appeltaart voor in je vriezer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://taartlab.nl/assets/deelbeeld.jpg">
+<meta name="twitter:description" content="Halve of hele taart, diepgevroren en voorgesneden. Ophalen of bezorgd in Eindhoven, Oosterhout en Breda.">
+<meta name="twitter:title" content="Appeltaart bestellen bij Taartlab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF2E2;
+    --paper:#F6EAD4;
+    --wine:#7A2333;
+    --wine-dark:#5C1A26;
+    --espresso:#2B1B14;
+    --gold:#D9A544;
+    --line: rgba(43,27,20,0.14);
+    --shadow: 0 18px 40px -18px rgba(43,27,20,0.35);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--ivory);
+    color:var(--espresso);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+  }
+  h1,h2{font-family:'Fraunces', serif; font-weight:700; line-height:1.1;}
+  a{color:inherit;}
+  .wrap{max-width:640px; margin:0 auto; padding:0 24px;}
+  header{padding:24px 0; border-bottom:1px solid var(--line);}
+  .logo{font-family:'Fraunces', serif; font-weight:900; font-size:1.3rem; display:flex; align-items:center; gap:8px;}
+  .logo .dot{width:8px; height:8px; border-radius:50%; background:var(--wine); display:inline-block;}
+  main.wrap{padding:44px 24px 80px;}
+  h1{font-size:clamp(1.8rem, 4vw, 2.4rem); margin-bottom:10px;}
+  .sub{opacity:0.75; margin-bottom:36px;}
+
+  fieldset{border:none; margin-bottom:28px;}
+  legend{
+    font-weight:600; font-size:0.98rem; margin-bottom:12px;
+    display:block; width:100%;
+  }
+  .hint{font-size:0.84rem; opacity:0.74; margin-top:-8px; margin-bottom:12px;}
+  .req{color:var(--wine);font-weight:700;margin-left:2px}
+  .verplicht{font-size:0.84rem;opacity:0.7;margin:0 0 18px}
+  .foutmelding{display:block;color:#B3261E;font-size:0.88rem;font-weight:600;margin:-12px 0 16px}
+  fieldset .foutmelding{margin:10px 0 0}
+  .heeft-fout input[type="text"],.heeft-fout input[type="tel"],.heeft-fout input[type="email"],input.heeft-fout{border-color:#B3261E!important}
+  fieldset.heeft-fout .option{border-color:#E8B4AE}
+  .mailtip{display:block;font-size:0.88rem;margin:-12px 0 16px}
+  .mailtip button{all:unset;cursor:pointer;color:var(--wine);font-weight:700;text-decoration:underline}
+  .stepper{display:flex;align-items:stretch;gap:0;max-width:260px;border:1.5px solid var(--gold);border-radius:14px;overflow:hidden;background:#fff}
+  .stepper .stap{flex:0 0 72px;align-self:stretch;min-height:64px;font-size:1.8rem;line-height:1;font-weight:600;border:0;background:var(--paper);color:var(--wine,#7A2333);cursor:pointer;padding:0;margin:0;width:auto;border-radius:0}
+  .stepper .stap:active{filter:brightness(.92)}
+  .stepper .stap:disabled{opacity:.35;cursor:default}
+  .stepper input[type="number"]{flex:1;min-width:0;width:auto;border:0;border-radius:0;box-shadow:none;text-align:center;font-size:1.7rem;font-weight:700;padding:14px 0;margin:0;background:#fff;-moz-appearance:textfield;appearance:textfield}
+  .stepper input[type="number"]:focus{border:0;box-shadow:inset 0 0 0 2px var(--wine)}
+  #aantal-hint{margin-top:10px}
+  #slot-eerst{margin-top:0}
+  .options[hidden]{display:none!important}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  #thanks .hl{color:var(--wine);font-weight:600}
+  #thanks em.hl{font-style:italic;font-weight:inherit}
+  .bonus{position:relative;overflow:hidden}
+  .bonus::after{content:"";position:absolute;right:-38px;top:-38px;width:120px;height:120px;border-radius:50%;background:radial-gradient(closest-side,rgba(217,165,68,.22),transparent);pointer-events:none}
+  .bonus-tijd{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);background:#F6EAD4;border-radius:999px;padding:5px 11px;margin-bottom:10px}
+  .bonus-som{display:flex;align-items:center;gap:10px;margin:2px 0 16px;flex-wrap:wrap}
+  .bonus-som span{background:var(--paper);border-radius:12px;padding:8px 12px;font-size:.92rem}
+  .bonus-som b{color:var(--wine);font-size:1.15rem;margin-right:2px}
+  .bonus-som .plus{background:none;padding:0;font-weight:700;color:var(--gold)}
+  .knop-nieuws{display:inline-block;width:auto;background:var(--wine);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;border:0;font-size:1rem;cursor:pointer;margin:0}
+  .knop-nieuws:disabled{opacity:.6}
+  .nieuws-klaar[hidden]{display:none}
+  .nieuws-klaar{font-weight:600;color:var(--wine);margin:4px 0 0!important}
+  .deel-blok{background:#fff;border:1.5px solid var(--gold);border-radius:14px;padding:18px 20px;margin:22px 0;text-align:left}
+  .deel-blok h3{margin:0 0 6px;font-size:1.15rem}
+  .deel-blok p{margin:0 0 12px}
+  .deel-blok a.knop{display:inline-block;background:#25D366;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none}
+  label.field-label{display:block; font-weight:600; font-size:0.95rem; margin-bottom:8px;}
+  input[type="text"], input[type="tel"], input[type="email"], input[type="number"]{
+    width:100%;
+    padding:14px 16px;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    font-family:'Inter', sans-serif;
+    font-size:1rem;
+    background:#fff;
+    color:var(--espresso);
+    margin-bottom:20px;
+  }
+  input:focus{outline:none; border-color:var(--wine);}
+
+  .options{display:flex; flex-direction:column; gap:10px;}
+  .option{
+    display:flex; align-items:center; gap:12px;
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    cursor:pointer;
+    transition:border-color .2s, background .2s;
+  }
+  .option:hover{border-color:var(--wine);}
+  .option input{margin:0; accent-color:var(--wine); width:18px; height:18px; flex-shrink:0;}
+  .option.selected{border-color:var(--wine); background:rgba(122,35,51,0.05);}
+  .option .opt-label{font-weight:600; font-size:0.95rem;}
+  .option .opt-price{margin-left:auto; font-family:'IBM Plex Mono', monospace; font-size:0.9rem; color:var(--wine);}
+
+  #bezorgadres-wrap{display:none;}
+
+  button[type="submit"]{
+    width:100%;
+    background:var(--espresso);
+    color:var(--ivory);
+    border:none;
+    padding:18px;
+    border-radius:100px;
+    font-weight:600;
+    font-size:1.02rem;
+    cursor:pointer;
+    transition:background .2s;
+  }
+  button[type="submit"]:hover{background:var(--wine);}
+
+  #thanks{
+    display:none;
+    text-align:center;
+    padding:60px 0;
+  }
+  #thanks h2{font-size:1.8rem; margin-bottom:14px;}
+  #thanks p{opacity:0.78; max-width:420px; margin:0 auto 28px;}
+  #thanks a{
+    display:inline-block;
+    border:1.5px solid var(--line);
+    padding:13px 24px;
+    border-radius:100px;
+    font-weight:600;
+    text-decoration:none;
+  }
+  small.disclaimer{display:block; margin-top:14px; opacity:0.72; font-size:0.78rem; text-align:center;}
+
+  .countdown-banner{
+    background:var(--espresso);
+    color:var(--ivory);
+    border-radius:16px;
+    padding:20px 24px;
+    margin-bottom:32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .countdown-banner .txt{font-size:0.9rem; opacity:0.85;}
+  .countdown-banner .txt strong{color:var(--gold);}
+  .countdown{display:flex; gap:8px;}
+  .countdown .unit{
+    background:rgba(251,242,226,0.1);
+    border:1px solid rgba(251,242,226,0.22);
+    border-radius:8px;
+    padding:6px 10px;
+    text-align:center;
+    min-width:44px;
+  }
+  .countdown .unit .val{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1rem; font-weight:600; color:var(--ivory);
+    display:block; line-height:1;
+  }
+  .countdown .unit .lbl{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.56rem; text-transform:uppercase; letter-spacing:0.04em;
+    color:var(--gold); display:block; margin-top:3px;
+  }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Taartlab", "item": "https://taartlab.nl/"}, {"@type": "ListItem", "position": 2, "name": "Bestellen", "item": "https://taartlab.nl/bestellen.html"}]}</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="/" class="logo"><span class="dot"></span>Taartlab</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="form-view">
+    <h1>Bestel je Taartlab</h1>
+    <p class="sub">Je krijgt de taart bevroren en voorgesneden. Jij kiest zelf wanneer je hem ontdooit.</p>
+
+    <div class="countdown-banner">
+      <div class="txt">Levering op <strong data-levering="datum">de tweede zaterdag van de maand</strong><span data-levering="ook"></span>.<br>Bestellen kan tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>.</div>
+      <div class="countdown" id="countdown-order">
+        <div class="unit"><span class="val" data-levering="d">–</span><span class="lbl">dagen</span></div>
+        <div class="unit"><span class="val" data-levering="u">–</span><span class="lbl">uur</span></div>
+        <div class="unit"><span class="val" data-levering="m">–</span><span class="lbl">min</span></div>
+      </div>
+    </div>
+
+    <p id="via-cadeau" hidden style="background:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:28px;"><strong>Je komt via een bekende.</strong> Bestel je voor het eerst een hele taart? Dan krijg je er een stuk bij cadeau, en diegene ook.</p>
+    <form id="order-form" action="https://formspree.io/f/xppznqyk" method="POST" novalidate>
+      <p class="verplicht">Velden met een <span class="req" aria-hidden="true">*</span> zijn verplicht.</p>
+      <input type="hidden" name="_subject" value="Nieuwe Taartlab bestelling">
+      <input type="hidden" name="leverdatum" data-levering="iso" value="">
+      <input type="hidden" name="totaal" id="totaal-veld" value="">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+
+      <fieldset>
+        <legend>Wat wil je bestellen? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="options" id="product-options">
+          <label class="option">
+            <input type="radio" name="product" value="Halve taart (5 stuks) — €19,50" required>
+            <span class="opt-label">Halve taart (5 punten)<br><small style="font-weight:400;opacity:.75">&euro;3,90 per punt van 185 gram</small></span>
+            <span class="opt-price">€19,50</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="product" value="Hele taart (10 stuks) — €36,50" required>
+            <span class="opt-label">Hele taart (10 punten)<br><small style="font-weight:400;opacity:.75">&euro;3,65 per punt, de beste prijs</small></span>
+            <span class="opt-price">€36,50</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Hoeveel taarten?</legend>
+        <div class="stepper">
+          <button type="button" class="stap" data-stap="-1" aria-label="Een taart minder">&minus;</button>
+          <input type="number" id="aantal" name="aantal" min="1" max="10" value="1" inputmode="numeric" aria-label="Aantal taarten" required>
+          <button type="button" class="stap" data-stap="1" aria-label="Een taart meer">+</button>
+        </div>
+        <div class="hint" id="aantal-hint">Handig voor familie, buren of je werk: bestel er gerust meer tegelijk.</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ophalen of bezorgen? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="hint">Ik bezorg 's ochtends tot 5 km van Eindhoven-centrum, en 's middags en 's avonds in Oosterhout en Breda. Woon je ergens anders? Kies dan Afhalen.</div>
+        <div class="options" id="delivery-options">
+          <label class="option">
+            <input type="radio" name="delivery" value="Afhalen bij Le Sorelline in Eindhoven (Vrijstraat 48)" required>
+            <span class="opt-label">Afhalen — Vrijstraat 48, Eindhoven</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="delivery" value="Bezorgen in Eindhoven (+€3,50, binnen 5 km van het centrum)" required>
+            <span class="opt-label">Bezorgen in Eindhoven</span>
+            <span class="opt-price">+€3,50</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="delivery" value="Bezorgen in Oosterhout (+€3,50)" required>
+            <span class="opt-label">Bezorgen in Oosterhout</span>
+            <span class="opt-price">+€3,50</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="delivery" value="Bezorgen in Breda (+€3,50)" required>
+            <span class="opt-label">Bezorgen in Breda</span>
+            <span class="opt-price">+€3,50</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div id="bezorgadres-wrap">
+        <label class="field-label" for="bezorgadres">Bezorgadres <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="bezorgadres" name="bezorgadres" placeholder="Straat, huisnummer, postcode, plaats" autocomplete="street-address" maxlength="120">
+      </div>
+
+      <fieldset>
+        <legend>Welk tijdslot heeft je voorkeur op <span data-levering="datum">zaterdag</span>? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="hint" id="slot-eerst">Kies eerst hierboven of je de taart ophaalt of laat bezorgen.</div>
+        <div class="options" id="slot-opties" hidden>
+          <label class="option"><input type="radio" name="moment" value="Ochtend (10:00–12:00)" required><span class="opt-label">Ochtend (10:00–12:00)</span></label>
+          <label class="option"><input type="radio" name="moment" value="Middag (13:00–15:00)" required><span class="opt-label">Middag (13:00–15:00)</span></label>
+          <label class="option"><input type="radio" name="moment" value="Avond (17:00–19:00)" required><span class="opt-label">Avond (17:00–19:00)</span></label>
+        </div>
+      </fieldset>
+
+      <label class="field-label" for="naam">Naam <span class="req" aria-hidden="true">*</span></label>
+      <input type="text" id="naam" name="naam" autocomplete="name" maxlength="60" required>
+
+      <label class="field-label" for="telefoon">Telefoonnummer, voor het betaalverzoek <span class="req" aria-hidden="true">*</span></label>
+      <input type="tel" id="telefoon" name="telefoon" placeholder="Bijvoorbeeld 06 12345678" autocomplete="tel" maxlength="25" required>
+
+      <label class="field-label" for="email">E-mailadres, voor de bevestiging <span class="req" aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" placeholder="naam@voorbeeld.nl" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" required>
+
+      <label class="field-label" for="code">Getipt door iemand? (optioneel)</label>
+      <input type="text" id="code" name="code" maxlength="60" placeholder="Naam van wie je tipte, of je code" autocomplete="off">
+      <p class="hint">Bestel je voor het eerst een hele taart en vul je in wie je tipte? Dan krijgen jullie allebei een taartpunt cadeau.</p>
+      <input type="hidden" id="code-via" name="code_via" value="zelf ingevuld of geen">
+
+      <div id="totaal" hidden style="background:var(--paper);border-radius:14px;padding:16px 18px;margin:8px 0 16px">
+        <div id="totaal-regels" style="font-size:0.9rem"></div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin-top:6px"><span>Totaal</span><span id="totaal-bedrag"></span></div>
+      </div>
+      <p class="hint" style="margin-top:0;opacity:0.8"><strong>Allergenen:</strong> bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten.</p>
+      <details style="font-size:0.84rem;margin:-4px 0 18px"><summary style="cursor:pointer;font-weight:600">Alle ingredi&euml;nten en voedingswaarde</summary><p style="margin-top:8px">appel 50%, <b>tarwe</b>bloem, suiker, roomboter (<b>melk</b>) 7%, plantaardige olie (palm, raapzaad), water, boterconcentraat (<b>melk</b>), <b>tarwe</b>zetmeel, dextrose, scharrel<b>ei</b>, slagroom (<b>melk</b>), invertsuikerstroop, kaneel, <b>ei</b>poeder, glucosestroop, zuurteregelaars (citroenzuur, E500), rijsmiddelen (E450, natriumcarbonaat, E336), aardappelzetmeel, citroenschil, zout, emulgatoren (E471, E472b, E477, E322), <b>melk</b>eiwit, natuurlijk aroma, natuurlijke aroma's (vanille, citroen), verdikkingsmiddelen (E466, E415), voedingszuur (citroenzuur), kleurstof (caroteen), eiwitpoeder (scharrel<b>ei</b>), fructose, magere <b>melk</b>poeder, kaliumchloride, stabilisator (E407).</p><p style="margin-top:8px">Per 100 gram: energie 1247 kJ / 298 kcal, vetten 11,7 g (waarvan verzadigd 7,1 g), koolhydraten 44,5 g (waarvan suikers 27,3 g), vezels 1,7 g, eiwitten 3 g, zout 0,37 g.</p><p style="margin-top:8px">Hele taart 1850 gram, halve taart 925 gram. Bewaren bij -18&deg;C.</p></details>
+      <button type="submit">Bestellen en betalen</button>
+      <small class="disclaimer">Je betaalt via een betaalverzoek op je telefoon.</small>
+      <small class="disclaimer">Ontdooi de taart minimaal 12 uur in de koelkast, met de doos open. Daarna blijft hij gekoeld nog 3 dagen goed. Niet opnieuw invriezen.</small>
+      <small class="disclaimer">Ik gebruik je gegevens alleen voor je bestelling. Lees de <a href="privacy.html">privacyverklaring</a>.<br>Taartlab is onderdeel van De Loor Studio, Vrachelsedijk 81, 4904 TA Oosterhout. KvK 89193423. Btw-nummer NL004706414B16.</small>
+    </form>
+  </div>
+
+  <div id="thanks">
+    <h2>Dank je wel, je bestelling is <em class="hl">binnen</em></h2>
+    <p>Je krijgt binnen een dag een <span class="hl">betaalverzoek</span> op je telefoon. Na je betaling is je bestelling <span class="hl">definitief</span>.</p>
+    <p id="thanks-mail" hidden>Ik heb je ook een <span class="hl">bevestiging gemaild</span>. Niets ontvangen? Kijk bij je spam.</p>
+    <p><strong class="hl">Bewaartip:</strong> leg de taart meteen in de <span class="hl">vriezer</span>. Ontdooi hem minimaal <span class="hl">12 uur in de koelkast</span> en eet hem daarna binnen 3 dagen op.</p>
+    <div class="deel-blok" id="nieuws-blok">
+      <h3>Hoor als eerste wanneer er <em class="hl">weer taart</em> is</h3>
+      <p>Eén mailtje per levering, met de datum en tot wanneer je kunt bestellen. Geen spam, en je meldt je met één klik weer af.</p>
+      <button type="button" class="knop-nieuws" id="nieuws-ja">Ja, mail mij bij de volgende levering</button>
+      <p class="nieuws-klaar" id="nieuws-klaar" hidden>Top, je staat op de lijst. Je hoort het als er weer taart is.</p>
+    </div>
+    <div class="deel-blok bonus">
+      <div class="bonus-tijd">Nog tot <span data-levering="deadline">de besteldeadline</span></div>
+      <h3>Verdien er <em class="hl">meteen</em> een taartpunt bij</h3>
+      <p>Stuur Taartlab door naar iemand die ook gek is op appeltaart. Bestelt diegene vóór de deadline voor het eerst een hele taart en noemt jouw naam? Dan krijgen jullie allebei een gratis punt, al bij <span class="hl">deze levering</span>.</p>
+      <div class="bonus-som" aria-hidden="true"><span><b>+1</b> voor jou</span><span class="plus">&amp;</span><span><b>+1</b> voor hen</span></div>
+      <a id="deel" class="knop" href="https://wa.me/?text=Ik%20heb%20appeltaart%20voor%20in%20de%20vriezer%20besteld%20bij%20Taartlab.%20Misschien%20iets%20voor%20jou%3F%20https%3A%2F%2Ftaartlab.nl" target="_blank" rel="noopener">Stuur door via WhatsApp</a>
+    </div>
+    <a href="/">Terug naar de website</a>
+  </div>
+
+  <div id="error-msg" style="display:none; text-align:center; padding:40px 0;">
+    <h2 style="font-size:1.5rem; margin-bottom:14px;">Er ging iets mis</h2>
+    <p style="opacity:0.78; max-width:420px; margin:0 auto 24px;">Je bestelling kon niet worden verstuurd. Probeer het nog eens, of mail rechtstreeks naar <a href="mailto:info@taartlab.nl" style="text-decoration:underline;">info@taartlab.nl</a>.</p>
+  </div>
+</main>
+
+<script src="levering.js?v=9"></script>
+<script>
+  // Toggle visual "selected" state on the custom radio cards
+  document.querySelectorAll('.option input[type="radio"]').forEach(function(input){
+    input.addEventListener('change', function(){
+      var group = document.getElementsByName(input.name);
+      group.forEach(function(i){ i.closest('.option').classList.remove('selected'); });
+      input.closest('.option').classList.add('selected');
+
+      if (input.name === 'delivery') {
+        var addrWrap = document.getElementById('bezorgadres-wrap');
+        var addrInput = document.getElementById('bezorgadres');
+        var isBezorgen = input.value.indexOf('Bezorgen') === 0;
+        addrWrap.style.display = isBezorgen ? 'block' : 'none';
+        addrInput.required = isBezorgen;
+        document.getElementById('slot-opties').hidden = false;
+        document.getElementById('slot-eerst').hidden = true;
+
+        // Afhalen kan tot 17:00. Bezorgroute op zaterdag: Eindhoven 's ochtends, Oosterhout en Breda 's middags of 's avonds
+        document.querySelectorAll('input[name="moment"]').forEach(function(m){
+          var ochtend = m.value.indexOf('Ochtend') === 0;
+          var avond = m.value.indexOf('Avond') === 0;
+          var sl = window.leveringSloten && window.leveringSloten();
+          var kan = m.dataset.dag ? (isBezorgen && input.value.indexOf(m.dataset.wat) > -1) : sl ? (isBezorgen ? sl.bezorgen : sl.afhalen).indexOf(m.value.split(' ')[0]) > -1
+                       : (!isBezorgen ? !avond : ((input.value.indexOf('Oosterhout') > -1 || input.value.indexOf('Breda') > -1) ? !ochtend : ochtend));
+          var kaart = m.closest('.option');
+          m.disabled = !kan;
+          kaart.style.display = kan ? '' : 'none';
+          if (!kan && m.checked) { m.checked = false; kaart.classList.remove('selected'); }
+        });
+      }
+    });
+  });
+
+  // Andere tijden voor de avond op een extra leverdag
+  (function(){ var sl = window.leveringSloten && window.leveringSloten();
+    if (!sl || !sl.avond) return;
+    document.querySelectorAll('input[name="moment"]').forEach(function(m){
+      if (m.value.indexOf('Avond') !== 0) return;
+      m.value = 'Avond (' + sl.avond + ')'; m.nextElementSibling.textContent = m.value; });
+    if (sl.ook) {
+      // Tweede dag in dezelfde ronde, alleen voor bezorgen in één plaats
+      var opties = document.querySelector('input[name="moment"]').closest('.options');
+      opties.insertAdjacentHTML('beforeend', '<label class="option"><input type="radio" name="moment" required><span class="opt-label"></span></label>');
+      var nieuw = opties.lastElementChild.querySelector('input');
+      nieuw.value = sl.ook.moment; nieuw.dataset.dag = sl.ook.dag; nieuw.dataset.wat = sl.ook.wat;
+      nieuw.nextElementSibling.textContent = sl.ook.tekst;
+      opties.closest('fieldset').querySelector('legend').textContent = 'Wanneer wil je je taart?';
+      document.querySelectorAll('input[name="moment"]').forEach(function(m){
+        var dg = (document.querySelector('[data-levering="datum"]') || {}).textContent || ''; if (!m.dataset.dag) m.nextElementSibling.textContent = (dg ? dg.charAt(0).toUpperCase() + dg.slice(1) + ', ' : '') + m.value.charAt(0).toLowerCase() + m.value.slice(1);
+      });
+      nieuw.closest('.option').addEventListener('click', function(){
+        document.querySelectorAll('input[name="moment"]').forEach(function(x){ x.closest('.option').classList.toggle('selected', x === nieuw); });
+      });
+    }
+  })();
+
+  var form = document.getElementById('order-form');
+  var submitBtn = form.querySelector('button[type="submit"]');
+
+  // Eigen controle met duidelijke meldingen, zodat niemand vastloopt op een verborgen browsermelding
+  function veldVan(el){ return el.closest('fieldset') || el; }
+  function zetFout(el, tekst){
+    var plek = veldVan(el);
+    plek.classList.add('heeft-fout');
+    var m = document.createElement('span'); m.className = 'foutmelding'; m.setAttribute('role', 'alert'); m.textContent = tekst;
+    if (plek.tagName === 'FIELDSET') plek.appendChild(m); else plek.insertAdjacentElement('afterend', m);
+  }
+  function wisFouten(){
+    form.querySelectorAll('.foutmelding').forEach(function(m){ m.remove(); });
+    form.querySelectorAll('.heeft-fout').forEach(function(x){ x.classList.remove('heeft-fout'); });
+  }
+  function wisFout(el){
+    var plek = veldVan(el);
+    plek.classList.remove('heeft-fout');
+    var m = plek.tagName === 'FIELDSET' ? plek.querySelector('.foutmelding') : plek.nextElementSibling;
+    if (m && m.classList.contains('foutmelding')) m.remove();
+  }
+  form.addEventListener('input', function(e){ if (e.target.name) wisFout(e.target); });
+  form.addEventListener('change', function(e){ if (e.target.name) wisFout(e.target); });
+
+  function controleer(){
+    wisFouten();
+    var eerste = null, fout = function(el, t){ zetFout(el, t); if (!eerste) eerste = el; };
+    var gekozen = function(n){ return form.querySelector('input[name="' + n + '"]:checked'); };
+    if (!gekozen('product')) fout(form.querySelector('input[name="product"]'), 'Kies een halve of een hele taart.');
+    var n = parseInt(form.aantal.value, 10);
+    if (!(n >= 1 && n <= 10)) fout(form.aantal, 'Kies een aantal van 1 tot 10 taarten. Meer nodig? Mail naar info@taartlab.nl.');
+    var lev = gekozen('delivery');
+    if (!lev) fout(form.querySelector('input[name="delivery"]'), 'Kies of je de taart ophaalt of laat bezorgen.');
+    if (lev && lev.value.indexOf('Bezorgen') === 0) {
+      var adres = form.bezorgadres.value.trim();
+      if (adres.length < 8 || !/\d/.test(adres) || !/[a-z]/i.test(adres)) fout(form.bezorgadres, 'Vul je straat, huisnummer en plaats in.');
+    }
+    if (!gekozen('moment')) fout(form.querySelector('input[name="moment"]'), lev ? 'Kies een tijdslot.' : 'Kies eerst ophalen of bezorgen, daarna een tijdslot.');
+    if (form.naam.value.trim().length < 2) fout(form.naam, 'Vul je naam in.');
+    var cijfers = form.telefoon.value.replace(/\D/g, '');
+    if (cijfers.length < 10 || cijfers.length > 15 || /[^\d\s()+\-]/.test(form.telefoon.value)) fout(form.telefoon, 'Vul een telefoonnummer in waarop je een betaalverzoek kunt krijgen, bijvoorbeeld 06 12345678.');
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(form.email.value.trim())) fout(form.email, 'Vul een geldig e-mailadres in, bijvoorbeeld naam@gmail.com.');
+    if (eerste) {
+      veldVan(eerste).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function(){ try { eerste.focus({ preventScroll: true }); } catch (x) { eerste.focus(); } }, 350);
+      return false;
+    }
+    return true;
+  }
+
+  // Tikfout in het e-mailadres? Stel de juiste voor
+  (function(){
+    var goed = ['gmail.com', 'hotmail.com', 'hotmail.nl', 'outlook.com', 'outlook.nl', 'live.nl', 'live.com', 'icloud.com', 'yahoo.com', 'ziggo.nl', 'kpnmail.nl', 'kpnplanet.nl', 'planet.nl', 'home.nl', 'xs4all.nl', 'me.com'];
+    var fout = { 'gmail.con': 'gmail.com', 'gmail.nl': 'gmail.com', 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmal.com': 'gmail.com', 'gnail.com': 'gmail.com',
+                 'hotmail.con': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.ml': 'hotmail.nl', 'hotmail.n': 'hotmail.nl',
+                 'outlook.con': 'outlook.com', 'outlok.com': 'outlook.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com', 'icoud.com': 'icloud.com', 'live.n': 'live.nl', 'ziggo.n': 'ziggo.nl', 'yahoo.con': 'yahoo.com' };
+    var veld = form.email, tip = document.createElement('span');
+    tip.className = 'mailtip'; tip.hidden = true; veld.insertAdjacentElement('afterend', tip);
+    function check(){
+      var v = veld.value.trim(), d = v.split('@')[1], beter = d && fout[d.toLowerCase()];
+      if (!beter || goed.indexOf(d.toLowerCase()) > -1) { tip.hidden = true; return; }
+      var nieuw = v.split('@')[0] + '@' + beter;
+      tip.innerHTML = ''; tip.append('Bedoel je ');
+      var k = document.createElement('button'); k.type = 'button'; k.textContent = nieuw;
+      k.addEventListener('click', function(){ veld.value = nieuw; tip.hidden = true; wisFout(veld); });
+      tip.append(k, '?'); tip.hidden = false;
+    }
+    veld.addEventListener('blur', check); veld.addEventListener('input', function(){ if (!tip.hidden) check(); });
+  })();
+
+  // Aanmelden voor de levermail in Brevo: alleen als de klant daar zelf op tikt
+  var BREVO_URL = 'https://9a3a3b1a.sibforms.com/serve/MUIFAO3O3vVZO1gPEJtlWi6al4IEbAUig5-gzUf6Zrm5Js6VM_1_EVs5lRZaSxrlh4y7MrwnAqYI_nHJhskM81j8fIqyfb_LdHrQGWhbtvtOxn-oqxXKCYcYtiNkAMl0-O9QRHr3iT_pcDK6htzB1CPeXzxyGYwUTV_GadcTLLqG0_N570PenTa-au0yJmzlHEE728xxSDmjX_xuqQ==';
+  function nieuwsKnop(mail, voornaam){
+    var k = document.getElementById('nieuws-ja');
+    if (!mail) { document.getElementById('nieuws-blok').hidden = true; return; }
+    k.onclick = function(){
+      k.disabled = true; k.textContent = 'Even geduld…';
+      var b = new FormData();
+      b.append('EMAIL', mail); b.append('FIRSTNAME', voornaam || ''); b.append('CODE', '');
+      b.append('NIEUWS', 'ja'); b.append('HERINNERING', 'nee'); b.append('JARIGE', ''); b.append('VERJAARDAG', '');
+      b.append('email_address_check', ''); b.append('locale', 'en');
+      var klaar = function(){ k.style.display = 'none'; document.getElementById('nieuws-klaar').hidden = false; };
+      fetch(BREVO_URL, { method: 'POST', mode: 'no-cors', body: b }).then(klaar, klaar);
+    };
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!controleer()) return;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Bezig met versturen…';
+
+    var fout = function(){
+      document.getElementById('form-view').style.display = 'none';
+      document.getElementById('error-msg').style.display = 'block';
+      window.scrollTo(0,0);
+    };
+    // Eerst de eigen server. Formspree alleen als reserve, als dat niet lukt.
+    var klantmail = false;
+    var gekozen = form.querySelector('input[name="moment"]:checked');
+    form.leverdatum.value = (gekozen && gekozen.dataset.dag) || leveringIso(volgendeLevering(new Date()));
+    fetch('bevestig.php', { method: 'POST', body: new FormData(form) })
+      .then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){ klantmail = d.klant === true; return d.ok === true; }).catch(function(){ return false; })
+      .then(function(ok){
+        return ok || fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+          .then(function(r){ return r.ok; }).catch(function(){ return false; });
+      }).then(function(ok){
+      if (!ok) return fout();
+      document.getElementById('thanks-mail').hidden = !klantmail;
+      nieuwsKnop(form.email.value.trim(), (form.naam.value || '').trim().split(/\s+/)[0]);
+      var voornaam = (form.naam.value || '').trim().split(/\s+/)[0];
+      var dl = ((document.querySelector('#thanks [data-levering="deadline"]') || {}).textContent || '').split(',')[0];
+      if (voornaam) document.getElementById('deel').href = 'https://wa.me/?text=' + encodeURIComponent('Ik heb appeltaart voor in de vriezer besteld bij Taartlab. Misschien iets voor jou? Bestel je ' + (dl ? 'vóór ' + dl + ' ' : '') + 'voor het eerst een hele taart en vul je bij "Getipt door" mijn naam in (' + voornaam + ')? Dan krijgen we allebei een gratis taartpunt. https://taartlab.nl');
+      document.getElementById('form-view').style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+      window.scrollTo(0,0);
+    });
+  });
+
+  // Totaalprijs
+  var euro = function(c){ return '€' + (c/100).toFixed(2).replace('.', ','); };
+  function rekenTotaal(){
+    var p = form.querySelector('input[name="product"]:checked'), l = form.querySelector('input[name="delivery"]:checked');
+    var n = parseInt(document.getElementById('aantal').value, 10);
+    var vak = document.getElementById('totaal');
+    if (!p || !(n > 0)) { vak.hidden = true; return; }
+    var hele = p.value.indexOf('Hele') === 0, prijs = n * (hele ? 3650 : 1950), bezorg = l && l.value.indexOf('Bezorgen') === 0 ? 350 : 0;
+    document.getElementById('totaal-regels').textContent = n + ' x ' + (hele ? 'hele' : 'halve') + ' taart: ' + euro(prijs) + (bezorg ? ', bezorgen: ' + euro(bezorg) : '');
+    document.getElementById('totaal-bedrag').textContent = document.getElementById('totaal-veld').value = euro(prijs + bezorg);
+    vak.hidden = false;
+  }
+  form.addEventListener('change', rekenTotaal);
+  document.getElementById('aantal').addEventListener('input', rekenTotaal);
+
+  // Plus en min bij het aantal
+  var aantal = document.getElementById('aantal'), stappen = document.querySelectorAll('.stap');
+  function stapKnoppen(){
+    var n = parseInt(aantal.value, 10) || 1;
+    stappen[0].disabled = n <= 1; stappen[1].disabled = n >= 10;
+  }
+  stappen.forEach(function(k){
+    k.addEventListener('click', function(){
+      var n = (parseInt(aantal.value, 10) || 1) + parseInt(k.dataset.stap, 10);
+      aantal.value = Math.min(10, Math.max(1, n));
+      aantal.dispatchEvent(new Event('input', { bubbles: true }));
+      aantal.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+  aantal.addEventListener('input', stapKnoppen);
+  stapKnoppen();
+
+  // Code overnemen uit de link. De controle of een code echt is, gebeurt niet op deze site.
+  var q = new URLSearchParams(window.location.search);
+  var code = (q.get('code') || '').toUpperCase();
+  if (/^\d{3}-[A-Z2-9]{4}$/.test(code)) {
+    document.getElementById('code').value = code;
+    if (!q.get('eigen')) document.getElementById('via-cadeau').hidden = false;
+    document.getElementById('code-via').value = q.get('eigen') ? 'eigen code' : 'gedeelde link (aangebracht)';
+  }
+
+  // Preselect a product if the link included ?product=halve|hele
+  var params = new URLSearchParams(window.location.search);
+  var pre = params.get('product');
+  var map = { halve: 0, hele: 1 };
+  if (pre && map.hasOwnProperty(pre)) {
+    var radios = document.querySelectorAll('input[name="product"]');
+    radios[map[pre]].checked = true;
+    radios[map[pre]].dispatchEvent(new Event('change'));
+  }
+</script>
+
+</body>
+</html>
