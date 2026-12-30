@@ -139,7 +139,7 @@ $html = $mail('Je bestelling bij Taartlab', 'Je krijgt binnen een dag een betaal
 // ---------- Mail aan Rik: eerst wat hij moet doen ----------
 $wa = preg_replace('/\D/', '', str_replace('(0)', '', $tel));
 $wa = strncmp($wa, '00', 2) === 0 ? substr($wa, 2) : (strncmp($wa, '0', 1) === 0 ? '31' . substr($wa, 1) : $wa);
-$waLink = 'https://wa.me/' . $wa . '?text=' . rawurlencode("Hoi {$voornaam}, dank je wel voor je bestelling bij Taartlab: {$taart}, {$datum}. Hierbij het betaalverzoek van " . $euro($totaal) . ': ');
+$waLink = 'https://wa.me/' . $wa . '?text=' . rawurlencode("Hoi {$voornaam}, dank je wel voor je bestelling bij Taartlab: {$taart}, {$datum}. Hierbij het betaalverzoek van " . $euro($totaal) . ":\n\n\n\nGeniet er straks van!\nGroetjes, Rik van Taartlab 🥧");
 $beheer = $bestelnr && !empty($cfg['base_url']) ? rtrim($cfg['base_url'], '/') . '/beheer/bestellingen.php' : '';
 $letop = [];
 if ($dbfout) $letop[] = 'Niet in het beheer gezet. Voeg deze bestelling daar zelf toe.';
@@ -151,7 +151,7 @@ $rikTekst = 'Betaalverzoek: ' . $euro($totaal) . ($omschrijving ? "\nOmschrijvin
 $rikHtml = $mail('Nieuwe bestelling', $euro($totaal) . ', ' . $datum . ', ' . $tijd,
   '<tr><td style="padding:26px 28px 22px"><h1 style="margin:0 0 12px;font-size:23px;line-height:1.3;color:#2B1B14">Stuur ' . $h($voornaam) . ' een betaalverzoek van ' . $euro($totaal) . '</h1>'
   . ($omschrijving ? "<p style=\"{$al}\">Omschrijving om te kopiëren:<br><strong class=\"td\">" . $h($omschrijving) . '</strong></p>' : '')
-  . '<p style="margin:0"><a class="tw" href="' . $h($waLink) . "\" style=\"{$knop}background:#7A2333;color:#FFF8EC\">WhatsApp " . $h($voornaam) . '</a></p></td></tr>'
+  . '<p style="margin:0"><a class="tw" href="' . $h($waLink) . "\" style=\"{$knop}background:#7A2333;color:#FFF8EC\">WhatsApp " . $h($voornaam) . '</a></p><p class="tz" style="margin:10px 0 0;font-size:14px;line-height:1.5;color:#6A564A">Plak je betaallink op de lege regel in het midden.</p></td></tr>'
   . ($letop ? '<tr><td class="tl" style="padding:16px 28px;background:#F6EAD4;font-size:16px;line-height:1.55;color:#2B1B14"><strong>Let op</strong><br>' . implode('<br><br>', array_map($h, $letop)) . '</td></tr>' : '')
   . $blok("<h2 style=\"{$kopje}\">" . ($l[1] ? 'Bezorgen' : 'Ophalen') . '</h2>' . "<p style=\"{$al}\"><strong>" . $dt(ucfirst($datum)) . '</strong><br>' . $dt($moment) . '<br>' . ($l[1] ? $h($adres) . '<br><a href="' . $h($kaart) . "\" style=\"{$link}\">Open in Google Maps</a>" : 'Vrijstraat 48, Eindhoven') . '</p>')
   . $blok("<h2 style=\"{$kopje}\">Bestelling</h2>" . $tabel($rij($h($taart), $euro($n * $p[1])) . ($l[1] ? $rij($h($l[0]), $euro($l[1])) : '') . $rij('Totaal', $euro($totaal), true)))
