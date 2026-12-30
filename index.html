@@ -49,6 +49,9 @@ h2{font-size:clamp(2.2rem,1.4rem + 3.2vw,4rem)}
 h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.01em}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--karamel);outline-offset:3px}
+mark{background:none;color:var(--accent,var(--wijn))}
+:is(p,dd) mark{font-weight:600}.momenten .hoe mark{color:inherit}
+.binnen,.momenten,.slot{--accent:#F5B57F}
 .vak{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
 .zacht{color:var(--zacht)}
 .knop{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border-radius:6px;background:var(--wijn);color:#FFF8EC;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
@@ -78,7 +81,7 @@ h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.01em}
 @font-face{font-family:Affiche;src:url(assets/fonts/fraunces-poster.woff2) format("woff2");font-weight:540;font-display:swap}
 .kop .vak{max-width:1560px}
 .kop.open-doek{background:transparent}.kop{transition:background .3s}
-#doek3d{margin-top:-68px}
+#doek3d{position:relative;margin-top:-68px;--hoog:250svh}
 .t1{--rand:max(clamp(20px,4vw,40px),calc((100vw - 1560px)/2 + 40px));position:absolute;inset:0;padding:calc(68px + clamp(4px,1.8svh,24px)) var(--rand) clamp(22px,4.4svh,46px);display:flex;flex-direction:column}
 .t1 h1{position:relative;z-index:2;text-align:center;font:540 min(8.3vw,13.2svh,152px)/.93 Affiche,Fraunces,Georgia,serif;letter-spacing:-.034em}
 .t1 .r1{display:block}
@@ -86,7 +89,7 @@ h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.01em}
 .stil3d{--r:min(33cqw,100cqh/1.16);position:absolute;left:50%;top:calc(50% - var(--r)*.05);width:calc(var(--r)*2.7);aspect-ratio:270/200;max-width:none;height:auto;translate:-50% -50%;transition:opacity .4s .2s}.is3d .stil3d{opacity:0}
 .t1 .onder{position:absolute;z-index:2;left:var(--rand);right:var(--rand);bottom:clamp(22px,4.4svh,46px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .t1 .doe{display:flex;flex-direction:column;align-items:center;gap:10px;white-space:nowrap}
-.t1 .lede{width:min(21vw,18.5em);font-size:1rem;line-height:1.5}.t1 .lede span{display:block;margin-top:8px}.t1 .lede strong{font-weight:600}.t1 .onder :is(p,span){color:var(--creme)}
+.t1 .lede{width:min(21vw,18.5em);font-size:1rem;line-height:1.5}.t1 .lede span{display:block;margin-top:8px}.t1 .lede strong{font-weight:600}.t1 .onder .lede mark{color:var(--accent)}.t1 .onder :is(p,span){color:var(--creme)}
 @media(min-width:1200px){.stil3d{--r:min(37cqw,100cqh/1.16)}}
 @media(prefers-reduced-motion:no-preference){.decor{animation:licht 1.4s cubic-bezier(.3,0,.2,1) both}@keyframes licht{from{filter:brightness(.45)}}.plek{animation:op 1.3s cubic-bezier(.16,.8,.2,1) both}@keyframes op{from{translate:0 7%}}}
 @media(max-width:900px){
@@ -103,14 +106,15 @@ h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.01em}
 /* 3D: één taart, van het toneel naar de kiezer */
 /* net niet dekkend: anders laat Chrome een strook van het 3D-beeld weg */
 .kan3d .kop:not(.open-doek){background:rgba(122,35,51,.997)}
-.kan3d #doek3d{padding-bottom:70svh;margin-bottom:-70svh}
+/* het doek staat stil tot de taart geland is en scrollt daarna gewoon met de pagina mee */
+.kan3d .baan{position:absolute;z-index:1;inset:0 0 auto;height:calc(var(--hoog) + 100svh - 76px + var(--extra,0px));pointer-events:none}
 .kan3d #doek3d~section{position:relative}
 .plak{display:none}
 .binnen{position:relative;background:#4E101D;color:var(--creme)}
 :root:not(.kan3d) :is(.t2,.wijzers){display:none}
-.kan3d .plak{display:block;position:sticky;top:0;height:100svh;margin-bottom:-100svh;z-index:1;pointer-events:none;overflow:clip}
+.kan3d .plak{display:block;position:sticky;top:0;height:100svh;overflow:clip}
 .plak canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .6s}.is3d .plak canvas{opacity:1}
-.kan3d .binnen{height:250svh}
+.kan3d .binnen{height:var(--hoog)}
 .binnen .toneel{position:sticky;top:0;height:100svh;min-height:340px;margin-top:min(-100svh,-340px);overflow:clip;z-index:2}
 .binnen .decor{position:sticky;top:0;height:100svh;min-height:340px;overflow:clip;background:radial-gradient(ellipse 64% 62% at 54% 58%,#A83C48 0,#8A2939 36%,#651828 68%,rgba(78,16,29,0) 100%)}
 .binnen .tekst{position:absolute;z-index:2;left:max(clamp(20px,4vw,40px),calc((100vw - 1560px)/2 + 40px));top:50%;translate:0 -50%;width:min(31vw,27rem);transition:opacity .45s,transform .7s var(--uit)}
@@ -119,9 +123,9 @@ h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.01em}
 .t1 :is(h1,.onder){transition:opacity .45s,transform .7s var(--uit)}
 .binnen:not([data-deel="2"]) .t2,.binnen:not([data-deel="1"]) .t1 :is(h1,.onder){opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s,transform .7s var(--uit);transform:translateY(18px)}
 .kan3d .kies .vak{position:relative;z-index:2}
-.is3d .schaal svg{opacity:0}.is3d .schaal{cursor:grab;user-select:none;-webkit-user-select:none}.is3d .schaal:active{cursor:grabbing}
+.is3d .schaal svg{opacity:0}.is3d .schaal .taart{filter:none}.is3d .schaal .w{visibility:hidden;animation:none!important}.is3d .schaal{cursor:grab;user-select:none;-webkit-user-select:none}.is3d .schaal:active{cursor:grabbing}
 .is3d .erbij{background:radial-gradient(ellipse 38% 17% at 53% 50%,var(--creme) 80%,transparent)}
-.kies :is(h2,.paneel>.zacht){transition:opacity .35s}.zweeft .kies :is(h2,.paneel>.zacht){opacity:0}
+.kies :is(h2,.paneel>.zacht){transition:opacity .35s}.zweeft :is(.kies h2,.kies .paneel>.zacht,.draaihint){opacity:0}
 .draaihint{display:none}.is3d .draaihint{display:block;position:absolute;left:0;right:0;bottom:-16px;text-align:center;font-size:.94rem;color:var(--zacht);transition:opacity .4s;pointer-events:none}
 .gedraaid .draaihint,body:has(#m-halve:checked) .draaihint{opacity:0}
 .wijzers{position:absolute;inset:0;z-index:3;pointer-events:none;list-style:none}
@@ -131,12 +135,12 @@ h3{font-size:1.4rem;line-height:1.2;letter-spacing:-.01em}
 .wijs b{position:absolute;left:0;bottom:calc(var(--h) + 8px);translate:-50% 0;white-space:nowrap;font:500 clamp(1.05rem,.9rem + .5vw,1.4rem)/1.2 var(--serif);opacity:0;transition:opacity .4s}
 .wijs.laag i{bottom:auto;top:0;transform-origin:top}.wijs.laag b{bottom:auto;top:calc(var(--h) + 8px)}
 .open3d .wijs::before{scale:1}.open3d .wijs i{scale:1 1;transition-delay:.1s}.open3d .wijs b{opacity:1;transition-delay:.35s}
-@media(max-width:900px){.wijs:first-child{--h:12svh!important}.wijs:first-child b{translate:-60% 0}.wijs+.wijs{--h:17svh!important}.kan3d .binnen{height:230svh}.binnen .decor{background:radial-gradient(ellipse 110% 46% at 50% 58%,#A83C48 0,#8A2939 38%,#651828 70%,rgba(78,16,29,0) 100%)}.binnen .tekst{top:84px;translate:none;left:20px;right:20px;width:auto}.binnen h2{font-size:clamp(2.5rem,12vw,4rem)}.binnen .tekst p{margin-top:10px}.draaihint{font-size:.875rem!important}}
+@media(max-width:900px){.wijs:first-child{--h:12svh!important}.wijs:first-child b{translate:-60% 0}.wijs+.wijs{--h:17svh!important}#doek3d{--hoog:230svh}.binnen .decor{background:radial-gradient(ellipse 110% 46% at 50% 58%,#A83C48 0,#8A2939 38%,#651828 70%,rgba(78,16,29,0) 100%)}.binnen .tekst{top:84px;translate:none;left:20px;right:20px;width:auto}.binnen h2{font-size:clamp(2.5rem,12vw,4rem)}.binnen .tekst p{margin-top:10px}.draaihint{font-size:.875rem!important}}
 @media(prefers-reduced-motion:reduce){.binnen *,.plak canvas{transition:none!important}}
 
 .kies{padding:var(--ruim) 0}
 .kies .vak{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(32px,6vw,96px);align-items:center}
-.schaal{position:relative;width:100%;max-width:600px;margin:0 auto;aspect-ratio:1}
+.schaal{position:relative;width:100%;max-width:min(600px,74svh);margin:0 auto;aspect-ratio:1}
 .schaal svg{display:block;width:100%;height:100%;overflow:visible}
 .taart{filter:drop-shadow(0 2px 2px rgba(70,40,18,.3)) drop-shadow(0 22px 24px rgba(110,70,30,.24))}
 .w{transition:transform .7s var(--uit),opacity .4s;transition-delay:calc(var(--k)*45ms)}
@@ -229,7 +233,7 @@ figcaption{margin-top:12px;font-size:.94rem;color:var(--zacht)}
 
 /* reviews */
 .reviews{padding:var(--ruim) 0}
-blockquote{font-family:var(--serif)}
+blockquote{font-family:var(--serif)}.reviews .twee mark{font-weight:600}
 .score{text-align:center;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;font-size:1rem}
 .sterren{width:97px;height:18px;flex:none;fill:currentColor}
 .score .sterren{width:130px;height:24px;color:var(--karamel)}
@@ -312,19 +316,19 @@ footer :focus-visible{outline-color:var(--creme)}
 
 <main>
   <div id="doek3d">
-  <div class="plak"><canvas id="taart3d" role="img" aria-label="De appeltaart in 3D, voorgesneden in tien punten"></canvas></div>
+  <div class="baan"><div class="plak"><canvas id="taart3d" role="img" aria-label="De appeltaart in 3D, voorgesneden in tien punten"></canvas></div></div>
   <section class="binnen" id="hero" data-deel="1" aria-labelledby="hero-t">
     <div class="decor"></div>
     <div class="toneel">
       <div class="t1">
-        <h1 id="hero-t"><span class="r1">Altijd een goede </span><span class="r2">appeltaart </span><span class="r3">in huis.</span></h1>
+        <h1 id="hero-t"><span class="r1">Altijd een goede </span><span class="r2"><mark>appeltaart</mark> </span><span class="r3">in huis.</span></h1>
         <div class="plek"><picture><source media="(max-width: 900px)" type="image/avif" srcset="assets/hero-hoog-800.avif 800w, assets/hero-hoog-1300.avif 1300w" sizes="130vw"><source media="(max-width: 900px)" srcset="assets/hero-hoog-1300.webp"><source type="image/avif" srcset="assets/hero-breed-1300.avif 1300w, assets/hero-breed-2200.avif 2200w" sizes="88vw"><img class="stil3d" src="assets/hero-breed-1300.webp" width="2700" height="2000" alt="De hele appeltaart van Taartlab, goudbruin gebakken en al gesneden in tien punten" fetchpriority="high"></picture></div>
         <div class="onder">
-          <p class="lede">Patisseriekwaliteit, diepgevroren en voorgesneden. Klaar voor elk genietmoment. <span>Ik lever op <strong data-levering="datum">de tweede zaterdag<noscript> van de maand</noscript></strong>.</span></p>
+          <p class="lede">Patisseriekwaliteit, <mark>diepgevroren en voorgesneden</mark>. Klaar voor elk genietmoment. <span>Ik lever op <strong data-levering="datum">de tweede zaterdag<noscript> van de maand</noscript></strong>.</span></p>
           <div class="doe"><a class="knop op-rood" href="#kies">Kies je taart</a><span>vanaf €19,50</span></div>
         </div>
       </div>
-      <div class="tekst t2"><h2>Zo ziet hij er vanbinnen uit.</h2></div>
+      <div class="tekst t2"><h2>Zo ziet hij er <mark>vanbinnen</mark> uit.</h2></div>
       <ul class="wijzers"><li class="wijs laag" data-f=".3" data-g=".16" style="--h:clamp(66px,17svh,190px)"><i></i><b>Grote stukken appel</b></li><li class="wijs laag" data-f=".72" data-g=".07" style="--h:clamp(96px,21.5svh,240px)"><i></i><b>Kruimeldeeg met roomboter</b></li></ul>
     </div>
   </section>
@@ -336,8 +340,8 @@ footer :focus-visible{outline-color:var(--creme)}
         <p class="draaihint">Sleep om de taart te draaien</p>
       </div>
       <div class="paneel">
-        <h2 id="kies-t">Vijf punten of tien?</h2>
-        <p class="zacht">Het is dezelfde taart. Al gesneden, dus je pakt eruit wat je nodig hebt.</p>
+        <h2 id="kies-t">Vijf punten of <mark>tien</mark>?</h2>
+        <p class="zacht">Het is dezelfde taart. Al gesneden, dus je pakt eruit <mark>wat je nodig hebt</mark>.</p>
         <fieldset class="keuze" aria-label="Kies een formaat">
           <label for="m-halve"><input type="radio" name="maat" id="m-halve" value="halve"><b>Halve taart</b><span><i>5 punten,</i> <i>925 gram</i></span></label>
           <label for="m-hele"><input type="radio" name="maat" id="m-hele" value="hele" checked><b>Hele taart</b><span><i>10 punten,</i> <i>1.850 gram</i></span></label>
@@ -356,15 +360,15 @@ footer :focus-visible{outline-color:var(--creme)}
 
   <section class="lever" id="levering">
     <div class="vak">
-      <div class="kopregel"><h2>Eén zaterdag per maand.</h2><p>Zo houd ik het simpel en de prijs scherp. En omdat de taart bevroren is, hoef je hem die dag nog niet te eten.</p></div>
+      <div class="kopregel"><h2><mark>Eén zaterdag</mark> per maand.</h2><p>Zo houd ik het simpel en de prijs scherp. En omdat de taart bevroren is, hoef je hem <mark>die dag nog niet</mark> te eten.</p></div>
       <p class="groot"><b class="affiche" data-levering="datum">de tweede zaterdag van de maand</b></p>
       <div class="erna"><p>Bestellen kan tot <b data-levering="deadline">de woensdag ervoor, 23:59</b><span data-levering="ook"></span></p><ul class="dagen" id="dagen"></ul></div>
       <div class="gaat">
         <figure><img src="assets/doos-vriezer.webp" srcset="assets/doos-vriezer-800.webp 800w, assets/doos-vriezer.webp 1400w" sizes="(max-width: 820px) 100vw, 56vw" width="1400" height="869" alt="Taartdoos met een venster, waardoor je de bevroren, voorgesneden appeltaart met ijskristallen ziet" loading="lazy"><figcaption>Zo komt hij uit de vriezer. Door het venster zie je de ijskristallen.</figcaption></figure>
         <ol class="stappen">
-        <li><h3>Kies je taart</h3><p>Je bestelt in een paar minuten. Een account is niet nodig.</p></li>
-        <li><h3>Betaal via je telefoon</h3><p>Je krijgt van mij binnen een dag een betaalverzoek. Daarna is je bestelling definitief.</p></li>
-        <li><h3>Haal op of laat bezorgen</h3><p>Ophalen kan bij Le Sorelline, Vrijstraat 48 in Eindhoven. Ik bezorg in Oosterhout, Breda en tot 5 km van Eindhoven-centrum.</p></li>
+        <li><h3>Kies je taart</h3><p>Je bestelt in <mark>een paar minuten</mark>. Een account is niet nodig.</p></li>
+        <li><h3>Betaal via je telefoon</h3><p>Je krijgt van mij <mark>binnen een dag</mark> een betaalverzoek. Daarna is je bestelling definitief.</p></li>
+        <li><h3>Haal op of laat bezorgen</h3><p>Ophalen kan bij Le Sorelline, <mark>Vrijstraat 48 in Eindhoven</mark>. Ik bezorg in Oosterhout, Breda en tot 5 km van Eindhoven-centrum.</p></li>
       </ol>
       </div>
     </div>
@@ -372,15 +376,15 @@ footer :focus-visible{outline-color:var(--creme)}
 
   <section class="momenten" id="momenten">
     <div class="vak">
-      <h2 class="affiche">Nooit meer op het laatste moment naar de bakker.</h2>
+      <h2 class="affiche">Nooit meer op het <mark>laatste moment</mark> naar de bakker.</h2>
       <div class="tel">
         <div class="telt" id="telt" aria-hidden="true"><svg viewBox="0 0 680 680" aria-hidden="true"><g class="s" style="--dx:19px;--dy:-57px"><g clip-path="url(#pw0)"><use href="#taartimg" transform="rotate(-91.0 340 340)"/></g></g><g class="s" style="--dx:49px;--dy:-35px"><g clip-path="url(#pw1)"><use href="#taartimg" transform="rotate(-89.5 340 340)"/></g></g><g class="s" style="--dx:60px;--dy:0px"><g clip-path="url(#pw2)"><use href="#taartimg" transform="rotate(-91.0 340 340)"/></g></g><g class="s" style="--dx:49px;--dy:35px"><g clip-path="url(#pw3)"><use href="#taartimg" transform="rotate(-92.0 340 340)"/></g></g><g class="s" style="--dx:19px;--dy:57px"><g clip-path="url(#pw4)"><use href="#taartimg" transform="rotate(-91.5 340 340)"/></g></g><g class="s" style="--dx:-19px;--dy:57px"><g clip-path="url(#pw5)"><use href="#taartimg" transform="rotate(-89.0 340 340)"/></g></g><g class="s" style="--dx:-49px;--dy:35px"><g clip-path="url(#pw6)"><use href="#taartimg" transform="rotate(90.5 340 340)"/></g></g><g class="s" style="--dx:-60px;--dy:0px"><g clip-path="url(#pw7)"><use href="#taartimg" transform="rotate(-125.5 340 340)"/></g></g><g class="s" style="--dx:-49px;--dy:-35px"><g clip-path="url(#pw8)"><use href="#taartimg" transform="rotate(-128.0 340 340)"/></g></g><g class="s" style="--dx:-19px;--dy:-57px"><g clip-path="url(#pw9)"><use href="#taartimg" transform="rotate(161.0 340 340)"/></g></g></svg><p class="affiche">Tien punten</p></div>
         <div><dl>
-          <div data-n="3" data-w="Een paar punten"><dt class="affiche">Onverwacht bezoek</dt><dd class="duur">drie kwartier</dd><dd class="hoe">Een paar punten 15 minuten in de oven op 180 graden, daarna 30 minuten rusten. Jij zet intussen koffie.</dd></div>
-          <div data-n="4" data-w="Vier punten"><dt class="affiche">Koffie met vrienden</dt><dd class="duur">drie kwartier</dd><dd class="hoe">Met z'n vieren? Dan vier punten. De rest blijft bevroren.</dd></div>
-          <div data-n="5" data-w="De halve taart"><dt class="affiche">Familie op zondag</dt><dd class="duur">een nacht</dd><dd class="hoe">Leg hem zaterdagavond in de koelkast, met de doos open. Zondagmiddag staat hij op tafel.</dd></div>
-          <div data-n="10" data-w="De hele taart"><dt class="affiche">Een verjaardag</dt><dd class="duur">een nacht</dd><dd class="hoe">Een hele taart is tien punten, al gesneden. Eén ding minder om te regelen.</dd></div>
-          <div data-n="1" data-w="Eén punt"><dt class="affiche">Een avond voor jezelf</dt><dd class="duur">drie kwartier</dd><dd class="hoe">Eén punt. Niemand hoeft het te weten.</dd></div>
+          <div data-n="3" data-w="Een paar punten"><dt class="affiche">Onverwacht bezoek</dt><dd class="duur">drie kwartier</dd><dd class="hoe">Een paar punten <mark>15 minuten in de oven</mark> op 180 graden, daarna 30 minuten rusten. Jij zet intussen koffie.</dd></div>
+          <div data-n="4" data-w="Vier punten"><dt class="affiche">Koffie met vrienden</dt><dd class="duur">drie kwartier</dd><dd class="hoe">Met z'n vieren? Dan vier punten. <mark>De rest blijft bevroren</mark>.</dd></div>
+          <div data-n="5" data-w="De halve taart"><dt class="affiche">Familie op zondag</dt><dd class="duur">een nacht</dd><dd class="hoe">Leg hem <mark>zaterdagavond in de koelkast</mark>, met de doos open. Zondagmiddag staat hij op tafel.</dd></div>
+          <div data-n="10" data-w="De hele taart"><dt class="affiche">Een verjaardag</dt><dd class="duur">een nacht</dd><dd class="hoe">Een hele taart is <mark>tien punten</mark>, al gesneden. Eén ding minder om te regelen.</dd></div>
+          <div data-n="1" data-w="Eén punt"><dt class="affiche">Een avond voor jezelf</dt><dd class="duur">drie kwartier</dd><dd class="hoe">Eén punt. <mark>Niemand</mark> hoeft het te weten.</dd></div>
         </dl>
         <p class="werk">Iets te vieren op het werk? <a href="kantoor/">Vraag een voorstel aan</a>.</p></div>
       </div>
@@ -390,10 +394,10 @@ footer :focus-visible{outline-color:var(--creme)}
   <section class="punt" id="kwaliteit">
     <div class="beeld"><picture><source srcset="assets/punt-860.avif 860w, assets/punt-1290.avif 1290w, assets/punt-1720.avif 1720w" sizes="(max-width: 820px) 105vw, 62vw" type="image/avif"><source srcset="assets/punt-860.webp 860w, assets/punt-1290.webp 1290w, assets/punt-1720.webp 1720w" sizes="(max-width: 820px) 105vw, 62vw" type="image/webp"><img src="assets/punt-860.jpg" width="1720" height="1760" alt="Een punt appeltaart op een bord, van dichtbij: lagen appel tussen het kruimeldeeg" loading="lazy"></picture></div>
     <div class="tekst">
-      <h2 class="affiche">Kruimeldeeg dat knapt. Appel die niet verdrinkt.</h2>
-      <p>Kruimeldeeg met roomboter, gevuld met grote stukken appel in plaats van stroop. Gemaakt om bevroren te bewaren, zodat hij na het ontdooien smaakt zoals hij hoort.</p>
+      <h2 class="affiche">Kruimeldeeg dat <mark>knapt</mark>. Appel die niet verdrinkt.</h2>
+      <p>Kruimeldeeg met roomboter, gevuld met <mark>grote stukken appel</mark> in plaats van stroop. Gemaakt om bevroren te bewaren, zodat hij na het ontdooien smaakt zoals hij hoort.</p>
       <dl class="cijfers"><div><dt>appel</dt><dd class="affiche">50%</dd></div><div><dt>per punt</dt><dd class="affiche">185<small>gram</small></dd></div></dl>
-      <p>In de vriezer blijft hij tot 12 maanden na het bakken goed. In de koelkast nog 3 dagen.</p>
+      <p>In de vriezer blijft hij tot <mark>12 maanden</mark> na het bakken goed. In de koelkast nog 3 dagen.</p>
       <p class="allerg">Bevat tarwe (gluten), ei en melk (lactose). Kan soja, amandelen, walnoten en andere noten bevatten. <a href="#ingredienten">Alle ingrediënten</a></p>
     </div>
   </section>
@@ -402,8 +406,8 @@ footer :focus-visible{outline-color:var(--creme)}
     <div class="vak">
       <h2 id="rev-t" class="sr">Reviews op Google</h2>
       <p class="score"><svg class="sterren" viewBox="0 0 108 20" role="img" aria-label="5 van de 5 sterren"><path transform="translate(0)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(22)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(44)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(66)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/><path transform="translate(88)" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><span>Gemiddeld 5,0 uit 4 reviews, stand 30 december 2026.</span><a href="https://www.google.com/search?hl=nl&amp;q=Taartlab" target="_blank" rel="noopener">Bekijk ze op Google</a></p>
-      <figure class="groot-woord"><blockquote class="affiche">“Geweldige appeltaarten en perfecte service <span>🤩</span>”</blockquote><figcaption>Laura, review op Google</figcaption></figure>
-      <div class="twee"><figure><blockquote>“Als fanatiek fietser kan ik een goede traktatie na een lange rit enorm waarderen. En daarvoor ben je bij Taartlab zeker aan het juiste adres! Heerlijk van smaak en met zorg gemaakt. Een extra motivatie om die paar kilometer meer te fietsen. Absolute aanrader! 🚴🍰”</blockquote><figcaption>Matti, review op Google</figcaption></figure><figure><blockquote>“Heerlijke appeltaart en hele goede service. Echt een aanrader, ik ga het zeker vaker bestellen!”</blockquote><figcaption>Sascha, review op Google</figcaption></figure></div>
+      <figure class="groot-woord"><blockquote class="affiche">“<mark>Geweldige</mark> appeltaarten en perfecte service <span>🤩</span>”</blockquote><figcaption>Laura, review op Google</figcaption></figure>
+      <div class="twee"><figure><blockquote>“Als fanatiek fietser kan ik een goede traktatie na een lange rit enorm waarderen. En daarvoor ben je bij Taartlab zeker aan het juiste adres! Heerlijk van smaak en met zorg gemaakt. Een extra motivatie om die paar kilometer meer te fietsen. <mark>Absolute aanrader!</mark> 🚴🍰”</blockquote><figcaption>Matti, review op Google</figcaption></figure><figure><blockquote>“Heerlijke appeltaart en hele goede service. <mark>Echt een aanrader</mark>, ik ga het zeker vaker bestellen!”</blockquote><figcaption>Sascha, review op Google</figcaption></figure></div>
     </div>
   </section>
 
@@ -418,11 +422,11 @@ footer :focus-visible{outline-color:var(--creme)}
 
   <section class="verhaal" id="verhaal">
     <div class="vak">
-      <h2 class="affiche"><span>Ik bak niet. </span><span>Ik zoek.</span></h2>
+      <h2 class="affiche"><span>Ik bak niet. </span><span>Ik <mark>zoek</mark>.</span></h2>
       <div class="rij"><figure><picture><source srcset="assets/rik-founder.avif" type="image/avif"><source srcset="assets/rik-founder.webp" type="image/webp"><img src="assets/rik-founder.jpg" width="900" height="1200" alt="Rik, oprichter van Taartlab, op de mountainbike bij een bergmeer" loading="lazy"></picture><figcaption>Ergens onderweg, op zoek naar het volgende fietscafé.</figcaption></figure>
       <div>
         <p>Hoi, ik ben Rik. Ik werk vaak onderweg, met de laptop in een fietscafé in de Alpen. Appeltaart is daar altijd de vaste test.</p>
-        <p>Na jaren en ontelbare stukken taart stak er één telkens bovenuit. Hij komt van een banketbakker in Duitsland. Ik heb de bakker opgezocht, en sindsdien koop ik de taart rechtstreeks bij hen in.</p>
+        <p>Na jaren en ontelbare stukken taart stak er één telkens bovenuit. Hij komt van <mark>een banketbakker in Duitsland</mark>. Ik heb de bakker opgezocht, en sindsdien koop ik de taart rechtstreeks bij hen in.</p>
         <p>Waarom zou ik die voor mezelf houden?</p>
         <p class="onder">Taartlab is een project van mijn studio, <a href="https://deloor.studio" target="_blank" rel="noopener">De Loor Studio</a>. Daar maak ik foto's, films, websites en apps, ook deze site.</p>
       </div>
@@ -452,7 +456,7 @@ footer :focus-visible{outline-color:var(--creme)}
 
   <section class="slot">
     <div class="vak">
-      <h2 class="affiche">Leg er alvast eentje in de vriezer.</h2>
+      <h2 class="affiche">Leg er alvast eentje in de <mark>vriezer</mark>.</h2>
       <p>Bestel tot <span data-levering="deadline">de woensdag ervoor, 23:59</span>. Dan heb je hem op <span data-levering="datum">de tweede zaterdag van de maand</span> in huis.</p>
       <a class="knop op-rood" href="bestellen.html?v=2&amp;product=hele">Bestel een taart</a>
       <picture><source type="image/avif" srcset="assets/hero-breed-1300.avif 1300w, assets/hero-breed-2200.avif 2200w" sizes="(max-width: 820px) 150vw, 1240px"><img src="assets/hero-breed-1300.webp" width="2700" height="2000" alt="" loading="lazy"></picture>
@@ -516,7 +520,7 @@ footer :focus-visible{outline-color:var(--creme)}
 <script>
 /* 3D pas ophalen als de rest er staat */
 (function(){ if(!document.documentElement.classList.contains('kan3d')) return;
-  var haal=function(){ var s=document.createElement('script'); s.src='assets/taart3d.js?v=2'; s.onerror=function(){ document.documentElement.classList.remove('kan3d'); }; document.body.append(s); };
+  var haal=function(){ var s=document.createElement('script'); s.src='assets/taart3d.js?v=3'; s.onerror=function(){ document.documentElement.classList.remove('kan3d'); }; document.body.append(s); };
   if(document.readyState==='complete') setTimeout(haal,300); else addEventListener('load',function(){ setTimeout(haal,300); });
 })();
 </script>

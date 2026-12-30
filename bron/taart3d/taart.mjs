@@ -6,8 +6,8 @@ const ROT = [-91, -89.5, -91, -92, -91.5, -89, 90.5, -125.5, -128, 161], PI = Ma
 const mix = (a, b, t) => a + (b - a) * t, glad = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const straal = d => { d = ((d % 360) + 360) % 360; const i = Math.floor(d); return mix(STRAAL[i], STRAAL[(i + 1) % 360], d - i); };
 function geo(pos, uv, idx) { const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g; }
-const laad = (u, kleur) => new TextureLoader().loadAsync(u).then(t => { if (kleur) t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t; });
-export async function maakTaart(pad) {
+const laad = (u, kleur) => new TextureLoader().loadAsync(u).then(t => { if (kleur) t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t; });
+export async function maakTaart(pad, licht) {
   const [huid, relief, korst, snede] = await Promise.all([laad(pad + 'taart-huid.webp', 1), laad(pad + 'taart-relief.webp'), laad(pad + 'taart-korst.webp', 1), laad(pad + 'taart-snede.webp', 1)]);
   korst.wrapS = RepeatWrapping;
   const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(relief.image, 0, 0, 512, 512); const px = x.getImageData(0, 0, 512, 512).data;
@@ -15,10 +15,12 @@ export async function maakTaart(pad) {
   const mTop = new MeshPhysicalMaterial({ map: huid, bumpMap: relief, bumpScale: 2.2, roughnessMap: relief, roughness: 1.15, specularIntensity: .55, clearcoat: .06, clearcoatRoughness: .4, envMapIntensity: .6 });
   const mKorst = new MeshStandardMaterial({ map: korst, bumpMap: korst, bumpScale: 2.6, roughness: .85, envMapIntensity: .7, vertexColors: true });
   const mSnede = new MeshPhysicalMaterial({ map: snede, bumpMap: snede, bumpScale: 2.4, roughness: .55, clearcoat: .22, clearcoatRoughness: .5 });
+  // telefoon: zelfde huid, maar zonder de laklaag die de grafische chip het meeste werk geeft
+  if (licht) { mTop.clearcoat = 0; mSnede.clearcoat = 0; mTop.envMapIntensity = .66; mSnede.roughness = .5; }
   const mBodem = new MeshStandardMaterial({ color: new Color('#8a5428'), roughness: .9 });
   const taart = new Group(), punten = [];
   for (let k = 0; k < 10; k++) {
-    const mid = PI / 10 + k * PI / 5, rot = ROT[k] * PI / 180, N = 56, M = 22, p = new Group();
+    const mid = PI / 10 + k * PI / 5, rot = ROT[k] * PI / 180, N = licht ? 40 : 56, M = licht ? 16 : 22, p = new Group();
     const uvv = (a, q) => { const b = a - rot; return [.5 + .4976 * q * Math.sin(b), .5 + .4976 * q * Math.cos(b)]; };
     const rand = a => straal((a - rot) * 180 / PI) * .985;
     const top = (a, f) => { const q = f * rand(a), [u, v] = uvv(a, q * (1 - .012 * f)); const wal = glad(.7, .9, f), rond = Math.sqrt(Math.max(0, 1 - Math.pow(glad(.93, 1, f), 2.2)));
