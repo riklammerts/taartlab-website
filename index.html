@@ -68,17 +68,40 @@ mark{background:none;color:var(--accent,var(--wijn))}
 .kop nav a:hover{background-size:100% 1px}
 .kop .knop{min-height:44px;padding:0 20px;font-size:.95rem}
 .kop :focus-visible,.hero :focus-visible,.slot :focus-visible{outline-color:var(--creme)}
-.menu{display:none}
+.menu{display:none}@keyframes m-deur{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}@keyframes m-op{from{opacity:0;transform:translateY(12px)}}@keyframes m-in{from{opacity:0;transform:translateX(var(--x))}}@keyframes m-rol{from{transform:translateX(90%) rotate(150deg)}}@keyframes m-luifel{from{transform:scaleY(0)}45%{transform:scaleY(1.14)}72%{transform:scaleY(.95)}to{transform:none}}
 @media(max-width:820px){
   .kop .vak{height:60px;gap:8px}.kop>.vak>nav{display:none}.menu{display:block}
   .menu summary{list-style:none;cursor:pointer;padding:11px 12px;font-weight:600;font-size:.95rem}
   .menu summary::-webkit-details-marker{display:none}
-  .menu nav{position:absolute;left:0;right:0;top:60px;flex-direction:column;gap:0;background:var(--wijn);padding:4px 20px 18px;box-shadow:0 24px 30px -18px rgba(43,27,20,.5)}
-  .menu nav a{padding:13px 0;font:500 1.35rem/1.2 var(--serif);border-top:1px solid rgba(251,242,226,.18);background:none}
+  .menu summary{position:relative;min-width:66px;text-align:center}.menu .dicht,.menu[open] .toe{display:none}.menu[open] .dicht{display:inline}
+  /* Het menu als winkelpui: uithangbord, luifel en een roze binnenwereld */
+  .menu nav{--w:calc(100vw/9);position:fixed;inset:0;z-index:-1;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:0;padding:calc(60px + var(--w)*1.05 + clamp(14px,3svh,34px)) 20px calc(22px + env(safe-area-inset-bottom));overflow:hidden auto;overscroll-behavior:contain;background:radial-gradient(ellipse 90% 46% at 82% 92%,#F8E4DC 0,#EBC9C4 70%);color:var(--wijn)}
+  .menu .luifel{position:absolute;z-index:1;inset:0 0 auto;height:60px;background:var(--wijn);filter:drop-shadow(0 9px 9px rgba(78,16,29,.28));pointer-events:none}
+  .menu .luifel::after{content:"";position:absolute;inset:100% 0 auto;height:calc(var(--w)*1.05);border-top:1px solid rgba(251,242,226,.35);transform-origin:50% 0;background:linear-gradient(rgba(78,16,29,.26),transparent 55%),repeating-linear-gradient(90deg,var(--wijn) 0 var(--w),var(--licht) var(--w) calc(var(--w)*2));
+    --m:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--w)/2 + 1.5px) no-repeat,radial-gradient(circle at 50% 0,#000 calc(var(--w)/2 - .5px),transparent calc(var(--w)/2)) 0 100%/var(--w) calc(var(--w)/2) repeat-x;-webkit-mask:var(--m);mask:var(--m)}
+  .menu .hoek{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .menu .hoek::after{content:"";--d:min(98vw,48svh);position:absolute;right:calc(var(--d)*-.46);bottom:calc(var(--d)*-.36);width:var(--d);aspect-ratio:1;background:url(assets/taart-boven.webp) center/contain no-repeat;filter:drop-shadow(0 14px 20px rgba(78,16,29,.38))}
+  .menu .kom{font:540 1.8rem/1.1 Cursief,var(--serif);margin-bottom:clamp(4px,1.2svh,14px)}
+  .menu nav .mpost{padding:0;font:540 min(21.4vw,10.7svh)/1 Affiche,var(--serif);letter-spacing:-.036em;background:none;white-space:nowrap;transition:color .15s}
+  .menu nav .mpost:nth-of-type(even){font-family:Cursief,var(--serif);align-self:flex-end;letter-spacing:-.03em;padding-right:.06em}
+  .menu nav .mpost:active{color:var(--karamel)}
+  .menu .mklein{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;align-items:flex-start;max-width:56%}
+  .menu .mklein p{font-size:1rem;line-height:1.4;margin-bottom:6px;color:var(--inkt)}.menu .mklein strong{display:block;white-space:nowrap}.menu .mklein a{padding:9px 0;min-height:44px;font-size:1.0625rem;font-weight:600;background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  .menu nav :focus-visible{outline-color:var(--wijn)}
+  @media(max-height:739px){.menu .mklein p{display:none}}@media(max-height:600px){.menu nav .mpost{font-size:min(20vw,9.7svh)}.menu .kom{font-size:1.4rem}}
+  @media(orientation:landscape) and (max-height:520px){.menu nav{--w:calc(100vw/19);display:grid;grid-template-columns:auto auto 1fr;justify-content:start;align-content:start;column-gap:5vw}.menu .kom{display:none}.menu nav .mpost,.menu nav .mpost:nth-of-type(even){font-size:min(7.2vw,20svh);align-self:auto}.menu .mklein{margin:0;padding-top:4px;max-width:none}}
+  .menu-open{overflow:hidden}
+  @media(prefers-reduced-motion:no-preference){
+    .menu[open] nav{animation:m-deur .62s cubic-bezier(.7,0,.15,1)}.menu[open] .luifel::after{animation:m-luifel .85s .3s both}
+    .menu[open] .hoek::after{animation:m-rol 1.25s .22s var(--uit) both}.menu[open] :is(.kom,.mklein){animation:m-op .6s .55s var(--uit) both}
+    .menu[open] .mpost{--x:-16vw;animation:m-in .75s calc(.26s + var(--n)*60ms) var(--uit) both}.menu[open] .mpost:nth-of-type(even){--x:16vw}
+    .menu.weg nav{clip-path:inset(0 50%);transition:clip-path .34s cubic-bezier(.6,0,.4,1);animation:none}
+  }
 }
 
 /* hero: de hele taart op het toneel. Met 3D blijft hij staan tijdens het scrollen en gaat hij open */
 @font-face{font-family:Affiche;src:url(assets/fonts/fraunces-poster.woff2) format("woff2");font-weight:540;font-display:swap}
+@font-face{font-family:Cursief;src:url(assets/fonts/fraunces-poster-cursief.woff2) format("woff2");font-weight:540;font-display:swap}
 .kop .vak{max-width:1560px}
 .kop.open-doek{background:transparent}.kop{transition:background .3s}
 #doek3d{position:relative;margin-top:-68px;--hoog:250svh}
@@ -309,7 +332,7 @@ footer :focus-visible{outline-color:var(--creme)}
   <div class="vak">
     <a class="logo" href="/" aria-label="Taartlab, naar de homepage">Taartlab</a>
     <nav aria-label="Hoofdmenu"><a href="#kies">De taart</a><a href="#levering">Levering</a><a href="#momenten">Wanneer</a><a href="#verhaal">Het verhaal</a><a href="#vragen">Vragen</a></nav>
-    <details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#kies">De taart</a><a href="#levering">Levering</a><a href="#momenten">Wanneer</a><a href="#verhaal">Het verhaal</a><a href="#vragen">Vragen</a></nav></details>
+    <details class="menu"><summary><span class="toe">Menu</span><span class="dicht">Sluit</span></summary><nav aria-label="Menu"><span class="luifel" aria-hidden="true"></span><p class="kom">Kom binnen.</p><a class="mpost" style="--n:0" href="#kies">De taart</a><a class="mpost" style="--n:1" href="#levering">Levering</a><a class="mpost" style="--n:2" href="#momenten">Wanneer</a><a class="mpost" style="--n:3" href="#verhaal">Het verhaal</a><a class="mpost" style="--n:4" href="#vragen">Vragen</a><div class="mklein"><p>Ik lever weer op <strong data-levering="datum">de tweede zaterdag</strong></p><a href="kantoor/">Voor op het werk</a><a href="https://instagram.com/taartlab.nl" target="_blank" rel="noopener">Instagram</a></div><span class="hoek" aria-hidden="true"></span></nav></details>
     <a class="knop op-rood" href="bestellen.html?v=2">Bestel</a>
   </div>
 </header>
@@ -491,8 +514,16 @@ footer :focus-visible{outline-color:var(--creme)}
   }
   // Menu op de telefoon sluit na een keuze
   var menu=document.querySelector('.menu');
-  menu.addEventListener('click',function(e){ if(e.target.closest('a')) menu.open=false; });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&menu.open){ menu.open=false; menu.querySelector('summary').focus(); } });
+  // Open menu: de pagina eronder staat stil en is niet bereikbaar met tab
+  var slot=function(){ var o=menu.open; document.documentElement.classList.toggle('menu-open',o); document.querySelectorAll('main,footer,.balk').forEach(function(x){ x.inert=o; }); };
+  menu.addEventListener('toggle',slot);
+  menu.addEventListener('click',function(e){ if(e.target.closest('nav a')){ menu.open=false; slot(); } });
+  // Sluiten: de deuren gaan eerst dicht
+  menu.querySelector('summary').addEventListener('click',function(e){ if(!menu.open||menu.classList.contains('weg')||matchMedia('(prefers-reduced-motion:reduce)').matches) return; e.preventDefault(); menu.classList.add('weg'); setTimeout(function(){ menu.classList.remove('weg'); menu.open=false; slot(); },340); });
+  // Letters en taart alvast klaarzetten, zodat het menu in een keer goed staat
+  addEventListener('load',function(){ if(matchMedia('(max-width:820px)').matches){ document.fonts.load('540 20px Cursief'); document.fonts.load('540 20px Affiche'); new Image().src='assets/taart-boven.webp'; } });
+  matchMedia('(min-width:821px)').addEventListener('change',function(e){ if(e.matches){ menu.open=false; slot(); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&menu.open){ menu.open=false; menu.querySelector('summary').focus({preventScroll:true}); } });
   if(!window.IntersectionObserver) return;
   // Eén keer laten zien dat de taart al gesneden is
   var schaal=document.getElementById('schaal');
